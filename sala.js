@@ -18,23 +18,25 @@ function fio(url,assunto,chega){
         const h=b[i]>>4,c=b.subarray(j,j+t);i=j+t;
         if(h===2){if(c[1]!==0){cai();return}w.send(pacote(0x82,[0,1,...cab,0]))}
         else if(h===9){pronto=true;tent=0;visto=Date.now()}
-        else if(h===3){visto=Date.now();const p=2+(c[0]<<8|c[1]);if(c.length-p<6000)try{chega(JSON.parse(dec.decode(c.subarray(p))))}catch(e){}}}
+        else if(h===3){visto=Date.now();const p=2+(c[0]<<8|c[1]);if(c.length-p<6000)chega(c.slice(p))}}
       resto=b.slice(i)}};
   liga();
   return{get pronto(){return pronto},manda(b){if(pronto&&w.readyState===1&&w.bufferedAmount<20000)w.send(pacote(0x30,[...cab,...b]))},
     vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>4000){tent=0;liga()}},
     acorda(){if(!morto&&(!w||Date.now()-visto>2500)){tent=0;liga()}},sai(){morto=true;setTimeout(solta,250)}};
 }
+const cofre=async codigo=>{const k=await crypto.subtle.importKey('raw',enc.encode(codigo),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('crina-ao-vento/v4'),iterations:120000},k,384)),a=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  return{assunto:'crina-ao-vento/v4/'+[...b.slice(32)].map(v=>v.toString(16).padStart(2,'0')).join(''),fecha:async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},a,enc.encode(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r},abre:async b=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},a,b.subarray(12))))}};
 export async function entra(aoMudar,aoCair,cod){
   const codigo=cod||sorte(5).map(v=>LET[v%LET.length]).join(''),eu=hex(8),meu={},m=new Map(),idos=new Set(),envios=new Map();
-  let fim=false,suj=true,ult=0,num=0,atraso=.2,ordem=0,on=Date.now(),ub=null,ubt=0;
+  const cf=await cofre(codigo);let fim=false,suj=true,ult=0,num=0,atraso=.2,ordem=0,on=Date.now(),ub=null,ubt=0;
   const chega=d=>{if(fim||!d||typeof d!=='object'||typeof d.i!=='string'||!/^[0-9a-f]{16}$/.test(d.i)||typeof d.n!=='number')return;const a=Date.now();on=a;
     if(d.i===eu){const f=envios.get(d.n);if(f){envios.delete(d.n);atraso+=(Math.min(.6,(a-f)/1000)-atraso)*.1}return}
     if(idos.has(d.i))return;let g=m.get(d.i);if(d.x){idos.add(d.i);if(g){m.delete(d.i);aoMudar()}return}
     if(!d.e||typeof d.e!=='object'||Array.isArray(d.e))return;if(g&&d.n<=g.n)return;if(!g){if(m.size>=12)return;m.set(d.i,g={})}
     if(!g.e)suj=true;if(!d.e.b&&g.e&&g.e.b)d.e.b=g.e.b;g.n=d.n;g.t=a;g.e=d.e;aoMudar()};
-  const fios=SERV.map(u=>fio(u,'crina-ao-vento/rad/v3/'+codigo,chega));
-  const manda=o=>{const b=enc.encode(JSON.stringify(o));for(const f of fios)f.manda(b)};
+  const fios=SERV.map(u=>fio(u,cf.assunto,b=>{cf.abre(b).then(chega).catch(()=>{})}));
+  const manda=o=>cf.fecha(o).then(b=>{for(const f of fios)f.manda(b)}).catch(()=>{});
   let andou=Date.now(),prontos=0;
   const t=setInterval(()=>{const a=Date.now();if(a-andou>2500)for(const g of m.values())g.t=a;andou=a;for(const f of fios)f.vigia();
     const p=fios.filter(f=>f.pronto).length;if(p>prontos)suj=true;prontos=p;
