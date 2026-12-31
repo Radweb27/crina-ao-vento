@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=261231074107';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231074107';
-import{matChao}from'./cavalo.js?v=261231074107';
+import * as T from './three.module.js?v=261231082351';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=261231082351';
+import{matChao}from'./cavalo.js?v=261231082351';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -146,9 +146,9 @@ export function mundo(cena,sol,leve){
   {const k=document.createElement('canvas');k.width=512;k.height=64;const x=k.getContext('2d');for(let i=0;i<32;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#1b1512':'#efe6d2';x.fillRect(i*16,j*16,16,16)}const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(14.6,1.8),MS({map:t,roughness:.9}));m.rotation.x=-Math.PI/2;m.position.set(0,.015,-FIM);m.receiveShadow=true;cena.add(m)}
   {const l=[],ha=[];for(let i=0;i<64;i++){const s=i%2?1:-1,z=i<24?-(i>>1)*7-2:-FIM+130-((i-24)>>1)*8;ha.push(new T.Matrix4().makeTranslation(s*8.0,1.9,z));l.push({m:new T.Matrix4().makeTranslation(s*8.0,3.35,z),c:new T.Color(['#a3122a','#e9b44c','#f3e8cf','#2d4f7c'][(i>>1)%4])})}
    trecho(new T.CylinderGeometry(.03,.035,3.9,6),branco,ha,true);const g=new T.PlaneGeometry(1.1,.7,8,1);g.rotateY(Math.PI/2);g.translate(0,0,.55);const m=MS({side:T.DoubleSide,roughness:.8});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(position.z*6.-uT*7.+instanceMatrix[3].z)*.13*position.z;')};trecho(g,m,l,true)}
-  const nevoa=cena.fog;let tem=-1;const tema=(k,luz,hemi)=>{tem=k;const t=TEMAS[k];uH.value.copy(V3(t.hor));uMe.value.copy(V3(t.mei));uZe.value.copy(V3(t.zen));uNu.value=t.nuv;cm[0].value.set(t.m1);cm[1].value.set(t.m2);nevoa.color.set(t.nev);luz.color.set(t.sol);luz.intensity=t.fs;hemi.color.set(t.ceu);hemi.groundColor.set(t.cha);hemi.intensity=t.fh;return t};
+  const nevoa=cena.fog;let tem=-1;const tema=(k,luz,hemi)=>{tem=k;const t=typeof k==='object'?k:TEMAS[k];uH.value.copy(V3(t.hor));uMe.value.copy(V3(t.mei));uZe.value.copy(V3(t.zen));uNu.value=t.nuv;cm[0].value.set(t.m1);cm[1].value.set(t.m2);nevoa.color.set(t.nev);luz.color.set(t.sol);luz.intensity=t.fs;hemi.color.set(t.ceu);hemi.groundColor.set(t.cha);hemi.intensity=t.fh;return t};
   const anda=(z,th)=>{ceu.position.z=mts.position.z=bal.position.z=z;ceu.rotation.y=mts.rotation.y=bal.rotation.y=th;bal.children.forEach((b,i)=>{b.rotation.y=uT.value*.05+i;b.position.y+=Math.sin(uT.value*.4+i*2)*.004});for(const[i,c,r]of partes){i.visible=c-r<z+(leve?16:45)&&c+r>z-(leve?235:330);if(i.userData.s===undefined)i.userData.s=i.castShadow;i.castShadow=i.userData.s&&c-r<z+20&&c+r>z-42}};
-  return{anda,tema,campo,cerca,plateia,serra:mts,publico,arvoresFora(){}};
+  return{anda,tema,campo,cerca,plateia,serra:mts,baloes:bal,publico,arvoresFora(){}};
 }
 const texF=()=>{const k=document.createElement('canvas');k.width=k.height=256;const x=k.getContext('2d');x.fillStyle='#b98d3e';x.fillRect(0,0,256,256);for(let i=0;i<2600;i++){const a=Math.random();x.strokeStyle=`rgba(${150+a*95|0},${108+a*90|0},${40+a*60|0},.75)`;x.lineWidth=1+a;const px=Math.random()*256,py=Math.random()*256,l=12+Math.random()*26,g=(Math.random()-.5)*.7;x.beginPath();x.moveTo(px,py);x.lineTo(px+l*Math.cos(g),py+l*Math.sin(g));x.stroke()}x.fillStyle='rgba(80,40,20,.75)';x.fillRect(0,78,256,5);x.fillRect(0,172,256,5);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;return t};
 const texC=()=>{const k=document.createElement('canvas');k.width=128;k.height=256;const x=k.getContext('2d');x.fillStyle='#59402b';x.fillRect(0,0,128,256);for(let i=0;i<420;i++){const a=Math.random();x.strokeStyle=`rgba(${40+a*90|0},${28+a*66|0},${18+a*44|0},.7)`;x.lineWidth=1+a*3;const px=Math.random()*128,py=Math.random()*256;x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-.5)*8,py+20+Math.random()*40);x.stroke()}const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=1000;t.repeat.set(2,1);return t};
