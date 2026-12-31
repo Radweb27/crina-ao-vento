@@ -1,4 +1,4 @@
-import * as T from './three.module.js';
+import * as T from './three.module.js?v=261231000907';
 export const PISTA=6.4,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 export const alt=(x,z)=>{const a=Math.max(0,Math.abs(x)-8.5),k=Math.min(1,a/26);return k*k*(3-2*k)*(2.6+2.4*Math.sin(z*.021+x*.03)+1.7*Math.sin(z*.047-x*.05+1.3))+Math.max(0,a-34)*.10};

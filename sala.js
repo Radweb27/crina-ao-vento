@@ -1,45 +1,49 @@
 export const ABERTA=true;
-export const texto=m=>({'sem-sala':'Não achei essa sala. Confira o código e veja se a outra pessoa está com o jogo aberto na sala.','cheia':'Essa sala já está cheia.'}[m]||'A ligação não abriu. Confira a internet e tente de novo.');
-const PRE='crina-ao-vento-rad-',LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CALADO=7000;
+export const texto=()=>'A ligação não abriu. Confira a internet e toque em Voltar para tentar de novo.';
+const SERV=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CALADO=7000;
 export const limpaCodigo=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
-const novo=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>LET[v%LET.length]).join('');
-const espera=t=>new Promise(f=>setTimeout(f,t));
-let lib;const carrega=()=>lib||(lib=new Promise((f,e)=>{const s=document.createElement('script');s.src='./peerjs.min.js';s.onload=f;s.onerror=()=>{lib=null;e(Error('rede'))};document.head.append(s)}));
-const abre=id=>new Promise((f,e)=>{const p=id?new Peer(id,{debug:0}):new Peer({debug:0});const t=setTimeout(()=>{p.destroy();e(Error('rede'))},12000);p.once('open',()=>{clearTimeout(t);f(p)});p.once('error',x=>{clearTimeout(t);p.destroy();e(Error(x.type==='unavailable-id'?'ocupado':'rede'))})});
+const sorte=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))),hex=n=>sorte(n).map(v=>v.toString(16).padStart(2,'0')).join('');
+const enc=new TextEncoder(),dec=new TextDecoder();
+const str=s=>{const b=enc.encode(s);return[b.length>>8,b.length&255,...b]};
+const pacote=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n/128|0;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+function fio(url,assunto,chega){
+  let w=null,pronto=false,morto=false,visto=0,ini=0,tent=0,prox=0,resto=new Uint8Array(0);
+  const cab=str(assunto);
+  const solta=()=>{pronto=false;if(w){const x=w;w=null;x.onopen=x.onmessage=x.onclose=x.onerror=null;try{x.close()}catch(e){}}};
+  const cai=()=>{solta();prox=Date.now()+Math.min(5000,400*2**tent++)};
+  const liga=()=>{solta();ini=visto=Date.now();resto=new Uint8Array(0);try{w=new WebSocket(url,'mqtt')}catch(e){cai();return}w.binaryType='arraybuffer';
+    w.onopen=()=>w.send(pacote(0x10,[...str('MQTT'),4,2,0,30,...str('cv'+hex(9))]));w.onclose=w.onerror=cai;
+    w.onmessage=e=>{const n=new Uint8Array(e.data),b=new Uint8Array(resto.length+n.length);b.set(resto);b.set(n,resto.length);let i=0;
+      while(i+1<b.length){let j=i+1,t=0,m=1,d;do{if(j>=b.length||j>i+4){d=-1;break}d=b[j++];t+=(d&127)*m;m*=128}while(d&128);if(d<0||j+t>b.length)break;
+        const h=b[i]>>4,c=b.subarray(j,j+t);i=j+t;
+        if(h===2){if(c[1]!==0){cai();return}w.send(pacote(0x82,[0,1,...cab,0]))}
+        else if(h===9){pronto=true;tent=0;visto=Date.now()}
+        else if(h===3){visto=Date.now();const p=2+(c[0]<<8|c[1]);if(c.length-p<4000)try{chega(JSON.parse(dec.decode(c.subarray(p))))}catch(e){}}}
+      resto=b.slice(i)}};
+  liga();
+  return{get pronto(){return pronto},manda(b){if(pronto&&w.readyState===1&&w.bufferedAmount<20000)w.send(pacote(0x30,[...cab,...b]))},
+    vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>4000){tent=0;liga()}},
+    acorda(){if(!morto&&(!w||Date.now()-visto>2500)){tent=0;liga()}},sai(){morto=true;setTimeout(solta,250)}};
+}
 export async function entra(aoMudar,aoCair,cod){
-  await carrega();
-  const eu=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join(''),meu={};let fim=false,suj=true,ult=0;
-  const poe=o=>{for(const k in o)if(o[k]===null)delete meu[k];else meu[k]=o[k];suj=true;aoMudar()};
-  if(!cod){ // abre a sala
-    let peer,codigo;for(let i=0;;i++){codigo=novo();try{peer=await abre(PRE+codigo);break}catch(x){if(i>2||x.message!=='ocupado')throw x}}
-    const m=new Map();let ordem=1,refaz=false;
-    const todos=()=>[{id:eu,e:{...meu,t0:0}},...[...m].map(([id,g])=>({id,e:{...g.e,t0:g.o}}))];
-    const recebe=c=>{let id=null;c.on('data',d=>{if(fim||!d||typeof d!=='object'||typeof d.id!=='string'||!/^[0-9a-f]{16}$/.test(d.id)||d.id===eu||id&&d.id!==id)return;
-        let g=m.get(d.id);if(!g){if(d.tchau)return;if(m.size>=3){c.send({cheia:1});setTimeout(()=>c.close(),500);return}g={o:ordem++,e:{}};m.set(d.id,g);suj=true}
-        if(d.tchau){m.delete(d.id);suj=true;aoMudar();return}
-        id=d.id;g.c=c;g.t=Date.now();if(d.e&&typeof d.e==='object'&&!Array.isArray(d.e)){g.e={n:d.e.n,e:d.e.e,s:d.e.s,b:d.e.b};suj=true}aoMudar()})};
-    const liga=()=>{peer.on('connection',recebe);peer.on('error',()=>{});peer.on('disconnected',()=>{if(!fim&&!document.hidden)setTimeout(volta,600)})};liga();
-    const volta=async()=>{if(fim||refaz||!peer.disconnected&&!peer.destroyed)return;refaz=true;for(let i=0;i<20&&!fim;i++){try{if(!peer.destroyed&&i<2){peer.reconnect();await espera(1800);if(!peer.disconnected&&!peer.destroyed)break}else{const p=await abre(PRE+codigo);peer.destroy();peer=p;liga();break}}catch(x){await espera(1500)}}refaz=false};
-    let andou=Date.now();
-    const t=setInterval(()=>{const a=Date.now();if(a-andou>2500)for(const g of m.values())g.t=a;andou=a;for(const[id,g]of m)if(a-g.t>CALADO){m.delete(id);suj=true;aoMudar()}
-      if(suj||a-ult>1000){suj=false;ult=a;const g=todos();for(const x of m.values())if(x.c&&x.c.open)try{x.c.send({g})}catch(e){}}},50);
-    const vis=()=>{if(!document.hidden)volta()};document.addEventListener('visibilitychange',vis);
-    return{eu,codigo,poe,gente:todos,sai(){fim=true;clearInterval(t);document.removeEventListener('visibilitychange',vis);for(const x of m.values())try{x.c.send({acabou:1})}catch(e){}setTimeout(()=>peer.destroy(),300)}};
-  }
-  let peer=null,c=null,lista=[],visto=0,ligando=false,recusa=null;
-  const tenta=async()=>{if(ligando||fim)return false;ligando=true;try{if(peer)peer.destroy();peer=await abre();
-      const n=peer.connect(PRE+cod,{reliable:true,serialization:'json'});
-      const ok=await new Promise(f=>{const t=setTimeout(()=>f(false),9000),r=v=>{clearTimeout(t);f(v)};peer.on('error',()=>r(false));n.on('error',()=>r(false));n.on('open',()=>n.send({id:eu,e:meu}));
-        n.on('data',d=>{if(!d||typeof d!=='object'||fim)return;if(d.cheia){recusa='cheia';r(false);return}if(d.acabou){cai();return}if(Array.isArray(d.g)){visto=Date.now();lista=d.g.filter(p=>p&&typeof p.id==='string'&&p.e&&typeof p.e==='object').slice(0,4);r(true);aoMudar()}})});
-      if(ok)c=n;return ok}catch(x){return false}finally{ligando=false}};
-  const cai=()=>{if(fim)return;fim=true;clearInterval(t);lista=[];if(peer)peer.destroy();aoCair()};
-  let t=0;const ini=Date.now();let ok=false;while(!(ok=await tenta())&&!recusa&&Date.now()-ini<24000)await espera(1200);
-  if(!ok){fim=true;if(peer)peer.destroy();throw Error(recusa||'sem-sala')}
-  let andou=Date.now();
-  t=setInterval(()=>{const a=Date.now();if(a-andou>2500)visto=Math.max(visto,a-CALADO+1500);andou=a;
-    if(a-visto>40000){cai();return}
-    if(a-visto>CALADO&&!ligando)tenta();
-    if((suj||a-ult>1000)&&c&&c.open){suj=false;ult=a;try{c.send({id:eu,e:meu})}catch(e){}}},50);
-  const gente=()=>{const l=lista.map(p=>p.id===eu?{id:eu,e:{...meu,t0:p.e.t0}}:p);return l.some(p=>p.id===eu)?l:[...l,{id:eu,e:{...meu,t0:99}}]};
-  return{eu,codigo:cod,poe,gente,sai(){fim=true;clearInterval(t);try{c.send({id:eu,tchau:1})}catch(e){}setTimeout(()=>peer.destroy(),300)}};
+  const codigo=cod||sorte(5).map(v=>LET[v%LET.length]).join(''),eu=hex(8),meu={},m=new Map(),idos=new Set(),envios=new Map();
+  let fim=false,suj=true,ult=0,num=0,atraso=.2,ordem=0,on=Date.now();
+  const chega=d=>{if(fim||!d||typeof d!=='object'||typeof d.i!=='string'||!/^[0-9a-f]{16}$/.test(d.i)||typeof d.n!=='number')return;const a=Date.now();on=a;
+    if(d.i===eu){const f=envios.get(d.n);if(f){envios.delete(d.n);atraso+=(Math.min(.6,(a-f)/1000)-atraso)*.1}return}
+    if(idos.has(d.i))return;let g=m.get(d.i);if(d.x){idos.add(d.i);if(g){m.delete(d.i);aoMudar()}return}
+    if(!d.e||typeof d.e!=='object'||Array.isArray(d.e))return;if(g&&d.n<=g.n)return;if(!g){if(m.size>=12)return;m.set(d.i,g={})}
+    if(!g.e)suj=true;g.n=d.n;g.t=a;g.e=d.e;aoMudar()};
+  const fios=SERV.map(u=>fio(u,'crina-ao-vento/rad/v2/'+codigo,chega));
+  const manda=o=>{const b=enc.encode(JSON.stringify(o));for(const f of fios)f.manda(b)};
+  let andou=Date.now(),prontos=0;
+  const t=setInterval(()=>{const a=Date.now();if(a-andou>2500)for(const g of m.values())g.t=a;andou=a;for(const f of fios)f.vigia();
+    const p=fios.filter(f=>f.pronto).length;if(p>prontos)suj=true;prontos=p;
+    for(const[i,g]of m)if(a-g.t>CALADO){m.delete(i);aoMudar()}
+    if(p&&(suj&&a-ult>85||a-ult>1000)){suj=false;ult=a;manda({i:eu,n:++num,e:{...meu,t0:ordem}});envios.set(num,a);envios.delete(num-40)}},25);
+  const vis=()=>{if(!document.hidden)for(const f of fios)f.acorda()};document.addEventListener('visibilitychange',vis);addEventListener('online',vis);
+  const sai=()=>{if(fim)return;manda({i:eu,n:++num,x:1});fim=true;clearInterval(t);document.removeEventListener('visibilitychange',vis);removeEventListener('online',vis);for(const f of fios)f.sai()};
+  ordem=cod?Date.now():1;
+  const ini=Date.now();while(!fios.some(f=>f.pronto)){if(Date.now()-ini>20000){sai();throw Error('rede')}await new Promise(f=>setTimeout(f,60))}
+  return{eu,codigo,convidado:!!cod,get atraso(){return atraso},get ligada(){return Date.now()-on<5000},poe(o){for(const k in o)if(k!=='t0')if(o[k]===null)delete meu[k];else meu[k]=o[k];suj=true;aoMudar()},
+    gente:()=>[{id:eu,e:{...meu,t0:ordem}},...[...m].map(([id,g])=>({id,e:g.e}))],sai};
 }

@@ -1,8 +1,8 @@
-import * as T from './three.module.js';
-import{carrega,Cavalo,vento as uVento}from'./cavalo.js';
-import{mundo,obstaculo,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js';
-import*as som from'./som.js';
-import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js';
+import * as T from './three.module.js?v=261231000907';
+import{carrega,Cavalo,vento as uVento}from'./cavalo.js?v=261231000907';
+import{mundo,obstaculo,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js?v=261231000907';
+import*as som from'./som.js?v=261231000907';
+import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js?v=261231000907';
 const $=i=>document.getElementById(i),leve=matchMedia('(pointer:coarse)').matches,LX=3.1,FX=[-LX,0,LX];
 export async function comeca(modelo){
   carrega(modelo);
@@ -44,7 +44,7 @@ export async function comeca(modelo){
     const igual=h.ult&&h.ult.join()===a.join();h.ult=a;if(!igual)h.rec=performance.now();h.al=n;h.f=n.f;h.quedas=n.k;
     if(n.ar>0&&h.ar<=0&&n.ar<.8){h.ar=n.ar;h.dur=.86}if(n.q>=0&&h.queda<0&&n.q<1.6){h.queda=n.q;h.ar=0;h.y=0}
     if(n.fim&&!h.fim){h.fim=n.fim;rank.push(h);rank.sort((p,q)=>p.fim-q.fim);if(est==='fim')lista()}};
-  const remoto=(h,dt)=>{const n=h.al;if(!n){h.v=0}else{const at=Math.min(.7,(performance.now()-h.rec)/1000),parado=performance.now()-h.rec>900;h.v+=((parado?0:n.v)-h.v)*Math.min(1,dt*8);const alvoD=n.d+n.v*at,er=alvoD-h.d;h.d+=h.v*dt;if(Math.abs(er)>12)h.d=alvoD;else h.d+=er*Math.min(1,dt*5);
+  const remoto=(h,dt)=>{const n=h.al;if(!n){h.v=0}else{const at=Math.min(.7,(performance.now()-h.rec)/1000+(sala&&sala.atraso||0)),parado=performance.now()-h.rec>900;h.v+=((parado?0:n.v)-h.v)*Math.min(1,dt*8);const alvoD=n.d+n.v*at,er=alvoD-h.d;h.d+=h.v*dt;if(Math.abs(er)>12)h.d=alvoD;else h.d+=er*Math.min(1,dt*5);
       const x0=h.x;h.x+=(n.x-h.x)*Math.min(1,dt*12);const vx=(h.x-x0)/Math.max(dt,.001);h.incl+=(T.MathUtils.clamp(vx*.028,-.26,.26)-h.incl)*Math.min(1,dt*10)}
     if(h.ar>0){h.ar+=dt/h.dur;if(h.ar>=1){h.ar=0;h.y=0}else h.y=Math.sin(Math.PI*h.ar)*1.42}
     if(h.queda>=0){h.queda+=dt;if(h.queda>2.1){h.queda=-1;h.malha.gente.visible=true;h.solta=false}}mostraH(h,dt,0)};
@@ -59,24 +59,25 @@ export async function comeca(modelo){
     $('conv').hidden=!sala.codigo;$('codv').textContent=sala.codigo||'';$('temcod').hidden=!ABERTA||g.length>1;
     const dono=d&&d.id===sala.eu,oc=g.slice(0,MAX).find(p=>p.e.e==='corre'),dentro=g.slice(0,MAX).some(p=>p.id===sala.eu);
     $('largar').hidden=!dono||g.length<2||!!oc;
-    $('sm').textContent=!dentro?'A sala está cheia. Espere alguém sair.':oc?`Esperando ${limpa(oc.e.n)} terminar a corrida.`:g.length<2?(ABERTA?'Toque em Convidar e mande o link. Esta tela avisa quando a pessoa entrar.':'Esperando a outra pessoa. Ela precisa abrir este mesmo link e tocar em “Correr com alguém”.'):dono?'Todo mundo aqui? Dê a largada.':`Esperando ${limpa(d.e.n)} dar a largada.`};
+    $('sm').textContent=!dentro?'A sala está cheia. Espere alguém sair.':oc?`Esperando ${limpa(oc.e.n)} terminar a corrida.`:g.length<2?(sala.convidado?'Você já está na sala. Agora é só esperar: a outra pessoa aparece aqui quando estiver com o jogo aberto. Se demorar, confira o código.':ABERTA?'Toque em Convidar e mande o link. Esta tela avisa quando a pessoa entrar.':'Esperando a outra pessoa. Ela precisa abrir este mesmo link e tocar em “Correr com alguém”.'):dono?'Todo mundo aqui? Dê a largada.':`Esperando ${limpa(d.e.n)} dar a largada.`};
   const larga=G=>{const g=new Map(gente().map(p=>[p.id,p.e]));on={id:G.id,ordem:G.ordem.slice(0,MAX)};todos.forEach((h,i)=>{h.id=on.ordem[i]||null;h.eu=h.id===sala.eu;h.nome=h.id?limpa((g.get(h.id)||{}).n):defs[i][3];h.tipo=h.eu?'eu':h.id?'gente':'pc';h.al=h.ult=h.cru=null;h.rec=performance.now();if(h.eu)eu=h});inicia(num(G.seed,1,2e9,7)|0)};
   const largar=()=>{const g=gente().slice(0,MAX);if(!sala||g.length<2||g[0].id!==sala.eu)return;const G={id:Math.random().toString(36).slice(2,9),seed:1+Math.random()*1e6|0,ordem:g.map(p=>p.id)};ultG=G.id;sala.poe({g:G,e:'corre'});setTimeout(()=>{if(sala)larga(G)},120)};
   const naSala=()=>{est='menu';on=null;todos.forEach(h=>{h.eu=h===todos[0];h.id=null});eu=todos[0];pista(7);fila.forEach(f=>f.o.forEach(q=>q&&cena.remove(q.g)));fila=[];zera();som.musica(false);document.body.className='sala';sala.poe({e:'sala',s:null,b:null});camera(0,true);olhaSala()};
   const saiSala=()=>{if(sala){sala.sai();sala=null}on=null;ultG=null;est='menu';todos.forEach((h,i)=>{h.eu=!i;h.id=null;h.nome=defs[i][3]});eu=todos[0];zera();som.musica(false);document.body.className='menu';camera(0,true)};
   const comAlguem=async()=>{if(entrando)return;som.liga();try{nomeMeu=localStorage.getItem('nome')||''}catch(e){}$('nome').value=nomeMeu;$('sl').textContent='';$('largar').hidden=true;$('sm').textContent='Abrindo a sala…';document.body.className='sala';if(sala)return naSala();
-    const cod=ABERTA?codigo:'';$('conv').hidden=$('temcod').hidden=true;if(cod)$('sm').textContent='Procurando a sala '+cod+'… A outra pessoa precisa estar com o jogo aberto.';
-    entrando=true;try{const s=await entra(()=>{mudou=true},()=>{caiu=true;if(!on)foiSala()},cod);if(document.body.className!=='sala'){s.sai();return}caiu=false;sala=s;sala.poe({t0:Date.now(),n:nomeMeu||'Alguém',e:'sala'});naSala()}
+    const cod=ABERTA?codigo:'';$('conv').hidden=$('temcod').hidden=true;if(cod)$('sm').textContent='Entrando na sala '+cod+'…';
+    entrando=true;try{const s=await entra(()=>{mudou=true},()=>{caiu=true;if(!on)foiSala()},cod);if(document.body.className!=='sala'){s.sai();return}caiu=false;sala=s;sala.poe({t0:Date.now(),n:nomeMeu||'Alguém',e:'sala'});if(ABERTA){codigo=sala.codigo;try{history.replaceState(null,'','#'+codigo)}catch(e){}}naSala()}
     catch(e){console.warn(e);$('sm').textContent=motivo(e.message);if(ABERTA){$('temcod').hidden=false;codigo=''}}finally{entrando=false}};
   let codigo=ABERTA?limpaCodigo(location.hash.slice(1)):'',caiu=false;const pintaCod=()=>{$('alguem').textContent=codigo?'Entrar na sala '+codigo:'Correr com alguém'};pintaCod();
-  addEventListener('hashchange',()=>{if(ABERTA&&!sala){codigo=limpaCodigo(location.hash.slice(1));pintaCod()}});
+  addEventListener('hashchange',()=>{const c=limpaCodigo(location.hash.slice(1));if(!ABERTA||!c||sala&&sala.codigo===c||est!=='menu')return;if(sala){sala.sai();sala=null}codigo=c;pintaCod();comAlguem()});
   const foiSala=()=>{caiu=false;codigo='';saiSala();pintaCod();$('como').textContent='A sala fechou. Para correr de novo com alguém, abra outra sala.'};
   const convida=async()=>{if(!sala||!sala.codigo)return;const url=location.origin+location.pathname+'#'+sala.codigo,b=$('convidar');
     if(navigator.share&&leve){try{await navigator.share({title:'Crina ao Vento',text:'Vem correr comigo! Sala '+sala.codigo,url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(url);b.textContent='Link copiado'}catch(e){$('elo').textContent=url;$('elo').hidden=false}setTimeout(()=>{b.textContent='Convidar'},2500)};
+  if(codigo)setTimeout(comAlguem,0);addEventListener('pointerup',()=>{if(sala)som.liga()});
   $('convidar').onclick=convida;$('fcod').onsubmit=e=>{e.preventDefault();const c=limpaCodigo($('cod').value);if(c.length!==5){$('sm').textContent='O código tem 5 letras ou números.';return}if(sala){sala.sai();sala=null}codigo=c;$('cod').value='';comAlguem()};
   const vai=()=>{if(caiu)return foiSala();if(sala)return naSala();on=null;todos.forEach((h,i)=>{h.eu=!i;h.tipo=i?'pc':'eu';h.nome=defs[i][3]});eu=todos[0];inicia(1+Math.random()*1e6|0)};
-  const inicia=sm=>{const agora=performance.now();som.liga();pista(sm);zera();relogio=agora+3600;todos.forEach((h,i)=>{$('p'+i).className=h.eu?'eu':'';$('n'+i).textContent=on&&h.id&&!h.eu?h.nome:'';$('n'+i).hidden=true});$('bp').hidden=!!on;est='conta';cont=3.6;ult=4;tempo=0;rank=[];fimT=0;document.body.className='jogo';som.musica(false);foco()};
+  const inicia=sm=>{const agora=performance.now();som.liga();pista(sm);zera();relogio=agora+3600-(on&&sala&&on.ordem[0]!==sala.eu?(sala.atraso||0)*1000:0);todos.forEach((h,i)=>{$('p'+i).className=h.eu?'eu':'';$('n'+i).textContent=on&&h.id&&!h.eu?h.nome:'';$('n'+i).hidden=true});$('bp').hidden=!!on;est='conta';cont=3.6;ult=4;tempo=0;rank=[];fimT=0;document.body.className='jogo';som.musica(false);foco()};
   const foco=()=>{if(document.activeElement)document.activeElement.blur()};
   const texto=(t,s=1.1)=>{const e=$('grita');e.textContent=t;e.style.fontSize=t.length>8?'clamp(26px,3.6vw,46px)':'';e.className='';void e.offsetWidth;e.className='vai';aviso=s};
   const lado=s=>{if(est!=='corre'||eu.queda>=0||eu.fim)return;const n=eu.f+s;if(n<0||n>2)return;
@@ -140,7 +141,7 @@ export async function comeca(modelo){
   };
   $('barra').innerHTML=defs.map((d,i)=>`<i id="p${i}" style="background:${d[1]}" class="${i?'':'eu'}"></i>`).reverse().join('');
   let par=false;const pausa=p=>{if(on||est!=='corre'&&est!=='conta')return;par=p;$('pausa').hidden=!p;som.pausa(p);if(p)$('segue').focus()};
-  $('correr').onclick=$('denovo').onclick=vai;$('alguem').onclick=comAlguem;$('largar').onclick=largar;$('sairsala').onclick=saiSala;
+  $('correr').onclick=$('denovo').onclick=vai;$('alguem').onclick=comAlguem;$('largar').onclick=largar;$('sairsala').onclick=()=>{codigo='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}pintaCod();saiSala()};
   $('nome').oninput=()=>{nomeMeu=$('nome').value.trim().slice(0,14);try{localStorage.setItem('nome',nomeMeu)}catch(e){}if(sala)sala.poe({n:nomeMeu||'Alguém'})};
   const PV=new T.Vector3(),placas=()=>{for(let i=0;i<4;i++){const h=todos[i],e=$('n'+i);if(!on||!e.textContent||est==='menu'||est==='fim'||!h.g.visible||h.d<eu.d-3){e.hidden=true;continue}PV.set(h.x,2.85+h.y,-h.d).project(cam);if(PV.z>1||Math.abs(PV.x)>1.1){e.hidden=true;continue}e.hidden=false;e.style.transform=`translate(-50%,-100%) translate(${(PV.x*.5+.5)*innerWidth}px,${(-PV.y*.5+.5)*innerHeight}px)`}};$('segue').onclick=()=>{pausa(false);foco()};$('bp').onclick=()=>{pausa(!par);if(!par)foco()};$('bs').onclick=()=>{$('bs').textContent=som.mudo()?'Som ligado':'Sem som';foco()};
   addEventListener('keydown',e=>{if(e.target.id==='nome')return;const k=e.key.toLowerCase();if(k==='p'||k==='escape'){pausa(!par);return}if(par||est==='menu'||est==='fim')return;
@@ -148,7 +149,7 @@ export async function comeca(modelo){
   let tq=null;const tl=$('tela');tl.addEventListener('pointerdown',e=>{tq={x:e.clientX,y:e.clientY}});
   tl.addEventListener('pointermove',e=>{if(!tq)return;const x=e.clientX-tq.x,y=e.clientY-tq.y;if(Math.max(Math.abs(x),Math.abs(y))<26)return;if(Math.abs(x)>Math.abs(y))lado(Math.sign(x));else if(y<0)pula(eu);tq=null});
   tl.addEventListener('pointerup',()=>{if(tq){pula(eu);tq=null}});tl.addEventListener('pointercancel',()=>{tq=null});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!manual)pausa(true)});addEventListener('pagehide',()=>{if(sala)sala.sai()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!manual)pausa(true)});addEventListener('pagehide',e=>{if(sala&&!e.persisted&&!ABERTA)sala.sai()});
   let manual=false,ant=performance.now(),me=16,nq=0;
   zera();camera(0,true);passo(.016);r.render(cena,cam);$('carrega').remove();
   const quadro=a=>{requestAnimationFrame(quadro);if(manual)return;const c=(a-ant)/1000;ant=a;const dt=Math.min(on?1:.12,Math.max(0,c)),np=Math.ceil(dt/.045)||1;if(!par){for(let i=0;i<np;i++)passo(dt/np);camera(Math.min(dt,.1));placas()}r.render(cena,cam);

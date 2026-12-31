@@ -51,8 +51,8 @@ ol{list-style:none;padding:0}li{display:flex;align-items:center;gap:12px;padding
 <script type="module">
 const c=document.getElementById('carrega'),diz=t=>{if(c.isConnected)c.textContent=t};
 try{
-  diz('Preparando a pista…');const j=await import('./jogo.js');
-  diz('Buscando os cavalos…');const r=await fetch('./modelo.json');if(!r.ok)throw Error('modelo '+r.status);
+  diz('Preparando a pista…');const j=await import('./jogo.js?v=261231000907');
+  diz('Buscando os cavalos…');const r=await fetch('./modelo.json?v=261231000907');if(!r.ok)throw Error('modelo '+r.status);
   const L=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await L.read();if(done)break;p.push(value);n+=value.length;diz('Buscando os cavalos… '+Math.min(99,Math.round(n/4651558*100))+'%')}
   const m=JSON.parse(await new Blob(p).text());diz('Selando os cavalos…');await new Promise(f=>setTimeout(f,40));await j.comeca(m)
 }catch(e){console.error(e);diz('O jogo não abriu. Atualize a página e tente de novo. ('+e.message+')')}
