@@ -12,6 +12,7 @@ export function casco(v,forte=1){if(!c||!on.v)return;const t=c.currentTime,a=(.2
 export function salto(){if(!c)return;const t=c.currentTime;osc('sine',210,t,.22,env(t,.16,.22,efe),430)}
 export function pouso(){casco(1,1.8);if(c)setTimeout(()=>casco(1,1.5),70)}
 export function batida(){if(!c)return;const t=c.currentTime;osc('sine',130,t,.4,env(t,.9,.4,efe),34);chi(t,.32,'lowpass',900,.7,efe);for(let i=0;i<5;i++)chi(t+.05+i*.07,.07,'bandpass',900+Math.random()*1500,.28,efe,4);chi(t+.55,.3,'lowpass',340,.5,efe)}
+export function despenca(){if(!c)return;const t=c.currentTime;osc('sine',980,t,1.25,env(t,.28,1.25,efe),130);chi(t,.18,'lowpass',700,.5,efe)}
 export function esbarra(){if(!c)return;const t=c.currentTime;osc('sine',110,t,.16,env(t,.5,.16,efe),60);chi(t,.12,'lowpass',500,.3,efe)}
 export function bip(f){if(!c)return;const t=c.currentTime,n=f?79:67;for(const k of[n,n+7,n+12]){osc('sawtooth',N(k-12),t,f?.8:.22,env(t,.10,f?.8:.22,efe))}}
 let dorme=0;export const descansa=()=>{clearTimeout(dorme);dorme=setTimeout(()=>{if(c&&!toca)c.suspend()},2500)};

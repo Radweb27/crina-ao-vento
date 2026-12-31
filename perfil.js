@@ -1,5 +1,5 @@
-import{MAPAS}from'./cenarios.js?v=261231082723';
-import{PELAGEM}from'./cavalo.js?v=261231082723';
+import{MAPAS}from'./cenarios.js?v=261231090806';
+import{PELAGEM}from'./cavalo.js?v=261231090806';
 export const PEL=Object.keys(PELAGEM);
 export const PESSOAS=[{n:'Lia'},{n:'Dandara',sk:'#6b3d25',cb:'#0c0806'},{n:'Ruiva',sk:'#d99a78',cb:'#8f2f0c'},{n:'Nara',sk:'#a8683f',cb:'#100a08'},{n:'Bento',h:1},{n:'Kauê',h:1,sk:'#9a5c36',cb:'#0d0907'},{n:'Zumbi',h:1,sk:'#4f2c1a',cb:'#080605'},{n:'Otto',h:1,sk:'#dba386',cb:'#a5702c'}];
 export const FARDAS=[['Vermelha','#a3122a','#f1e6cf'],['Azul','#174a94','#f2efe6'],['Verde','#1b6b42','#f3e4b8'],['Dourada','#d08f14','#241512'],['Roxa','#5b2a78','#f0d9f2'],['Preta','#1b1b20','#e2b13c'],['Rosa','#c93a77','#fff0f4'],['Branca','#e6e0d2','#a3122a']];
@@ -8,8 +8,8 @@ export const LOJA=[
  {id:'s1',t:'sela',n:'Sela preta',p:200,c:['#0b0a0b']},{id:'s2',t:'sela',n:'Sela caramelo',p:200,c:['#8a4a1c']},{id:'s3',t:'sela',n:'Sela vinho',p:320,c:['#5a0f1c']},
  {id:'e1',t:'equip',n:'Ferraduras de prata',d:'Corre um pouco mais',p:500},{id:'e2',t:'equip',n:'Colete reforçado',d:'Levanta mais rápido da queda',p:450},{id:'e3',t:'equip',n:'Bornal de maçãs',d:'Pega maçãs da raia do lado',p:400},{id:'e4',t:'pena',n:'Penacho de gala',d:'Enfeite para a cabeça do cavalo',p:350,c:['#c01f3a']}];
 export const FASES=MAPAS.map(m=>m[1]),EM_OBRA=100-MAPAS.length;
-export const VIDA_P=150;
-export const LIVRE=true,VER=(LIVRE||/[?&]ver\b/.test(location.search))&&!/[?&]trava\b/.test(location.search);
+export const VIDA_P=150,PASSAM=5;
+export const LIVRE=false,VER=(LIVRE||/[?&]ver\b/.test(location.search))&&!/[?&]trava\b/.test(location.search);
 const base={melhor:{},vip:false,corridas:0,bonus:'',nbonus:0,nome:'',pel:0,pes:0,far:0,fase:1,macas:0,vidas:0,moedas:0,tem:[],usa:{},hist:[],podios:0};
 let P={...base};try{const v=JSON.parse(localStorage.getItem('crina-conta')||'null');if(v&&typeof v==='object')P={...base,...v};else{const n=localStorage.getItem('nome');if(n)P.sugere=n}}catch(e){}
 export const conta=P;
