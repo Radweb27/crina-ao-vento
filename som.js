@@ -33,3 +33,6 @@ export function batimento(){ // chamado a cada quadro
     if(i===0&&r>=2)for(const q of AC[b]){const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045+.03*k,t+.12);g.gain.linearRampToValueAtTime(0,t+s*16);g.connect(mus);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1100+900*k;f.connect(g);osc('sawtooth',N(q)*1.003,t,s*16,f);osc('sawtooth',N(q)*.997,t,s*16,f)}
     prox+=s;pas++}
 }
+export function maca(n){if(!c)return;const t=c.currentTime,k=76+[0,2,4,7,9,12][Math.min(5,n)];osc('triangle',N(k),t,.16,env(t,.22,.16,efe));osc('sine',N(k+12),t+.03,.12,env(t+.03,.1,.12,efe));chi(t,.05,'highpass',2600,.16,efe)}
+export function festa(){if(!c)return;const t=c.currentTime;[62,66,69,74,78,81].forEach((n,i)=>{const q=t+i*.11;osc('sawtooth',N(n),q,i>4?1.1:.2,env(q,.13,i>4?1.1:.2,efe));osc('triangle',N(n+12),q,.2,env(q,.08,.2,efe))});chi(t+.5,1.8,'bandpass',1300,.3,efe,.5)}
+export function vida(){if(!c)return;const t=c.currentTime;[72,76,79,84].forEach((n,i)=>osc('triangle',N(n),t+i*.08,.3,env(t+i*.08,.25,.3,efe)))}
