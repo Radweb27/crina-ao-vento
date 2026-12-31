@@ -1,4 +1,7 @@
-import * as T from './three.module.js?v=261231003718';
+import * as T from './three.module.js?v=261231024025';
+export const TOQUE=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900;
+const fraca=()=>{try{const g=document.createElement('canvas').getContext('webgl'),e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return/Intel.*\b(U?HD) Graphics|SwiftShader|Basic Render/i.test(n)}catch(e){return false}};
+export const LEVE=TOQUE||/[?&]leve/.test(location.search)||!/[?&]pesado/.test(location.search)&&fraca();
 export const NC=6,uK={value:Array.from({length:NC},()=>new T.Vector3(1e6,1e6,0))},uZ={value:new T.Vector3()};
 export const GL=`uniform vec3 uK[${NC}];uniform vec3 uZ;float curva(float z){float s=-z,c=0.;for(int i=0;i<${NC};i++){float a=max(0.,s-uK[i].x),b=max(0.,s-uK[i].y);c+=uK[i].z*.5*(a*a-b*b);}return c-uZ.y-uZ.z*(s-uZ.x);}`;
 const soma=(s,f)=>uK.value.reduce((t,k)=>t+f(Math.max(0,s-k.x),Math.max(0,s-k.y),k.z),0);

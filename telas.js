@@ -1,5 +1,5 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA}from'./perfil.js?v=261231003718';
-import{PELAGEM}from'./cavalo.js?v=261231003718';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA}from'./perfil.js?v=261231024025';
+import{PELAGEM}from'./cavalo.js?v=261231024025';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 export function telas(jogo){
