@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=261231071708';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231071708';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=261231071708';
-import{matChao}from'./cavalo.js?v=261231071708';
-export const AMB=['haras','tunel','praia','cidade','montanha','tempestade','coqueiral','mata','nado','labirinto','escola'],TU=[152,FIM-150];
+import * as T from './three.module.js?v=261231074107';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=261231074107';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=261231074107';
+import{matChao}from'./cavalo.js?v=261231074107';
+export const AMB=['haras','tunel','praia','cidade','montanha','tempestade','coqueiral','mata','nado','haras','escola'],TU=[152,FIM-150];
 export const qualAmb=f=>AMB[(f-1)%11],ceuDe=f=>{const a=(f-1)%11,v=(f-1)/11|0;return[[0,1,2][v%3],[2,0,1][v%3],[3,1,3][v%3],[1,2,0][v%3],[2,0,1][v%3],4,[3,0,1][v%3],5,[3,1,2][v%3],[2,0,1][v%3],[2,1,0][v%3]][a]};
 export const uLuz={value:1};
 let GEO={};
@@ -28,6 +28,7 @@ export function adereco(t,cor){const g=new T.Group(),q=GEO[t],o=new T.Mesh(q,mat
     const f=new T.Mesh(feixe[0],feixe[1]);f.position.z=INFO[t].fundo;f.frustumCulled=false;f.renderOrder=3;g.add(f)}
   if(t==='cratera'){const a=anel();g.children.forEach(o=>o.visible=false);g.add(a)}
   g.userData={...INFO[t]};return g}
+export const peca=(t,som,lado)=>{const g=new T.Group(),o=new T.Mesh(GEO[t],mat('#ffffff',lado));o.castShadow=o.receiveShadow=true;o.frustumCulled=false;g.add(o);if(LEVE&&som){const s=new T.Mesh(GEO[t],matChao());s.frustumCulled=false;s.renderOrder=1;g.add(s)}return g};
 export function ambientes(cena,M,luzes){
   const feito={},partes=[],{sol,hemi,cheia}=luzes;let atual='haras',tem=null;const nevE=new T.Color('#0a0d12'),nev0=new T.Color(),nevE2=new T.Color();let n0=0,f0=0;
   const mt=new T.Matrix4(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0),V=new T.Vector3(),S=new T.Vector3();

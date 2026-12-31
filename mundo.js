@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=261231071708';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231071708';
-import{matChao}from'./cavalo.js?v=261231071708';
+import * as T from './three.module.js?v=261231074107';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=261231074107';
+import{matChao}from'./cavalo.js?v=261231074107';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -173,7 +173,4 @@ export function obstaculo(tipo){
 export function maca(n){const pf=[[0,-.86],[.22,-.93],[.42,-.90],[.68,-.66],[.88,-.22],[.97,.18],[.90,.55],[.68,.80],[.42,.86],[.20,.76],[.05,.60],[0,.58]].map(([x,y])=>new T.Vector2(x,y)),P=[],Nn=[],C=[],I=[],add=(g,c)=>{const k=P.length/3,p=g.attributes.position,q=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));Nn.push(q.getX(i),q.getY(i),q.getZ(i));const e=new T.Color(c);if(c==='#d3122b')e.lerp(new T.Color('#f0a12a'),Math.max(0,Math.sin(Math.atan2(p.getZ(i),p.getX(i))*2)*.35-.05)*(p.getY(i)>.2?1:.4));C.push(e.r,e.g,e.b)}for(const i of g.index.array)I.push(i+k)};
   add(new T.LatheGeometry(pf,11),'#d3122b');add(new T.CylinderGeometry(.045,.06,.55,5).rotateZ(-.2).translate(.05,.88,0),'#4a2c18');add(new T.SphereGeometry(.3,8,6).scale(1,.16,.5).rotateZ(.5).translate(.34,1.08,0),'#3f9a34');
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);const m=new T.InstancedMesh(g,MS({vertexColors:true,roughness:.28,emissive:'#5a0a10',emissiveIntensity:.35}),n);m.frustumCulled=false;m.castShadow=true;return m}
-export function podio(){const g=new T.Group(),num=(t,c)=>{const k=document.createElement('canvas');k.width=k.height=256;const x=k.getContext('2d');x.fillStyle=c;x.fillRect(0,0,256,256);x.strokeStyle='#fff3d6';x.lineWidth=10;x.strokeRect(14,14,228,228);x.fillStyle='#fff3d6';x.font='190px Titulo,Bahnschrift,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(t,124,138);const q=new T.CanvasTexture(k);q.colorSpace=T.SRGBColorSpace;q.anisotropy=8;return q};
-  [[0,1.15,'1','#c99616'],[-2.6,.75,'2','#7f8a94'],[2.6,.45,'3','#a05a2c']].forEach(([x,h,t,c])=>{const m=MS({color:c,roughness:.5}),f=MS({map:num(t,c),roughness:.5}),b=new T.Mesh(new T.BoxGeometry(2.5,h,3.7),m);b.position.set(x,h/2,0);g.add(b);const p=new T.Mesh(new T.PlaneGeometry(h*.9,h*.9),f);p.position.set(x,h/2,1.86);g.add(p);const a=new T.Mesh(new T.BoxGeometry(2.58,.08,3.78),MS({color:'#fff3d6',roughness:.6}));a.position.set(x,h,0);g.add(a)});
-  g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}});g.userData.alt=[1.19,.79,.49];g.userData.x=[0,-2.6,2.6];return g}
 export const BAIXOS=['vara','tora','sebe','agua'],ALTOS=['feno','carroca'];
