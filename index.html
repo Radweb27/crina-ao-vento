@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Crina ao Vento</title>
+<meta name="description" content="Jogo de corrida de cavalos em 3D com obstáculos, no estilo corrida sem fim. A pessoa troca de raia, salta varas, toras e cercas vivas e tenta chegar em primeiro. Dá para correr contra o computador ou com outras pessoas ao vivo na mesma pista. Campo ao entardecer, cavalo castanho e casaca vermelha.">
+<style>
+:root{--creme:#f4ead3;--tinta:#24140f;--vinho:#8f1c2b;--ouro:#e6b04a}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#b9966c;color:var(--creme);font-family:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif;user-select:none;-webkit-user-select:none}
+#tela{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+[hidden]{display:none!important}
+#carrega{position:fixed;inset:0;display:grid;place-content:center;background:#b9966c;color:var(--tinta);font-size:20px;text-align:center;padding:24px;z-index:9}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:6vmin max(6vw,24px);width:min(620px,54vw);pointer-events:none;opacity:0;visibility:hidden}
+body.menu #menu{opacity:1;visibility:visible}#menu>*{pointer-events:auto}
+#menu p.r{margin-bottom:14px;font-size:17px;font-weight:600;color:var(--tinta)}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.88;font-weight:700;color:var(--creme);text-shadow:0 3px 0 rgba(60,20,10,.45),0 10px 40px rgba(50,20,5,.45);text-wrap:balance}
+.go{background:var(--vinho);color:var(--creme);font-size:26px;font-weight:700;padding:15px 44px;border-radius:6px;align-self:flex-start;box-shadow:0 5px 0 #5d0f1a}.go:hover{background:#a32233}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #5d0f1a}
+.como{font-size:17px;line-height:1.5;color:var(--tinta);background:rgba(244,234,211,.86);border-radius:6px;padding:12px 16px;max-width:400px}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;padding:max(16px,env(safe-area-inset-top)) 22px}body.jogo #hud{opacity:1}
+#barra{position:absolute;left:50%;top:max(26px,env(safe-area-inset-top));width:min(46vw,560px);height:6px;margin-left:calc(min(46vw,560px)/-2);background:rgba(36,20,15,.55);border-radius:3px}
+#barra i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--creme)}#barra i.eu{width:22px;height:22px;margin:-11px;border-width:3px}
+.sm{text-shadow:0 2px 8px rgba(30,12,4,.75)}
+#lug{position:absolute;left:24px;top:14px;font-size:74px;line-height:1;font-weight:700}#lug small{font-size:22px;margin-left:6px;font-weight:600}
+#tmp{position:absolute;left:28px;top:90px;font-size:22px;font-variant-numeric:tabular-nums}
+#kmh{position:absolute;right:26px;bottom:18px;font-size:60px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}#kmh small{font-size:20px;margin-left:6px}
+.bt{position:absolute;right:22px;top:16px;display:flex;gap:8px;pointer-events:auto}.bt button{background:rgba(36,20,15,.62);min-height:44px;padding:0 16px;border-radius:6px;font-size:16px}
+#grita{position:fixed;left:0;right:0;top:25%;text-align:center;font-size:clamp(48px,9vw,112px);font-weight:700;pointer-events:none;opacity:0;text-shadow:0 4px 0 rgba(90,15,26,.8),0 8px 34px rgba(30,10,4,.6)}
+#grita.vai{animation:g .95s both}@keyframes g{0%{opacity:0;transform:scale(1.5)}18%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+.painel{position:fixed;inset:0;display:grid;place-items:center end;padding:24px max(6vw,24px)}
+#res{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .4s}body.fim #res{visibility:visible;opacity:1;pointer-events:auto}
+.ficha{background:var(--creme);color:var(--tinta);border-radius:8px;padding:28px 30px;width:min(430px,100%);display:grid;gap:16px;max-height:100%;overflow:auto}
+.ficha h2{font-size:44px;line-height:1;color:var(--vinho)}.ficha p{font-size:17px;line-height:1.4}
+ol{list-style:none;padding:0}li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(36,20,15,.2);font-size:19px}li b{width:32px}li i{width:14px;height:14px;border-radius:50%;flex:none}li span{flex:1}li small{opacity:.72;font-size:15px}li em{font-style:normal;font-variant-numeric:tabular-nums}li.eu{font-weight:700}
+.dois{display:flex;flex-wrap:wrap;gap:14px}.claro{background:var(--creme);color:var(--vinho);box-shadow:0 5px 0 #bfa97c}.claro:hover{background:#fff6e2}.claro:active{box-shadow:0 1px 0 #bfa97c}.dois .go{padding-inline:30px}
+.conv{display:flex;align-items:center;justify-content:space-between;gap:12px}.conv b{display:block;font-size:34px;line-height:1.1;letter-spacing:.06em}.conv .go{padding:12px 24px;font-size:20px;align-self:center}.elo{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#temcod{display:grid;gap:14px}#temcod[hidden]{display:none}.col{display:grid;gap:16px;align-content:start;min-width:0}.lin{display:flex;gap:10px}.lin input{min-width:0;flex:1}.ent{background:var(--tinta);color:var(--creme);border-radius:6px;padding:0 20px;font-size:18px}
+#sala{visibility:hidden;opacity:0;pointer-events:none}body.sala #sala{visibility:visible;opacity:1;pointer-events:auto}
+.ficha label{font-size:16px;margin-bottom:-10px}.ficha input{font:inherit;font-size:19px;padding:11px 13px;border:2px solid rgba(36,20,15,.35);border-radius:6px;background:#fffaf0;color:var(--tinta);width:100%;user-select:text;-webkit-user-select:text}.ficha input:focus-visible{outline:3px solid var(--ouro);border-color:var(--vinho)}
+.pe{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-direction:row-reverse}.sai{background:none;color:var(--vinho);font-size:18px;font-weight:600;min-height:44px;padding:0 8px;text-decoration:underline}
+.placa{position:fixed;left:0;top:0;pointer-events:none;background:rgba(36,20,15,.72);padding:3px 10px;border-radius:5px;font-size:16px;font-weight:600;white-space:nowrap}
+#pausa{background:rgba(36,20,15,.5);place-items:center;z-index:5}
+@media(max-aspect-ratio:4/5){#menu{width:100%;justify-content:space-between;padding:7vh 24px 6vh}.go{align-self:stretch}h1{font-size:15vw}.como{max-width:none}.painel{place-items:end center;padding:16px}#barra{top:auto;bottom:max(26px,env(safe-area-inset-bottom));width:52vw;left:22px;margin:0}#kmh{font-size:44px}#lug{font-size:60px}#tmp{top:76px}}
+@media(max-height:480px){#menu{gap:10px;padding-block:12px}h1{font-size:15vh}.go{padding:10px 32px;font-size:21px}.como{font-size:15px;padding:8px 12px}.ficha{padding:14px 20px;gap:8px}.ficha h2{font-size:28px}li{padding:4px 0;font-size:16px}#lug{font-size:50px}#tmp{top:66px}#kmh{font-size:42px}}
+@media(max-height:480px) and (min-aspect-ratio:5/4){#sala{padding:12px;place-items:center}#sala .ficha{width:min(740px,100%);grid-template-columns:1fr 1fr;gap:26px}.col{gap:12px}#sala .ficha input{padding:8px 12px}#sala .ficha p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#grita.vai{animation-duration:.95s;animation-timing-function:steps(1)}}
+</style></head><body class="menu"><canvas id="tela"></canvas><div id="carrega">Preparando os cavalos…</div>
+<main id="menu"><div><p class="r">RAD GAMES</p><h1>Crina ao Vento</h1></div><div style="display:grid;gap:18px"><div class="dois"><button class="go" id="correr">Correr</button><button class="go claro" id="alguem">Correr com alguém</button></div><p class="como" id="como"></p></div></main>
+<div id="hud"><div id="lug" class="sm">4º<small>de 4</small></div><div id="tmp" class="sm">0:00,0</div><div id="barra"></div><div id="kmh" class="sm">0<small>km/h</small></div><div class="bt"><button id="bs">Som ligado</button><button id="bp">Pausa</button></div></div>
+<div id="n0" class="placa" hidden></div><div id="n1" class="placa" hidden></div><div id="n2" class="placa" hidden></div><div id="n3" class="placa" hidden></div>
+<div id="sala" class="painel"><div class="ficha"><div class="col"><h2>Sala da corrida</h2><div id="conv" class="conv" hidden><p>Código <b id="codv"></b></p><button class="go" id="convidar">Convidar</button></div><p id="elo" class="elo" hidden></p><label for="nome">Seu nome na corrida</label><input id="nome" maxlength="14" autocomplete="off" placeholder="Como quer aparecer"></div><div class="col"><ol id="sl"></ol><p id="sm" aria-live="polite"></p><button class="go" id="largar" hidden>Dar a largada</button><form id="fcod"><div id="temcod" hidden><label for="cod">Recebeu um código?</label><div class="lin"><input id="cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código da sala"><button class="ent">Entrar</button></div></div></form><div class="pe"><button id="sairsala" class="sai">Voltar</button></div></div></div></div>
+<div id="grita" aria-live="polite"></div>
+<div id="res" class="painel"><div class="ficha"><h2 id="rt"></h2><p id="rs"></p><ol id="rl"></ol><button class="go" id="denovo">Correr de novo</button></div></div>
+<div id="pausa" class="painel" hidden><div class="ficha"><h2>Corrida parada</h2><button class="go" id="segue">Continuar</button></div></div>
+<script>document.getElementById('como').textContent=matchMedia('(pointer:coarse)').matches?'Deslize para os lados para trocar de raia e para cima para saltar. Feno e carroça não dá para saltar: desvie.':'Setas ← → trocam de raia, ↑ ou espaço salta. Feno e carroça não dá para saltar: desvie.';</script>
+<script type="module">
+const c=document.getElementById('carrega'),diz=t=>{if(c.isConnected)c.textContent=t};
+try{
+  diz('Preparando a pista…');const j=await import('./jogo.js');
+  diz('Buscando os cavalos…');const r=await fetch('./modelo.json');if(!r.ok)throw Error('modelo '+r.status);
+  const L=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await L.read();if(done)break;p.push(value);n+=value.length;diz('Buscando os cavalos… '+Math.min(99,Math.round(n/4651558*100))+'%')}
+  const m=JSON.parse(await new Blob(p).text());diz('Selando os cavalos…');await new Promise(f=>setTimeout(f,40));await j.comeca(m)
+}catch(e){console.error(e);diz('O jogo não abriu. Atualize a página e tente de novo. ('+e.message+')')}
+</script></body></html>
