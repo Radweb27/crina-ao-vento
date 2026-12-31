@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=261231171811';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231171811';
-import{matChao}from'./cavalo.js?v=261231171811';
+import * as T from './three.module.js?v=261231173808';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=261231173808';
+import{matChao}from'./cavalo.js?v=261231173808';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -142,7 +142,7 @@ export function mundo(cena,sol,leve){
   bal.traverse(o=>{if(o.material)o.material.defines={...(o.material.defines||{}),RETO:1}});cena.add(bal);
   const letra=(t,f,c,w=1024,h=160)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.fillStyle=f;x.fillRect(0,0,w,h);x.fillStyle=c;x.font='700 '+h*.62+'px Titulo,Bahnschrift,"Arial Narrow",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.54);const q=new T.CanvasTexture(k);q.colorSpace=T.SRGBColorSpace;q.anisotropy=8;return q};
   const port=(z,t,f,c)=>{for(const s of[-1,1]){const p=new T.Mesh(new T.BoxGeometry(.5,6.4,.5),cor('#ece4d2'));p.position.set(s*8.2,3.2,z);p.castShadow=true;cena.add(p)}const b=new T.Mesh(new T.BoxGeometry(17,1.6,.4),[cor(f),cor(f),cor(f),cor(f),MS({map:letra(t,f,c),roughness:.7}),cor(f)]);b.position.set(0,6.2,z);b.castShadow=true;cena.add(b)};
-  port(-9,'RAD GAMES','#b51c35','#fff3d6');port(-FIM,'CHEGADA','#fff3d6','#b51c35');
+  port(-9,'LARGADA','#b51c35','#fff3d6');port(-FIM,'CHEGADA','#fff3d6','#b51c35');
   {const k=document.createElement('canvas');k.width=512;k.height=64;const x=k.getContext('2d');for(let i=0;i<32;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#1b1512':'#efe6d2';x.fillRect(i*16,j*16,16,16)}const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(14.6,1.8),MS({map:t,roughness:.9}));m.rotation.x=-Math.PI/2;m.position.set(0,.015,-FIM);m.receiveShadow=true;cena.add(m)}
   {const l=[],ha=[];for(let i=0;i<64;i++){const s=i%2?1:-1,z=i<24?-(i>>1)*7-2:-FIM+130-((i-24)>>1)*8;ha.push(new T.Matrix4().makeTranslation(s*8.0,1.9,z));l.push({m:new T.Matrix4().makeTranslation(s*8.0,3.35,z),c:new T.Color(['#a3122a','#e9b44c','#f3e8cf','#2d4f7c'][(i>>1)%4])})}
    trecho(new T.CylinderGeometry(.03,.035,3.9,6),branco,ha,true);const g=new T.PlaneGeometry(1.1,.7,8,1);g.rotateY(Math.PI/2);g.translate(0,0,.55);const m=MS({side:T.DoubleSide,roughness:.8});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(position.z*6.-uT*7.+instanceMatrix[3].z)*.13*position.z;')};trecho(g,m,l,true)}

@@ -1,4 +1,4 @@
-import{conta as P,salva,codigo}from'./perfil.js?v=261231171811';
+import{conta as P,salva,codigo}from'./perfil.js?v=261231173808';
 export const SERVIDOR={url:'',chave:''};
 export const ligado=()=>!!(SERVIDOR.url&&SERVIDOR.chave);
 const K='crina-sessao',KV='crina-volta';let s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
@@ -15,6 +15,6 @@ export const desce=async()=>{if(!logado())return false;const l=await pede('/rest
 export const registra=(f,l,t,q)=>{if(logado())pede('/rest/v1/rpc/registra_corrida',{p_fase:f,p_lugar:l,p_tempo:+t.toFixed(2),p_quedas:q}).then(sobe).catch(e=>console.warn(e.message))};
 export const ranking=(cidade,uf)=>pede('/rest/v1/rpc/ranking_cidade',{p_cidade:cidade,p_uf:uf});
 export const apaga=async()=>{if(logado())await pede('/rest/v1/rpc/apaga_conta');guardaS(null);try{for(const k of Object.keys(localStorage))if(k.startsWith('crina')||k==='nome')localStorage.removeItem(k)}catch(e){}};
-export const sai=()=>guardaS(null);
+export const sai=async()=>{await sobe();await pede('/auth/v1/logout').catch(()=>{});guardaS(null);for(const k of Object.keys(localStorage))if(k.startsWith('crina'))localStorage.removeItem(k)};
 export const UFS='AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
 const cid={};export const cidades=async uf=>cid[uf]||(cid[uf]=(await(await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/'+uf+'/municipios')).json()).map(m=>m.nome));

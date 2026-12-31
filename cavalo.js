@@ -1,5 +1,5 @@
-import * as T from './three.module.js?v=261231171811';
-import{uK,uZ,GL,LEVE}from'./curva.js?v=261231171811';
+import * as T from './three.module.js?v=261231173808';
+import{uK,uZ,GL,LEVE}from'./curva.js?v=261231173808';
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
 let M,G={};
 export const vento={value:0};
@@ -13,7 +13,7 @@ export function carrega(m){
     if(q.c)B('cor',dec(q.c,Uint8Array),3,true);
     B('ro',dec(q.r,Uint8Array),1,true);B('tin',dec(q.t,Uint8Array),1,true);
     g.setIndex(new T.BufferAttribute(dec(q.i,Uint32Array),1));g.boundingSphere=new T.Sphere(new T.Vector3(.2,1.2,0),3);G[k]=g}
-  G.genteM=junta(homem(G.gente),G.cabM);G.gente=junta(G.gente,G.cabF);for(const[k,g]of[['F',G.gente],['M',G.genteM]]){G['meio'+k]=leve(g,.033);G['longe'+k]=leve(g,.068);if(LEVE)G['min'+k]=leve(g,.118)}
+  G.genteM=junta(homem(G.gente),G.cabM);G.gente=junta(G.gente,G.cabF);for(const[k,g]of[['F',G.gente],['M',G.genteM]]){G['meio'+k]=leve(g,LEVE?.047:.033);G['longe'+k]=leve(g,LEVE?.075:.068);if(LEVE){G['min'+k]=leve(g,.118);G['chao'+k]=leve(g,.17)}}
 }
 function homem(g){const o=g.clone(),p=o.attributes.position,t=o.attributes.tin,f=(v,a,b)=>T.MathUtils.smoothstep(v,a,b);
   for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
@@ -154,7 +154,7 @@ export class Cavalo{
     const sk=new T.Skeleton(bs,bs.map(b=>b.matrixWorld.clone().invert()));this.novo=true;sk.update=()=>{if(this.novo){this.novo=false;T.Skeleton.prototype.update.call(sk)}};
     const u=this.u;this.sk=sk;this.malha={};this.nivel=-1;this.mat={leve:matLeve(u)};
     const poe=(k,g,m)=>{const o=new T.SkinnedMesh(g,m);o.bindMode='detached';o.bind(sk,new T.Matrix4());o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.visible=false;this.dentro.add(o);return this.malha[k]=o};this.poe=poe;
-    poe('meio',G.meioF,this.mat.leve);poe('longe',G.longeF,this.mat.leve);if(LEVE){poe('min',G.minF,this.mat.leve);const o=this.somb=new T.SkinnedMesh(G.minF,matChao('cav'));o.bindMode='detached';o.bind(sk,new T.Matrix4());o.frustumCulled=false;o.visible=false;o.renderOrder=1;this.dentro.add(o)}
+    poe('meio',G.meioF,this.mat.leve);poe('longe',G.longeF,this.mat.leve);if(LEVE){poe('min',G.minF,this.mat.leve);const o=this.somb=new T.SkinnedMesh(G.chaoF,matChao('cav'));o.bindMode='detached';o.bind(sk,new T.Matrix4());o.frustumCulled=false;o.visible=false;o.renderOrder=1;this.dentro.add(o)}
     this.red=[1,-1].map(s=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(13*4*3),3));const ix=[];for(let i=0;i<12;i++)for(let j=0;j<4;j++){const a=i*4+j,b=i*4+(j+1)%4;ix.push(a,b,a+4,b,b+4,a+4)}g.setIndex(ix);
       const m=new T.Mesh(g,new T.MeshStandardMaterial({color:'#2a120a',roughness:.5,side:T.DoubleSide}));m.frustumCulled=false;m.visible=false;this.dentro.add(m);return{m,s}});
     this.fase=Math.random();this.gal=0;this.ar=0;this.queda=-1;this.passos=[];this.vel=0;this.t=Math.random()*9;this.cauda=0;this.incl=0;this.mostraGente=true;this.emp=0;this.hum='';this.vp=0;this.presos=[];this.veste(veste||{});
@@ -162,7 +162,7 @@ export class Cavalo{
   veste(v){const u=this.u,c=PELAGEM[v.p]||PELAGEM.castanho,S=(k,x)=>u[k].value.set(x);this.roupa=v;S('uA',c.pelo);S('uB',c.ponta);S('uC',c.claro);S('uCr',c.crina);S('uCl',c.crinaL);u.uK2.value.set(c.pontas,c.mancha,c.estrela,c.meias);
     S('uJ',v.j||'#a3122a');S('uJ2',v.j2||'#f1e6cf');S('uM',v.m||v.j||'#a3122a');S('uM2',v.m2||v.j2||'#f1e6cf');
     if(v.sk)S('uSk',v.sk);else u.uSk.value.setRGB(.7216,.4314,.3098);if(v.cb)S('uCb',v.cb);else u.uCb.value.setRGB(.2392,.0745,.0275);S('uOl',v.ol||'#6b4423');u.uBa.value=v.ba||0;if(v.cp)S('uCp',v.cp);else u.uCp.value.setRGB(.0235,.0235,.0353);if(v.s)S('uSl',v.s);else u.uSl.value.setRGB(.1608,.0667,.0275);
-    this.brilho=c.brilho;if(this.mat.corpo&&!LEVE)this.mat.corpo.sheenColor.set(c.brilho);const h=v.h?'M':'F';this.malha.meio.geometry=G['meio'+h];this.malha.longe.geometry=G['longe'+h];if(this.somb)this.somb.geometry=this.malha.min.geometry=G['min'+h];if(this.malha.gente)this.malha.gente.geometry=v.h?G.genteM:G.gente;
+    this.brilho=c.brilho;if(this.mat.corpo&&!LEVE)this.mat.corpo.sheenColor.set(c.brilho);const h=v.h?'M':'F';this.malha.meio.geometry=G['meio'+h];this.malha.longe.geometry=G['longe'+h];if(this.somb){this.somb.geometry=G['chao'+h];this.malha.min.geometry=G['min'+h]}if(this.malha.gente)this.malha.gente.geometry=v.h?G.genteM:G.gente;
     if(v.pena&&!this.pena){const g=new T.Group();for(let i=0;i<9;i++){const f=new T.Mesh(PENA||(PENA=pena()),new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide}));f.rotation.set((i-4)*.16,0,.15+(i%3)*.17);f.scale.setScalar(.8+.25*((i*7)%4)/3);f.castShadow=true;g.add(f)}const a=this.b.cabeca.userData.a,x=new T.Group();g.position.set(1.02-a[0],2.02-a[1],-a[2]);x.add(g);x.matrixAutoUpdate=false;x.matrix.copy(this.b.cabeca.matrixWorld);this.dentro.add(x);this.pena=x}
     if(this.pena){this.pena.visible=!!v.pena;if(v.pena)this.pena.children[0].children.forEach((f,i)=>f.material.color.set(i%2?v.j2||'#f1e6cf':v.pena))}}
   detalhe(n,proxy){if(LEVE)proxy=false;if(this.nivel===n&&this.proxy===!!proxy)return;this.nivel=n;this.proxy=!!proxy;if(n===0&&!this.malha.corpo){const u=this.u,ms={corpo:matCorpo(u),resto:matResto(u,0),gente:matResto(u,1),pelo:matPelo(u)};if(!LEVE)ms.corpo.sheenColor.set(this.brilho);Object.assign(this.mat,ms);for(const k in ms)this.poe(k,k==='gente'&&this.roupa.h?G.genteM:G[k],ms[k])}

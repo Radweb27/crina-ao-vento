@@ -1,8 +1,8 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=261231171811';
-import{qualAmb}from'./ambientes.js?v=261231171811';
-import{PELAGEM}from'./cavalo.js?v=261231171811';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=261231171811';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,cidades,UFS}from'./servidor.js?v=261231171811';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=261231173808';
+import{qualAmb}from'./ambientes.js?v=261231173808';
+import{PELAGEM}from'./cavalo.js?v=261231173808';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=261231173808';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=261231173808';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
@@ -68,10 +68,11 @@ export function telas(jogo){
   if(matchMedia('(display-mode:standalone)').matches||navigator.standalone||location.protocol==='file:')$('minst').hidden=true;
   $('mcav').onclick=cavalo;$('mpes').onclick=pessoa;$('mloj').onclick=()=>lojas();$('mmap').onclick=()=>mapa();$('mvida').onclick=()=>lojas('vidas');$('mmoeda').onclick=()=>lojas('moedas');for(const b of $('abas').children)b.onclick=()=>lojas(b.dataset.a);$('mpod').onclick=quadro;$('minst').onclick=instala;$('mnomeb').onclick=()=>conta();$('irloja').onclick=()=>{$('irmenu').onclick();lojas()};
   document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=menu);
-  const conta=()=>{const tem=!!P.nome;$('ctt').textContent=tem?'Sua conta':'Entre no haras';$('nome').value=P.nome||P.sugere||'';$('ctok').textContent=tem?'Salvar':'Começar';$('ctv').hidden=$('ctap').hidden=!tem||!P.aceite;$('cte').hidden=true;$('ctg').hidden=$('ctou').hidden=logado();$('ctgb').hidden=ligado();$('ctlog').hidden=!logado();$('ctac').checked=!!P.aceite;$('ctacl').hidden=!!P.aceite;$('ctsub').textContent=!tem&&jogo.convidado()?'Você foi chamado para correr! Diga seu apelido e entre na sala.':tem?P.aceite?'Seu apelido é o que os outros jogadores veem.':'Só falta aceitar os termos para continuar.':'Escolha seu cavalo, chame a turma e corra.';vai('conta')};
+  const conta=()=>{const tem=!!P.nome;$('ctt').textContent=tem?'Sua conta':'Entre no haras';$('nome').value=P.nome||P.sugere||'';$('ctok').textContent=tem?'Salvar':'Começar';$('ctv').hidden=$('ctap').hidden=!tem||!P.aceite;$('cte').hidden=true;$('ctg').hidden=$('ctou').hidden=logado();$('ctgb').hidden=ligado();$('ctlog').hidden=$('ctsair').hidden=!logado();$('ctrec').hidden=logado();$('ctac').checked=!!P.aceite;$('ctacl').hidden=!!P.aceite;$('ctsub').textContent=!tem&&jogo.convidado()?'Você foi chamado para correr! Diga seu apelido e entre na sala.':tem?P.aceite?'Seu apelido é o que os outros jogadores veem.':'Só falta aceitar os termos para continuar.':'Escolha seu cavalo, chame a turma e corra.';vai('conta')};
   const erro=t=>{$('cte').textContent=t;$('cte').hidden=false};
   $('ctg').onclick=()=>{if(!ligado()){erro('A entrada com Google será ligada em breve. Por enquanto, comece com um apelido.');return}if(!P.aceite&&!$('ctac').checked){erro('Marque o aceite dos termos para continuar.');return}P.aceite=P.aceite||new Date().toISOString().slice(0,10);salva();entraGoogle()};
   $('fconta').onsubmit=e=>{e.preventDefault();const n=$('nome').value.replace(/\s+/g,' ').trim().slice(0,14);if(n.length<2){erro('Escreva pelo menos 2 letras.');$('nome').focus();return}if(NOMEFEIO.test(n)){erro('Escolha outro apelido, sem palavrão, telefone ou e-mail.');$('nome').focus();return}if(!$('ctac').checked){erro('Marque o aceite dos termos para continuar.');return}const nova=!P.nome;P.nome=n;P.aceite=P.aceite||new Date().toISOString().slice(0,10);delete P.sugere;salva();sobe().catch(()=>{});document.activeElement.blur();if(nova&&jogo.convidado()){P.pel=Math.random()*PEL.length|0;P.pes=Math.random()*PESSOAS.length|0;salva();jogo.visual();menu();jogo.pronto()}else if(nova){primeira=true;cavalo()}else{menu();jogo.pronto()}};
+  $('ctsair').onclick=()=>confirma('Sair da conta?','Seu progresso fica guardado. Para voltar, toque em Entrar com Google.','Sair',async()=>{try{await saiConta();location.hash='';location.reload()}catch(e){aviso('Sem internet para guardar seu progresso. Tente de novo antes de sair.')}});
   $('ctap').onclick=()=>confirma('Apagar sua conta?','Some tudo: apelido, fases, moedas e compras. Não dá para desfazer.','Apagar tudo',async()=>{try{await apaga();location.hash='';location.reload()}catch(e){aviso('Não deu para apagar agora. Confira a internet e tente de novo.')}},true);
   if(P.nome&&P.aceite)menu();else conta();
   voltaG().then(async v=>{if(!v)return;await desce();if(!P.nome){conta();$('ctsub').textContent='Pronto! Agora escolha o apelido que os outros vão ver.';return}await sobe();jogo.visual();menu();aviso('Conta Google ligada. Seu progresso está guardado.')}).catch(e=>{console.warn(e.message);aviso('O Google não respondeu. Tente de novo.')});
