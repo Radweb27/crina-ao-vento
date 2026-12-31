@@ -1,0 +1,20 @@
+import{conta as P,salva,codigo}from'./perfil.js?v=261231175036';
+export const SERVIDOR={url:'',chave:''};
+export const ligado=()=>!!(SERVIDOR.url&&SERVIDOR.chave);
+const K='teste-sessao',KV='teste-volta';let s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+const guardaS=d=>{s=d&&d.access_token?{a:d.access_token,r:d.refresh_token,e:Date.now()+(d.expires_in-60)*1000}:null;try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
+export const logado=()=>ligado()&&!!s;
+const pede=async(c,corpo,anon)=>{const h={apikey:SERVIDOR.chave,'Content-Type':'application/json'};if(!anon&&s){if(Date.now()>s.e)await renova();if(s)h.Authorization='Bearer '+s.a}const r=await fetch(SERVIDOR.url+c,{method:'POST',headers:h,body:JSON.stringify(corpo||{})});if(!r.ok)throw Error('servidor '+r.status);const t=await r.text();return t?JSON.parse(t):null};
+const renova=async()=>{try{guardaS(await pede('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.r},true))}catch(e){if(/ 4/.test(e.message))guardaS(null);throw e}};
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+export const entraGoogle=async()=>{const v=b64u(crypto.getRandomValues(new Uint8Array(48)));localStorage.setItem(KV,v);const d=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));location.href=SERVIDOR.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)+'&code_challenge='+d+'&code_challenge_method=s256'};
+export const volta=async()=>{const q=new URLSearchParams(location.search),c=q.get('code'),v=localStorage.getItem(KV);if(!ligado()||!c||!v)return false;localStorage.removeItem(KV);history.replaceState(null,'',location.pathname);guardaS(await pede('/auth/v1/token?grant_type=pkce',{auth_code:c,code_verifier:v},true));return !!s};
+const GUARDA=['nome','pel','pes','far','fase','macas','vidas','moedas','tem','usa','podios','melhor','pts','zerou'];
+export const sobe=async()=>{if(!logado())return;const g={};for(const k of GUARDA)if(P[k]!==undefined)g[k]=P[k];await pede('/rest/v1/rpc/salva_perfil',{p_apelido:P.nome,p_cidade:P.cidade||'',p_uf:P.uf||'',p_visual:codigo(),p_progresso:g})};
+export const desce=async()=>{if(!logado())return false;const l=await pede('/rest/v1/rpc/meu_perfil'),m=Array.isArray(l)?l[0]:l;if(!m||!m.progresso)return false;if((m.progresso.fase||1)>=P.fase)for(const k of GUARDA)if(m.progresso[k]!==undefined)P[k]=m.progresso[k];P.cidade=m.cidade||P.cidade;P.uf=m.uf||P.uf;salva();return true};
+export const registra=(f,l,t,q)=>{if(logado())pede('/rest/v1/rpc/registra_corrida',{p_fase:f,p_lugar:l,p_tempo:+t.toFixed(2),p_quedas:q}).then(sobe).catch(e=>console.warn(e.message))};
+export const ranking=(cidade,uf)=>pede('/rest/v1/rpc/ranking_cidade',{p_cidade:cidade,p_uf:uf});
+export const apaga=async()=>{if(logado())await pede('/rest/v1/rpc/apaga_conta');guardaS(null);try{for(const k of Object.keys(localStorage))if(k.startsWith('crina')||k==='nome')localStorage.removeItem(k)}catch(e){}};
+export const sai=async()=>{await sobe();await pede('/auth/v1/logout').catch(()=>{});guardaS(null);for(const k of Object.keys(localStorage))if(k.startsWith('crina'))localStorage.removeItem(k)};
+export const UFS='AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const cid={};export const cidades=async uf=>cid[uf]||(cid[uf]=(await(await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/'+uf+'/municipios')).json()).map(m=>m.nome));
