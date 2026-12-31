@@ -45,6 +45,7 @@ export function vida(){if(!c)return;if(c.state!=='running'){c.resume();descansa(
 export function buzina(){if(!c)return;const t=c.currentTime;for(const[a,d]of[[0,.13],[.2,.34]])for(const f of[392,494])osc('square',f,t+a,d,env(t+a,.045,d,efe))}
 export function areia(){if(!c)return;const t=c.currentTime;osc('triangle',150,t,.28,env(t,.4,.28,efe),70);osc('square',620,t+.05,.05,env(t+.05,.05,.05,efe));osc('square',740,t+.14,.05,env(t+.14,.05,.05,efe))}
 export function agua(){if(!c)return;const t=c.currentTime;osc('sine',900,t,.5,env(t,.20,.5,efe),1900);osc('sine',240,t+.1,.5,env(t+.1,.35,.5,efe),90)}
+export function assobio(){if(!c)return;const t=c.currentTime;osc('sine',1500,t,.75,env(t,.16,.75,efe),260)}
 export function tombo(){if(!c)return;const t=c.currentTime;osc('sine',95,t,.5,env(t,.9,.5,efe),32);chi(t,.25,'lowpass',500,.5,efe)}
 export function estalo(){if(!c)return;const t=c.currentTime;chi(t,.06,'bandpass',1700,.35,efe);osc('triangle',420,t+.03,.09,env(t+.03,.16,.09,efe),180)}
 export function remada(){if(!c)return;const t=c.currentTime;chi(t,.13,'lowpass',900,.16,efe);osc('sine',300,t,.12,env(t,.07,.12,efe),520)}
