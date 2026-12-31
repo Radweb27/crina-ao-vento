@@ -33,3 +33,11 @@ export function batimento(){ // chamado a cada quadro
 export function maca(n){if(!c)return;const t=c.currentTime,k=76+[0,2,4,7,9,12][Math.min(5,n)];osc('triangle',N(k),t,.16,env(t,.22,.16,efe));osc('sine',N(k+12),t+.03,.12,env(t+.03,.1,.12,efe));}
 export function festa(){if(!c)return;const t=c.currentTime;[62,66,69,74,78,81].forEach((n,i)=>{const q=t+i*.11;osc('sawtooth',N(n),q,i>4?1.1:.2,env(q,.13,i>4?1.1:.2,efe));osc('triangle',N(n+12),q,.2,env(q,.08,.2,efe))})}
 export function vida(){if(!c)return;if(c.state!=='running'){c.resume();descansa()}const t=c.currentTime;[72,76,79,84].forEach((n,i)=>osc('triangle',N(n),t+i*.08,.3,env(t+i*.08,.25,.3,efe)))}
+export function buzina(){if(!c)return;const t=c.currentTime;for(const[a,d]of[[0,.13],[.2,.34]])for(const f of[392,494])osc('square',f,t+a,d,env(t+a,.045,d,efe))}
+export function areia(){if(!c)return;const t=c.currentTime;osc('triangle',150,t,.28,env(t,.4,.28,efe),70);osc('square',620,t+.05,.05,env(t+.05,.05,.05,efe));osc('square',740,t+.14,.05,env(t+.14,.05,.05,efe))}
+export function agua(){if(!c)return;const t=c.currentTime;osc('sine',900,t,.5,env(t,.20,.5,efe),1900);osc('sine',240,t+.1,.5,env(t+.1,.35,.5,efe),90)}
+export function tombo(){if(!c)return;const t=c.currentTime;osc('sine',95,t,.5,env(t,.9,.5,efe),32);chi(t,.25,'lowpass',500,.5,efe)}
+export function estalo(){if(!c)return;const t=c.currentTime;chi(t,.06,'bandpass',1700,.35,efe);osc('triangle',420,t+.03,.09,env(t+.03,.16,.09,efe),180)}
+export function remada(){if(!c)return;const t=c.currentTime;chi(t,.13,'lowpass',900,.16,efe);osc('sine',300,t,.12,env(t,.07,.12,efe),520)}
+export function trovao(){if(!c)return;const t=c.currentTime;osc('sine',85,t,1.3,env(t,.7,1.3,efe),28);chi(t,.5,'lowpass',260,.9,efe);chi(t+.3,.8,'lowpass',160,.7,efe)}
+export function cadeado(){if(!c)return;const t=c.currentTime;osc('square',1300,t,.05,env(t,.10,.05,efe));osc('triangle',520,t+.09,.18,env(t+.09,.25,.18,efe),1040)}
