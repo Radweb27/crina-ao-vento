@@ -1,6 +1,6 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=261231082351';
-import{qualAmb}from'./ambientes.js?v=261231082351';
-import{PELAGEM}from'./cavalo.js?v=261231082351';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=261231082723';
+import{qualAmb}from'./ambientes.js?v=261231082723';
+import{PELAGEM}from'./cavalo.js?v=261231082723';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;

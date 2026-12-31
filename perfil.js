@@ -1,5 +1,5 @@
-import{MAPAS}from'./cenarios.js?v=261231082351';
-import{PELAGEM}from'./cavalo.js?v=261231082351';
+import{MAPAS}from'./cenarios.js?v=261231082723';
+import{PELAGEM}from'./cavalo.js?v=261231082723';
 export const PEL=Object.keys(PELAGEM);
 export const PESSOAS=[{n:'Lia'},{n:'Dandara',sk:'#6b3d25',cb:'#0c0806'},{n:'Ruiva',sk:'#d99a78',cb:'#8f2f0c'},{n:'Nara',sk:'#a8683f',cb:'#100a08'},{n:'Bento',h:1},{n:'Kauê',h:1,sk:'#9a5c36',cb:'#0d0907'},{n:'Zumbi',h:1,sk:'#4f2c1a',cb:'#080605'},{n:'Otto',h:1,sk:'#dba386',cb:'#a5702c'}];
 export const FARDAS=[['Vermelha','#a3122a','#f1e6cf'],['Azul','#174a94','#f2efe6'],['Verde','#1b6b42','#f3e4b8'],['Dourada','#d08f14','#241512'],['Roxa','#5b2a78','#f0d9f2'],['Preta','#1b1b20','#e2b13c'],['Rosa','#c93a77','#fff0f4'],['Branca','#e6e0d2','#a3122a']];

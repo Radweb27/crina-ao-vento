@@ -1,13 +1,13 @@
-import * as T from './three.module.js?v=261231082351';
-import{carrega,Cavalo,vento as uVento,uSol}from'./cavalo.js?v=261231082351';
-import{mundo,obstaculo,maca,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js?v=261231082351';
-import{LEVE,TOQUE,GL,uK,uZ,traca,reta,olha,desvio,giro,rumo,aperto}from'./curva.js?v=261231082351';
-import{conta as P,salva,usa,FASES,VER,codigo as meuVisual,aparencia,NOMES,PEL}from'./perfil.js?v=261231082351';
-import{telas}from'./telas.js?v=261231082351';
-import{ambientes,carregaAd,adereco,peca,info,qualAmb,ceuDe,pronta,saltoDe,TU}from'./ambientes.js?v=261231082351';
-import*as som from'./som.js?v=261231082351';
-import{CENA,TINTA}from'./cenarios.js?v=261231082351';
-import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js?v=261231082351';
+import * as T from './three.module.js?v=261231082723';
+import{carrega,Cavalo,vento as uVento,uSol}from'./cavalo.js?v=261231082723';
+import{mundo,obstaculo,maca,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js?v=261231082723';
+import{LEVE,TOQUE,GL,uK,uZ,traca,reta,olha,desvio,giro,rumo,aperto}from'./curva.js?v=261231082723';
+import{conta as P,salva,usa,FASES,VER,codigo as meuVisual,aparencia,NOMES,PEL}from'./perfil.js?v=261231082723';
+import{telas}from'./telas.js?v=261231082723';
+import{ambientes,carregaAd,adereco,peca,info,qualAmb,ceuDe,pronta,saltoDe,TU}from'./ambientes.js?v=261231082723';
+import*as som from'./som.js?v=261231082723';
+import{CENA,TINTA}from'./cenarios.js?v=261231082723';
+import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js?v=261231082723';
 const $=i=>document.getElementById(i),leve=LEVE,LX=2.75,NR=5,FX=[-2,-1,0,1,2].map(i=>i*LX),NC=15,QUEDAS=5,ZP=-(FIM+31);
 let espera=null,SA={dur:.86,alt:1.42},DF=0;
 export async function comeca(modelo,resto){
