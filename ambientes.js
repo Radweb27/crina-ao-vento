@@ -1,7 +1,7 @@
-import * as T from './three.module.js?v=261231031221';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231031221';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=261231031221';
-import{matChao}from'./cavalo.js?v=261231031221';
+import * as T from './three.module.js?v=261231071708';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=261231071708';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=261231071708';
+import{matChao}from'./cavalo.js?v=261231071708';
 export const AMB=['haras','tunel','praia','cidade','montanha','tempestade','coqueiral','mata','nado','labirinto','escola'],TU=[152,FIM-150];
 export const qualAmb=f=>AMB[(f-1)%11],ceuDe=f=>{const a=(f-1)%11,v=(f-1)/11|0;return[[0,1,2][v%3],[2,0,1][v%3],[3,1,3][v%3],[1,2,0][v%3],[2,0,1][v%3],4,[3,0,1][v%3],5,[3,1,2][v%3],[2,0,1][v%3],[2,1,0][v%3]][a]};
 export const uLuz={value:1};
