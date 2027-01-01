@@ -1,11 +1,11 @@
-import{entra,ABERTA,limpaCodigo}from'./sala.js?v=270101113422';
-import{conta as P,salva,FASES}from'./perfil.js?v=270101113422';
-export const ONLINE=ABERTA;
+import{entra,ABERTA,PUBLICO,TAMC,limpaCodigo}from'./sala.js?v=270101120904';
+import{conta as P,salva,FASES}from'./perfil.js?v=270101120904';
+export const ONLINE=ABERTA&&PUBLICO;
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID=/^[A-HJKMNP-Z2-9]{6}$/;
 const meuId=()=>{if(!ID.test(P.uid||'')){P.uid=Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>LET[v%LET.length]).join('');salva()}return P.uid};
 export function online({icone,limpa,retratoDe,visual,sala,abreSala,entraSala,volta,confirma,aviso,som}){
-  if(!ABERTA)return{abre(){},liga(){}};
+  if(!ONLINE)return{abre(){},liga(){}};
   let s=null,abrindo=false,aba='todos',suja=true,ultE='',pend=null,visto=new Set(),respondi=new Set(),conv=null;
   const estado=()=>{const c=document.body.className;return c==='jogo'||c==='fim'||c==='passa'?'corre':c==='sala'?'sala':'livre'};
   const eu=()=>({u:meuId(),n:P.nome||'Alguém',f:Math.min(P.fase,FASES.length),p:visual(),e:estado()});
@@ -14,7 +14,7 @@ export function online({icone,limpa,retratoDe,visual,sala,abreSala,entraSala,vol
   const liga=async()=>{if(s||abrindo||!P.nome||!P.aceite||P.vis!==1)return;abrindo=true;try{const x=await entra(()=>{suja=true},()=>{},'JOGADORES1',{cheia:60,ritmo:2800,calado:11000});if(P.vis!==1){x.sai();return}s=x;s.poe(eu());suja=true}catch(e){console.warn(e.message)}finally{abrindo=false;suja=true}};
   const desliga=()=>{if(s){s.sai();s=null}suja=true};
   const convida=async j=>{if(!s)return;aviso('Abrindo a sala…');const c=await abreSala();if(!c||!s){aviso('A sala não abriu. Tente de novo.');return}pend={k:Math.random().toString(36).slice(2,8),n:j.n,t:Date.now()};s.poe({v:{p:j.u,c,k:pend.k}});setTimeout(()=>{if(s)s.poe({v:null})},45000);aviso('Convite enviado para '+j.n+'.')};
-  const recebe=()=>{for(const j of lista()){const v=j.r.v;if(v&&v.p===P.uid&&typeof v.k==='string'&&v.k.length<12&&!visto.has(v.k)&&limpaCodigo(v.c).length===5&&estado()!=='corre'&&!conv){visto.add(v.k);conv={j,k:v.k,c:limpaCodigo(v.c)};$('cvn2').textContent=j.n+' convidou você para correr!';$('convite').hidden=false;som.chegou();clearTimeout(conv.t);conv.t=setTimeout(()=>responde(0),40000)}
+  const recebe=()=>{for(const j of lista()){const v=j.r.v;if(v&&v.p===P.uid&&typeof v.k==='string'&&v.k.length<12&&!visto.has(v.k)&&limpaCodigo(v.c).length===TAMC&&estado()!=='corre'&&!conv){visto.add(v.k);conv={j,k:v.k,c:limpaCodigo(v.c)};$('cvn2').textContent=j.n+' convidou você para correr!';$('convite').hidden=false;som.chegou();clearTimeout(conv.t);conv.t=setTimeout(()=>responde(0),40000)}
       const w=j.r.w;if(pend&&w&&w.k===pend.k&&!respondi.has(w.k)){respondi.add(w.k);if(!w.ok)aviso(j.n+' não pode correr agora.')}}};
   const responde=ok=>{if(!conv)return;const c=conv;conv=null;clearTimeout(c.t);$('convite').hidden=true;if(s)s.poe({w:{k:c.k,ok}});if(ok)entraSala(c.c)};
   $('cvsim').onclick=()=>responde(1);$('cvnao').onclick=()=>responde(0);

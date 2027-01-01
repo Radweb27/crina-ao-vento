@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=270101113422';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270101113422';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101113422';
-import{matChao}from'./cavalo.js?v=270101113422';
-import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101113422';
+import * as T from './three.module.js?v=270101120904';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101120904';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101120904';
+import{matChao}from'./cavalo.js?v=270101120904';
+import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101120904';
 export const TU=[152,FIM-150];
 export const qualAmb=f=>(MAPAS[f-1]||MAPAS[0])[0],ceuDe=f=>{const m=MAPAS[f-1]||MAPAS[0],c=CENA[m[0]];return c?c.tema:m[2]};
 export const uLuz={value:1};
@@ -12,6 +12,7 @@ const abreAd=q=>{const d=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d(q.n,Int8Array),3,true));g.setAttribute('color',new T.BufferAttribute(C,3));g.setAttribute('fx',new T.BufferAttribute(X,2));g.setIndex(new T.BufferAttribute(d(q.i,n<65536?Uint16Array:Uint32Array),1));g.userData=q.t;return g};
 export const carregaAd=ad=>Object.assign(CRU,ad);
 const GEO=new Proxy(FEITA,{get:(o,k)=>{if(o[k])return o[k];if(!CRU[k])throw Error('falta a peca '+String(k));o[k]=abreAd(CRU[k]);delete CRU[k];return o[k]}});
+export const geo=k=>GEO[k];
 export const pronta=f=>!CENA[qualAmb(f)]||!!(CRU.macieira||FEITA.macieira);
 const TIN={};
 const mat=(cor='#ffffff',lado)=>{const k=cor+(lado||'');if(TIN[k])return TIN[k];const m=MS({vertexColors:true,roughness:.45,side:lado&&lado!=='f'?T.DoubleSide:T.FrontSide}),u={value:new T.Color(cor)};
@@ -21,10 +22,10 @@ const mat=(cor='#ffffff',lado)=>{const k=cor+(lado||'');if(TIN[k])return TIN[k];
     #else
      vColor*=mix(vec3(1.),uTin,fx.y);
     #endif`);if(lado==='v'){s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=normalize(mix(objectNormal,vec3(0.,1.,0.),.62));');s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0'))}if(lado==='f'){s.uniforms.uR=uR;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vF;').replace('#include <begin_vertex>','#include <begin_vertex>\nvF=(instanceMatrix*vec4(position,1.)).xyz;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vF;'+RU).replace('#include <color_fragment>','#include <color_fragment>\n{vec2 e=vec2(vF.x+vF.z,vF.y*1.2+vF.x*.7-vF.z*.6)*5.2;float a=nn(e),b=nn(e*2.7+9.);diffuseColor.rgb*=.34+.85*a+.65*b*b;diffuseColor.rgb+=vec3(.05,.07,.0)*smoothstep(.62,.85,b);}')}s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vEm;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vColor*vEm;')};m.customProgramCacheKey=()=>'ad'+(lado==='f'?'f':lado==='v'?'v':'');return TIN[k]=m};
-const INFO={carro:{h:1.35,fundo:2.0},caminhao:{h:9,fundo:3.2},furgao:{h:9,fundo:2.5},troncoqueiro:{h:.8,fundo:.45},castelo:{h:1.1,fundo:.75},isopor:{h:.85,fundo:.4},jangada:{h:9,fundo:.95},guardasol:{h:9,fundo:1.0},cavalete:{h:1.05,fundo:.25},caranguejo:{h:1.2,fundo:.8,surge:1},orca:{h:9,fundo:1.0,surge:2,larg:2.7},coqueiro:{h:9,fundo:.45,larg:1.05},cocos:{h:.95,fundo:.5,surge:5},galhos:{h:.95,fundo:.55},galhao:{h:.85,fundo:.4},copa:{h:9,fundo:1.1},troncoboia:{h:.62,fundo:.42,boia:1},boia:{h:9,fundo:.9,boia:1},cadeiras:{h:1.0,fundo:.5},cadeiracaida:{h:.85,fundo:.45},cadeirarodas:{h:1.05,fundo:.5},carteira:{h:1.0,fundo:.65},pilha:{h:9,fundo:.6},armario:{h:9,fundo:.55},pedra:{h:.95,fundo:.6},rochedo:{h:9,fundo:.8},cratera:{h:.3,fundo:.85,surge:3},predioA:{h:99,fundo:5.6,raias:2},predioB:{h:99,fundo:5.6,raias:2},predioC:{h:99,fundo:6.1,raias:3}};
+const INFO={vara:{h:.95,fundo:.35},tora:{h:.75,fundo:.4},sebe:{h:.95,fundo:.35},rampa:{h:.98,fundo:.8},feno:{h:9,fundo:.5},carroca:{h:9,fundo:.9},carro:{h:1.35,fundo:2.0},caminhao:{h:9,fundo:3.2},furgao:{h:9,fundo:2.5},troncoqueiro:{h:.8,fundo:.45},castelo:{h:1.1,fundo:.75},isopor:{h:.85,fundo:.4},jangada:{h:9,fundo:.95},guardasol:{h:9,fundo:1.0},cavalete:{h:1.05,fundo:.25},caranguejo:{h:1.2,fundo:.8,surge:1},orca:{h:9,fundo:1.0,surge:2,larg:2.7},coqueiro:{h:9,fundo:.45,larg:1.05},cocos:{h:.95,fundo:.5,surge:5},galhos:{h:.95,fundo:.55},galhao:{h:.85,fundo:.4},copa:{h:9,fundo:1.1},troncoboia:{h:.62,fundo:.42,boia:1},boia:{h:9,fundo:.9,boia:1},cadeiras:{h:1.0,fundo:.5},cadeiracaida:{h:.85,fundo:.45},cadeirarodas:{h:1.05,fundo:.5},carteira:{h:1.0,fundo:.65},pilha:{h:9,fundo:.6},armario:{h:9,fundo:.55},pedra:{h:.95,fundo:.6},rochedo:{h:9,fundo:.8},cratera:{h:.3,fundo:.85,surge:3},predioA:{h:99,fundo:5.6,raias:2},predioB:{h:99,fundo:5.6,raias:2},predioC:{h:99,fundo:6.1,raias:3}};
 Object.assign(INFO,PECAS);export const saltoDe=nome=>CENA[nome]&&CENA[nome].g||{dur:.86,alt:1.42};export const info=t=>INFO[t];
 const anel=()=>{const m=new T.Mesh(new T.RingGeometry(.75,1.3,28).rotateX(-Math.PI/2).translate(0,.05,0),new T.MeshBasicMaterial({color:'#bfe3ff',transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false}));m.frustumCulled=false;m.renderOrder=3;return m};
-const FOLHA=[...DUPLA,'troncoqueiro','jangada','guardasol','castelo','coqueiro','copa','galhos','galhao'];
+const FOLHA=[...DUPLA,'sebe','vara','tora','feno','mastro','troncoqueiro','jangada','guardasol','castelo','coqueiro','copa','galhos','galhao'];
 const VERDE=['coqueiro','copa','galhos','galhao','troncoqueiro'];let feixe;
 export function adereco(t,cor){const g=new T.Group(),q=GEO[t],o=new T.Mesh(q,mat(cor,VERDE.includes(t)?'v':FOLHA.includes(t)&&'d')),pr=INFO[t].raias;o.castShadow=!pr;o.receiveShadow=true;o.frustumCulled=false;g.add(o);
   if(LEVE&&!pr){const s=new T.Mesh(q,matChao());s.frustumCulled=false;s.renderOrder=1;g.add(s)}
@@ -39,7 +40,9 @@ const SIMP=new Map(),simples=(g,cel)=>{const k=g.uuid+cel;if(SIMP.has(k))return 
   const o=new T.BufferGeometry(),F=(n,f)=>{const v=new Float32Array(A.length*n);A.forEach((a,i)=>f(a,i).forEach((x,k)=>v[i*n+k]=x));return new T.BufferAttribute(v,n)};o.setAttribute('position',F(3,(a,i)=>pos[i]));o.setAttribute('normal',F(3,a=>{const l=Math.hypot(a[3],a[4],a[5])||1;return[a[3]/l,a[4]/l,a[5]/l]}));o.setAttribute('color',F(3,a=>[a[6]/a[11],a[7]/a[11],a[8]/a[11]]));o.setAttribute('fx',F(2,a=>[a[9]/a[11],a[10]/a[11]]));o.setIndex(I);
   const r=I.length<ix.length*.8?o:g;SIMP.set(k,r);return r};
 export function ambientes(cena,M,luzes){
-  const feito={},partes=[],{sol,hemi,cheia}=luzes;let atual='haras',tem=null;const nevE=new T.Color('#0a0d12'),nev0=new T.Color(),nevE2=new T.Color();let n0=0,f0=0;
+  const feito={},partes=[],{sol,hemi,cheia}=luzes;
+  const torres=[];for(const[n,x,z,a]of[['torreluz',24,50,-.9],['torreluz',-24,18,.9],['torreluz',24,-46,-.9],['torreluz',-24,-78,.9],['telao',15.6,-124,-.42],['torreluz',-24,-FIM+84,.9],['torreluz',24,-FIM+18,-.9],['telao',-15.6,-FIM-58,.42]]){const o=peca(n);o.position.set(x,0,z);o.rotation.y=a;if(LEVE)o.children[0].castShadow=false;M.plateia.add(o);torres.push([o,z])}
+  let atual='haras',tem=null;const nevE=new T.Color('#0a0d12'),nev0=new T.Color(),nevE2=new T.Color();let n0=0,f0=0;
   const mt=new T.Matrix4(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0),V=new T.Vector3(),S=new T.Vector3();
   const em=(x,z,a=0,e=1,y=0)=>new T.Matrix4().compose(V.set(x,y,z),Q.setFromAxisAngle(Y,a),S.setScalar(e));
   const trecho=(pai,nome,l,lado)=>{const T0=LEVE?28:52,b={};l.forEach(m=>{const k=Math.floor(-m.m.elements[14]/T0);(b[k]=b[k]||[]).push(m)});for(const k in b){const i=new T.InstancedMesh(GEO[nome],mat('#ffffff',lado),b[k].length);b[k].forEach((m,j)=>{i.setMatrixAt(j,m.m);i.setColorAt(j,new T.Color(m.c||'#ffffff'))});i.frustumCulled=false;i.receiveShadow=!LEVE;i.castShadow=false;pai.add(i);const P=[i,-(+k+.5)*T0,T0/2];if(LEVE){P[3]=GEO[nome];P[4]=simples(GEO[nome],.13);P[5]=simples(GEO[nome],.36)}partes.push(P)}};
@@ -238,6 +241,7 @@ export function ambientes(cena,M,luzes){
   const anda=(z,tempo,dt=0)=>{const g=feito[atual];for(const[i,c,r,g0,g1,g2]of partes){i.visible=c-r<z+18&&c+r>z-(LEVE?200:300);if(g0&&i.visible){const d=z-c-r;i.geometry=d<9?g0:d<48?g1:g2}}
     andaDoidos(feito[atual],z,tempo);
     for(const[o,gi]of segue)gi?o.rotation.y=tempo*.05:o.position.z=z;
+    for(const[o,oz]of torres)o.visible=oz<z+40&&oz>z-(LEVE?200:330);
     for(const[o,oz,n]of longe)if(n===atual)o.visible=oz<z+60&&oz>z-(n==='parque'?250:LEVE?430:560);
     if(CENA[atual]){const D=CENA[atual].dentro;if(!D){dentro=0;return 0}const d=-z,[a,b]=TU,sm=T.MathUtils.smoothstep;dentro=sm(d,a-4,a+12)*(1-sm(d,b-10,b+8));sol.intensity=tem.fs*(1-dentro);hemi.intensity=tem.fh*(1-dentro)+dentro*D.h;cheia.intensity=.95+.25*dentro;nevE2.set(D.cor);cena.fog.color.copy(nev0).lerp(nevE2,dentro);cena.fog.near=n0+(20-n0)*dentro;cena.fog.far=f0+(D.longe-f0)*dentro;return dentro}
     if(atual==='tempestade'){ // ventania em rajadas e clarao dos raios

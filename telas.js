@@ -1,9 +1,9 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101113422';
-import{qualAmb}from'./ambientes.js?v=270101113422';
-import{PELAGEM}from'./cavalo.js?v=270101113422';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101113422';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101113422';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=270101113422';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101120904';
+import{qualAmb}from'./ambientes.js?v=270101120904';
+import{PELAGEM}from'./cavalo.js?v=270101120904';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101120904';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101120904';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=270101120904';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
@@ -11,16 +11,17 @@ export function telas(jogo){
   let primeira=false,volta='menu';
   const vai=c=>{document.body.className=c;if(innerWidth>900){const b=document.querySelector('#'+c+' [data-foco]');if(b)b.focus({preventScroll:true})}};
   const menu=()=>{$('mnome').textContent=P.nome||'Jogador';$('mfase').textContent='Fase '+P.fase+' · '+FASES[P.fase-1];$('mmac').textContent=P.macas;$('mvid').textContent=P.vidas;$('mmoe').textContent=P.moedas;const f=hoje().filter(m=>m.v<m.n).length;$('mmisn').textContent=f||'';$('mmisn').hidden=!f;NP.pinta();retrata();jogo.visual();vai('menu')};
-  let NP={pinta(){}},retr='';const retrata=()=>{const k=[P.pel,P.pes,P.far].join();if(k===retr)return;retr=k;jogo.retrato(()=>{const c=jogo.foto([P.pel,P.pes,P.far,-1,-1,-1],160,150,'rosto');$('mfoto').textContent='';$('mfoto').append(c)})};
+  let NP={pinta(){}},retr='';const retrata=()=>{const k=[P.pel,P.pes,P.far,P.cha].join();if(k===retr)return;retr=k;jogo.retrato(()=>{const c=jogo.foto(veste(P.pel,P.pes,P.far),160,150,'rosto');$('mfoto').textContent='';$('mfoto').append(c)})};
   const aviso=t=>{const e=$('aviso');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,6000)};
-  const album=(alvo,nomes,atual,foto,w,h,escolhe)=>{if(!alvo.feito){alvo.feito=true;nomes.forEach((n,i)=>{const b=cria('button','foto');b.type='button';const vz=cria('canvas');vz.width=w;vz.height=h;b.append(vz,cria('span','',n));fila.push([Math.abs(i-atual),()=>vz.replaceWith(foto(i,w,h))]);b.onclick=()=>{escolhe(i);marca(alvo,i)};alvo.append(b)});fila.sort((a,b)=>a[0]-b[0]);if(!rodando){rodando=true;revela()}}marca(alvo,atual)};
+  const album=(alvo,nomes,atual,foto,w,h,escolhe,presa)=>{if(!alvo.feito){alvo.feito=true;nomes.forEach((n,i)=>{const b=cria('button','foto');b.type='button';const vz=cria('canvas');vz.width=w;vz.height=h;b.append(vz,cria('span','',n));fila.push([Math.abs(i-atual),()=>vz.replaceWith(foto(i,w,h))]);b.onclick=()=>{if(presa&&presa(i))return aviso(nomes[i]+' é lendário. Libere em Evolução.');escolhe(i);marca(alvo,i)};if(presa)b.append(icone('cadeadog'));alvo.append(b)});fila.sort((a,b)=>a[0]-b[0]);if(!rodando){rodando=true;revela()}}if(presa)[...alvo.children].forEach((b,i)=>b.classList.toggle('tr',presa(i)));marca(alvo,atual)};
   const fila=[];let rodando=false;const revela=()=>{const f=fila.shift();if(!f){rodando=false;return}jogo.retrato(()=>{f[1]();revela()})};
-  const marca=(alvo,k)=>[...alvo.children].forEach((b,i)=>{b.classList.toggle('sim',i===k);b.setAttribute('aria-pressed',i===k);if(i===k&&alvo.id!=='psf')b.scrollIntoView({block:'nearest',inline:'center'})});
-  const veste=(p,q,f)=>[p,q,f,-1,-1,-1];
+  const marca=(alvo,k)=>[...alvo.children].forEach((b,i)=>{b.classList.toggle('sim',i===k);b.setAttribute('aria-pressed',i===k);if(i===k&&alvo.id==='psp'||i===k&&alvo.id==='cvp')b.scrollIntoView({block:'nearest',inline:'center'})});
+  const veste=(p,q,f,c=P.cha)=>[p,q,f,-1,-1,-1,c,-1];
+  const presa=i=>{const l=LEND.find(x=>x[0]===PEL[i]);return !!l&&!P.lend.includes(l[0])&&!VER};
   const cavalo=()=>{const n=PEL.map(k=>PELAGEM[k].nome),pinta=()=>{$('cvn').textContent=n[P.pel]};$('cvok').textContent=primeira?'Próximo':'Pronto';$('cvok').onclick=()=>primeira?pessoa():menu();vai('cavalo');pinta();
-    album($('cvp'),n,P.pel,(i,w,h)=>jogo.foto(veste(i,P.pes,P.far),w,h,'cavalo'),340,240,i=>{P.pel=i;salva();jogo.visual();pinta()})};
+    album($('cvp'),n,P.pel,(i,w,h)=>jogo.foto(veste(i,P.pes,P.far),w,h,'cavalo'),340,240,i=>{P.pel=i;salva();jogo.visual();pinta()},presa)};
   const pessoa=()=>{const pinta=()=>{$('psn').textContent=PESSOAS[P.pes].n};$('psok').textContent=primeira?'Entrar no haras':'Pronto';$('psok').onclick=()=>{const p=primeira;primeira=false;menu();if(p)jogo.pronto()};vai('pessoa');pinta();const muda=()=>{salva();jogo.visual();pinta()};
-    album($('psp'),PESSOAS.map(p=>p.n),P.pes,(i,w,h)=>jogo.foto(veste(P.pel,i,P.far),w,h,'rosto'),236,220,i=>{P.pes=i;muda()});album($('psf'),FARDAS.map(f=>f[0]),P.far,(i,w,h)=>jogo.foto(veste(P.pel,P.pes,i),w,h,'farda'),236,220,i=>{P.far=i;muda()})};
+    album($('psp'),PESSOAS.map(p=>p.n),P.pes,(i,w,h)=>jogo.foto(veste(P.pel,i,P.far),w,h,'rosto'),236,220,i=>{P.pes=i;muda()});album($('psf'),FARDAS.map(f=>f[0]),P.far,(i,w,h)=>jogo.foto(veste(P.pel,P.pes,i),w,h,'farda'),236,220,i=>{P.far=i;muda()});album($('psc'),CHAPEUS,P.cha,(i,w,h)=>jogo.foto(veste(P.pel,P.pes,P.far,i),w,h,'rosto'),236,220,i=>{P.cha=i;muda()})};
   const confirma=(tit,txt,ok,f,perigo)=>{$('cft').textContent=tit;$('cfd').textContent=txt;$('cfs').textContent=ok;$('cfs').classList.toggle('ouro',!perigo);$('confirma').hidden=false;$('cfn').onclick=()=>$('confirma').hidden=true;$('cfs').onclick=()=>{$('confirma').hidden=true;f()};$('cfs').focus({preventScroll:true})};
   const lojas=(q='cavalo')=>{for(const b of $('abas').children)b.setAttribute('aria-pressed',b.dataset.a===q);$('ljt').hidden=false;$('prova').hidden=true;$('loja').classList.remove('provando');jogo.visual();prov=null;$('ljl').className=q==='cavalo'?'pecas':'pecas pac';({cavalo:loja,vidas:vidasL,moedas:moedasL,vip:vipL})[q]()};
   const breve=()=>aviso('As compras com dinheiro ainda não foram ligadas. Em breve!');
@@ -47,10 +48,10 @@ export function telas(jogo){
   {const m=document.querySelector('section#mapa');let x0=null;m.addEventListener('pointerdown',e=>{x0=e.target.closest('.vgq,button')?null:e.clientX});m.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>56){x0=e.clientX;anda(vn+(d<0?1:-1))}});for(const n of['pointerup','pointercancel'])m.addEventListener(n,()=>x0=null)}
   addEventListener('keydown',e=>{if(document.body.className!=='mapa')return;if(e.key==='ArrowRight'||e.key==='ArrowUp')anda(vn+1);else if(e.key==='ArrowLeft'||e.key==='ArrowDown')anda(vn-1);else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')$('vgi').click();else return;e.preventDefault()});
   const passa=(f,g,corre)=>{const u=f>=FASES.length,n=f+1;$('pst').textContent=`Fase ${f} vencida`;$('psl').textContent=g.l+'º lugar';$('psm').textContent='+'+g.moedas;$('psm').parentNode.hidden=!g.moedas;$('psn2').textContent=u?'Você venceu todas as fases!':'Fase '+n+' liberada';$('psnome').textContent=u?'Novas fases em construção':nome(n);$('pscorre').textContent=u?'Ver mapa':'Correr a fase '+n;const fora=()=>{jogo.cine(0);mapa(f)};$('pscorre').onclick=u?fora:corre;$('psmapa').hidden=u;$('psmapa').onclick=fora;document.body.className='x';void document.body.offsetWidth;vai('passa');jogo.cine(n);jogo.som.liga()};
-  let prov=null;const TV=['manta','sela','pena'],comPeca=l=>{const v=[P.pel,P.pes,P.far,...TV.map(t=>LOJA.findIndex(q=>q.id===P.usa[t]))],k=TV.indexOf(l.t);if(k>=0)v[3+k]=LOJA.indexOf(l);return v},chave=l=>l.t==='equip'?l.id:l.t,fotosL=new Map();
+  let prov=null;const TV=['manta','sela','pena','arreio'],comPeca=l=>{const[a,b,c,d]=TV.map(t=>LOJA.findIndex(q=>q.id===(l.t===t?l.id:P.usa[t])));return[P.pel,P.pes,P.far,a,b,c,P.cha,d]},chave=l=>l.t==='equip'?l.id:l.t,fotosL=new Map();
   const loja=()=>{$('ljm').textContent=P.moedas;$('ljt').textContent=P.podios?'Toque numa peça para ver no seu cavalo. Só compra quando você confirmar.':'Toque para ver no seu cavalo. A compra abre quando você chegar entre os 3 primeiros.';const g=$('ljl');g.textContent='';g.className='pecas vitrine';
     LOJA.forEach(l=>{const tem=P.tem.includes(l.id),usa=P.usa[chave(l)]===l.id,d=cria('button','item'+(usa?' usa':'')+(prov===l?' sim':''));d.type='button';d.setAttribute('aria-pressed',prov===l);
-      if(TV.includes(l.t)){const c=cria('canvas');c.width=220;c.height=170;const v=comPeca(l),k=v.join();const poe=()=>c.getContext('2d').drawImage(fotosL.get(k),0,0);if(fotosL.has(k))poe();else jogo.retrato(()=>{if(!fotosL.has(k))fotosL.set(k,jogo.foto(v,220,170,l.t==='pena'?'icone':'sela'));poe()});d.append(c)}
+      if(TV.includes(l.t)){const c=cria('canvas');c.width=220;c.height=170;const v=comPeca(l),k=v.join();const poe=()=>c.getContext('2d').drawImage(fotosL.get(k),0,0);if(fotosL.has(k))poe();else jogo.retrato(()=>{if(!fotosL.has(k))fotosL.set(k,jogo.foto(v,220,170,l.t==='pena'||l.t==='arreio'?'icone':'sela'));poe()});d.append(c)}
       else{const v=cria('div','fig');v.append(icone({e1:'ferradura',e2:'colete',e3:'maca'}[l.id]));d.append(v)}
       d.append(cria('b','',l.n));const p=cria('span','pre');if(tem)p.textContent=usa?'Em uso':'É seu';else p.append(icone('moeda'),document.createTextNode(l.p));d.append(p);d.onclick=()=>prova(l);g.append(d)});vai('loja')};
   const prova=l=>{prov=l;const tem=P.tem.includes(l.id),usa=P.usa[chave(l)]===l.id,falta=l.p-P.moedas,b=$('pvb');jogo.visual(TV.includes(l.t)?comPeca(l):null);[...$('ljl').children].forEach((d,i)=>{d.classList.toggle('sim',LOJA[i]===l);d.setAttribute('aria-pressed',LOJA[i]===l)});
