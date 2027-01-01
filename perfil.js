@@ -1,5 +1,5 @@
-import{MAPAS}from'./cenarios.js?v=270101130524';
-import{PELAGEM}from'./cavalo.js?v=270101130524';
+import{MAPAS}from'./cenarios.js?v=270101191405';
+import{PELAGEM}from'./cavalo.js?v=270101191405';
 export const PEL=Object.keys(PELAGEM);
 export const PESSOAS=[{n:'Lia',sk:'#cf946c',cb:'#3a1d10',ol:'#6b4423',sd:1},{n:'Dandara',sk:'#74442a',cb:'#0f0906',ol:'#3a2210',cs:1},{n:'Ruiva',sk:'#e0a585',cb:'#8f3410',ol:'#3f7d86',cs:2,sd:1},{n:'Nara',sk:'#a8683f',cb:'#140c08',ol:'#3a2210',cs:1},{n:'Bento',h:1,sk:'#c98a62',cb:'#24140b',ol:'#6b4a26'},{n:'Kauê',h:1,sk:'#a96b43',cb:'#110b08',ba:1},{n:'Zumbi',h:1,sk:'#5b3522',cb:'#0a0706',ba:1},{n:'Otto',h:1,sk:'#d9a280',cb:'#8a5a26',ol:'#3f74a3',ba:.85},
  {n:'Isadora',sk:'#c2855c',cb:'#1c0f09',ol:'#4a2c14'},{n:'Valentina',sk:'#e2b08c',cb:'#b98a45',ol:'#4f7f9c',cs:1},{n:'Ayla',sk:'#5f3722',cb:'#0b0705',ol:'#2e1a0c'},{n:'Cora',sk:'#dba481',cb:'#6b2a12',ol:'#4f7a3c',cs:1,sd:.8},{n:'Rafael',h:1,sk:'#d09a74',cb:'#2a170d',ol:'#3f6a86'},{n:'Lucas',h:1,sk:'#dba885',cb:'#6a4222',ol:'#4a6b34'},{n:'Arthur',h:1,sk:'#8a5433',cb:'#120b07',ol:'#3a2210'},{n:'Breno',h:1,sk:'#c48a64',cb:'#1a0f08',ol:'#4a2c14',ba:.95}];
@@ -31,3 +31,4 @@ export const codigo=()=>[P.pel,P.pes,P.far,...['manta','sela','pena'].map(t=>LOJ
 export const aparencia=a=>{const n=(i,m)=>{const v=Array.isArray(a)?a[i]:0;return Number.isInteger(v)&&v>=0&&v<m?v:0},l=i=>{const v=Array.isArray(a)?a[i]:-1;return Number.isInteger(v)?LOJA[v]:null};
   const q=PESSOAS[n(1,PESSOAS.length)],f=FARDAS[n(2,FARDAS.length)],m=l(3),s=l(4),e=l(5),r=l(7);return{ch:[1,0,2][n(6,3)],cs:q.cs,sd:q.sd,or:m&&m.or,ar:r&&r.t==='arreio'?r.c[0]:null,p:PEL[n(0,PEL.length)],h:q.h,sk:q.sk,cb:q.cb,ol:q.ol,ba:q.ba,j:f[1],j2:f[2],m:m&&m.t==='manta'?m.c[0]:null,m2:m&&m.t==='manta'?m.c[1]:null,s:s&&s.t==='sela'?s.c[0]:null,pena:e&&e.t==='pena'?e.c[0]:null}};
 export const NOMES='Areia,Trovão,Neblina,Relâmpago,Jatobá,Serena,Faísca,Cacique,Estrela,Mandacaru,Lua,Furacão,Canela,Ventania,Pintada,Corisco,Aurora,Barão,Jurema,Tupã,Sereno,Açucena,Rojão,Pérola,Xodó,Valente,Formosa,Guarani,Brasa,Sertão,Candeia,Zéfiro,Moreno,Cigana,Alvorada'.split(',');
+if(P.zerou&&P.fase<FASES.length){P.fase++;P.zerou=false;salva()}
