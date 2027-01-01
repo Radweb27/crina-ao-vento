@@ -1,10 +1,10 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101144603';
-import{qualAmb}from'./ambientes.js?v=270101144603';
-import{PELAGEM}from'./cavalo.js?v=270101144603';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101144603';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101144603';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101144603';
-import{telaRank}from'./ranking.js?v=270101144603';import{topo}from'./topo.js?v=270101144603';import{escolha}from'./escolha.js?v=270101144603';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101171340';
+import{qualAmb}from'./ambientes.js?v=270101171340';
+import{PELAGEM}from'./cavalo.js?v=270101171340';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101171340';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101171340';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101171340';
+import{telaRank}from'./ranking.js?v=270101171340';import{topo}from'./topo.js?v=270101171340';import{escolha}from'./escolha.js?v=270101171340';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
@@ -29,6 +29,7 @@ export function telas(jogo){
   let vn=1;const abre=f=>f<=P.fase||VER&&f<=NF;
   const olho=new IntersectionObserver(L=>{for(const l of L)if(l.isIntersecting&&l.target.dataset.f){l.target.querySelector('span').style.backgroundImage=`var(--f-${l.target.dataset.f})`;olho.unobserve(l.target)}},{root:$('vgt'),rootMargin:'0px 240px'});
   const cartoes=()=>{const c=$('vgt');c.textContent='';for(let n=1;n<=NF+1;n++){const o=n>NF,a=!o&&abre(n),b=cria('button','fc'+(o||a?'':' tr')),s=cria('span');b.append(cria('b','',o?'Em breve':'Fase '+n),s);if(!o)b.append(cria('small','',a?P.melhor[n]?'Concluída':'Disponível':'Vença a fase '+(n-1)));if(!o&&a)b.classList.add(P.melhor[n]?'ok':'livre');if(o)s.append(icone('cone'));else{b.dataset.f=amb(n);if(!a)s.append(icone('cadeadog'));else if(P.melhor[n])s.append(cria('em','',P.melhor[n]+'º'));olho.observe(b)}b.setAttribute('aria-label',o?'Em construção':`Fase ${n}`);b.onclick=()=>anda(n);c.append(b)}};
+  addEventListener('resize',()=>setTimeout(()=>{if(document.body.className!=='mapa')return;const c=$('vgt'),k=c.querySelector('.aq');if(k)c.scrollLeft=k.offsetLeft-(c.clientWidth-k.offsetWidth)/2},320));
   const mostra=longe=>{const n=vn,o=n>NF,a=!o&&abre(n),q=P.melhor[n],M=document.querySelector('section#mapa'),c=$('vgt'),k=c.children[n-1];M.classList.toggle('tr',!o&&!a);M.classList.remove('bate');for(const x of c.querySelectorAll('.aq'))x.classList.remove('aq');k.classList.add('aq');
     $('vgn').textContent=o?'Em construção':nome(n);$('vgs').textContent=o?`Fases ${NF+1} a ${NF+EM_OBRA}. Elas chegam na próxima atualização.`:a?q?`Fase ${n}. Seu melhor: ${q}º lugar`:`Fase ${n}. Você ainda não passou daqui`:`Fase ${n}, trancada. Termine a fase ${P.fase} entre os 5 primeiros para seguir.`;
     const b=$('vgi');b.textContent=a?'Jogar fase '+n:'Ir para a fase '+P.fase;b.classList.toggle('fora',!a);b.onclick=()=>a?jogo.corre(n):anda(P.fase);$('vge').disabled=n<=1;$('vgd').disabled=n>NF;

@@ -1,4 +1,4 @@
-import*as T from './three.module.js?v=270101144603';import{aperto}from'./curva.js?v=270101144603';
+import*as T from './three.module.js?v=270101171340';import{aperto}from'./curva.js?v=270101171340';
 const $=i=>document.getElementById(i);
 export const ESTILO=['velocista','técnico','estrategista','cauteloso','imprevisível','especialista'];
 const TRIO=[[1,12,21,28],[5,14,24,37],[22,34,47,50]];
@@ -78,7 +78,7 @@ export function emocao(K){const{FX,NR,FIM,som,P,po,cena}=K,LX=FX[1]-FX[0],rnd=a=
   const perde=()=>{g.cb.n=0;pintaCombo();$('hype').className=''};
   const ev=id=>{if(!g||K.rep||K.est!=='corre')return;const e=EV[id],a=K.agora();if(a-(g.ult[id]||-99)<e.c)return;g.ult[id]=a;if(e.k||e.f)conta(e);if(id==='passa')g.r.ult++;
     if(e.i>1&&g.q.length)marca(e.p+e.i);if(g.fala&&a<g.fala.ate&&e.p<g.fala.p)return;
-    g.fala={p:e.p,ate:a+(e.i>2?1.1:.75)};const u=g.vez[id]=((g.vez[id]===undefined?Math.random()*9|0:g.vez[id])+1)%e.t.length,h=$('hype');h.textContent=e.t[u];h.className='';void h.offsetWidth;h.className='vai i'+e.i;
+    g.fala={p:e.p,ate:a+(e.i>2?1.1:.75)};const u=g.vez[id]=((g.vez[id]===undefined?Math.random()*9|0:g.vez[id])+1)%e.t.length,h=$('hype');h.textContent=e.t[u];som.fala(e.t[u],e.p);h.className='';void h.offsetWidth;h.className='vai i'+e.i;
     if(e.i>2){som.torcida(.9);K.sacode(.16)}else if(e.i>1)som.torcida(.4)};
   const marca=n=>{const p=n+g.cb.n*.5;if(p>=g.best.p)g.best={p,i:g.q.length,e:g.e}};
   const grava=dt=>{if((g.tg-=dt)>0)return;g.tg=.066;g.q.push({e:g.e,t:K.tempo,h:K.todos.map(h=>[h.d,h.x,h.y,h.v,h.queda,h.ar,h.incl,h.abismo?1:0])})};

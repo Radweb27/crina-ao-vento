@@ -1,5 +1,5 @@
-import{conta as P,salva,FASES,VER,conforto,amigosOk,apagaAparelho,tempoHoje,limiteDia,emHoras}from'./perfil.js?v=270101144603';
-import{hoje,semana}from'./missoes.js?v=270101144603';
+import{conta as P,salva,FASES,VER,conforto,amigosOk,apagaAparelho,tempoHoje,limiteDia,emHoras}from'./perfil.js?v=270101171340';
+import{hoje,semana}from'./missoes.js?v=270101171340';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const dia=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 export const PRES=[['maca',20],['moeda',50],['maca',30],['moeda',80],['coracao',1],['moeda',120],['coracao',2]];
@@ -30,6 +30,7 @@ export function paineis({icone,vai,aviso,jogo,corre,menu,ir}){
     s.append(icone('lingua'));const g=cria('div','lgs');for(const[c,n]of[['pt','Português'],['en','English'],['es','Español']]){const b=cria('button','lg'+(c===jogo.lingua()?' sim':''),n);b.setAttribute('translate','no');b.onclick=()=>jogo.trocaLingua(c);g.append(b)}s.append(g);l.append(s);
     const liga=(ic,n,x,k)=>linha(l,ic,n,x,P.op[k]?'Ligado':'Desligado',()=>{P.op[k]=P.op[k]?0:1;salva();conforto();ajustes()});
     {const e=cria('div','ln'),q=cria('div','lgs');e.append(icone('estrela'));let a='';try{a=localStorage.getItem('teste-graf')||''}catch(x){}for(const[c,n]of[['','Automático'],['1','Leve'],['2','Bonito']]){const b=cria('button','lg'+(c===a?' sim':''),n);b.onclick=()=>{try{c?localStorage.setItem('teste-graf',c):localStorage.removeItem('teste-graf')}catch(x){}location.reload()};q.append(b)}const d=cria('div');d.append(cria('b','','Gráficos'),cria('span','','Bonito esquenta mais o celular'),q);e.append(d);l.append(e)}
+    for(const[k,ic,n,x]of[['mu','som','Música',''],['na','raio','Narrador','A voz que comenta a corrida'],['ef','casa','Efeitos','Cascos, saltos e botões']]){const e=cria('div','ln'),q=cria('div','lgs'),d=cria('div'),v=P.op[k]??2;e.append(icone(ic));['Desligado','Baixo','Médio','Alto'].forEach((t,i)=>{const b=cria('button','lg'+(i===v?' sim':''),t);b.onclick=()=>{P.op[k]=i;salva();jogo.volume();if(k==='na'&&i)jogo.som1('Sensacional!');ajustes()};q.append(b)});d.append(cria('b','',n));if(x)d.append(cria('span','',x));d.append(q);e.append(d);l.append(e)}
     liga('raio','Menos movimento','Sem tremor, balanço e clarão','mv');liga('alvo','Botões maiores','','bg');liga('mao','Canhoto','Saltar e Acelerar à esquerda','cn');
     linha(l,'cadeado','Responsável',limiteDia()?'Limite de '+emHoras(limiteDia())+' por dia':'Amigos e tempo de jogo','Abrir',()=>respons(''));linha(l,'certo','Seus dados','Ver, copiar e apagar','Abrir',dados);$('extras').hidden=false;l.append($('extras'))};
   const mistura=async(s,sal)=>{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(s),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(sal),iterations:150000},k,128))].map(v=>v.toString(16).padStart(2,'0')).join('')};

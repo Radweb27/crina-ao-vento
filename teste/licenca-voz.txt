@@ -1,0 +1,8 @@
+Voz do narrador
+As falas em fala-en.mp3 foram geradas com o modelo Kokoro-82M (Apache License 2.0), a partir de uma mistura de vozes sinteticas
+do proprio modelo, e depois tratadas para este jogo. Nao imitam nem clonam a voz de nenhuma pessoa.
+O modelo nao vai junto com o jogo: aqui so existem as falas prontas.
+Licenca: https://www.apache.org/licenses/LICENSE-2.0
+
+Musica
+As trilhas tr-*.mp3 foram compostas e sintetizadas do zero para este jogo, sem amostra nem trecho de musica de terceiros.
