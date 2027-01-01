@@ -1,5 +1,5 @@
-import{entra,ABERTA,PUBLICO,TAMC,limpaCodigo}from'./sala.js?v=270101130533';
-import{conta as P,salva,FASES}from'./perfil.js?v=270101130533';
+import{entra,ABERTA,PUBLICO,TAMC,limpaCodigo}from'./sala.js?v=270101144603';
+import{conta as P,salva,FASES}from'./perfil.js?v=270101144603';
 export const ONLINE=ABERTA&&PUBLICO;
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID=/^[A-HJKMNP-Z2-9]{6}$/;
@@ -17,7 +17,7 @@ export function online({icone,limpa,retratoDe,visual,sala,abreSala,entraSala,vol
   const recebe=()=>{for(const j of lista()){const v=j.r.v;if(v&&v.p===P.uid&&typeof v.k==='string'&&v.k.length<12&&!visto.has(v.k)&&limpaCodigo(v.c).length===TAMC&&estado()!=='corre'&&!conv){visto.add(v.k);conv={j,k:v.k,c:limpaCodigo(v.c)};$('cvn2').textContent=j.n+' convidou você para correr!';$('convite').hidden=false;som.chegou();clearTimeout(conv.t);conv.t=setTimeout(()=>responde(0),40000)}
       const w=j.r.w;if(pend&&w&&w.k===pend.k&&!respondi.has(w.k)){respondi.add(w.k);if(!w.ok)aviso(j.n+' não pode correr agora.')}}};
   const responde=ok=>{if(!conv)return;const c=conv;conv=null;clearTimeout(c.t);$('convite').hidden=true;if(s)s.poe({w:{k:c.k,ok}});if(ok)entraSala(c.c)};
-  $('cvsim').onclick=()=>responde(1);$('cvnao').onclick=()=>responde(0);
+  if(ONLINE){$('cvsim').onclick=()=>responde(1);$('cvnao').onclick=()=>responde(0)}
   const AMG=()=>P.amg,EST={livre:['Disponível','on'],corre:['Em corrida','oc'],sala:['Na sala de espera','oc'],off:['Offline','off']};
   const pinta=()=>{suja=false;if(document.body.className!=='online')return;const v=lista(),on=new Set(v.map(j=>j.u)),q=$('olb').value.trim().toLowerCase(),fs=+$('olf').value;
     for(const j of v)if(AMG()[j.u]){const a=AMG()[j.u];if(a.n!==j.n||a.f!==j.f){a.n=j.n;a.f=j.f;salva()}}

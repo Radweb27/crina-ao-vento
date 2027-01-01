@@ -22,13 +22,19 @@ let dorme=0;export const descansa=(ms=2500)=>{clearTimeout(dorme);dorme=setTimeo
 let bruto=null,faixa=null,vol=null,tocando=null;const abreF=()=>{if(c&&bruto&&!faixa){const b=bruto;bruto=null;c.decodeAudioData(b,x=>faixa=x,()=>{})}};
 export const trilha=async()=>{if(faixa||bruto)return;try{const r=await fetch('./treino.mp3');if(r.ok){bruto=await r.arrayBuffer();abreF()}}catch(e){}};
 const paraF=()=>{if(!tocando)return;const o=tocando,g=vol;tocando=null;g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.25);o.stop(c.currentTime+1.4)};
-export function musica(l){toca=l;if(!c)return;abreF();calaC();paraF();if(!l)return;if(faixa){tocando=c.createBufferSource();tocando.buffer=faixa;tocando.loop=true;tocando.loopStart=.5;tocando.loopEnd=64.5;vol=c.createGain();vol.gain.setValueAtTime(0,c.currentTime);vol.gain.linearRampToValueAtTime(.40,c.currentTime+.5);tocando.connect(vol).connect(mix);tocando.start(0,.5)}else{prox=c.currentTime+.08;pas=0}}
+let iniF=0;export function musica(l){toca=l;cam=0;if(!c)return;abreF();calaC();paraF();if(!l)return;if(faixa){tocando=c.createBufferSource();tocando.buffer=faixa;tocando.loop=true;tocando.loopStart=.5;tocando.loopEnd=64.5;vol=c.createGain();vol.gain.setValueAtTime(0,c.currentTime);vol.gain.linearRampToValueAtTime(.40,c.currentTime+.5);tocando.connect(vol).connect(mix);iniF=c.currentTime;tocando.start(iniF,.5)}else{prox=c.currentTime+.08;pas=0}}
 export const ritmo=v=>{if(tocando&&Math.abs(tocando.playbackRate.value-v)>.005)tocando.playbackRate.setTargetAtTime(v,c.currentTime,.6)};
 export const chegada=()=>{if(tocando)vol.gain.setTargetAtTime(.16,c.currentTime,.5)};
 const BX=[38,38,34,36, 38,38,41,36],AC=[[62,65,69],[62,65,69],[58,62,65],[60,64,67],[62,65,69],[62,65,69],[65,69,72],[60,64,69]];
 const ML=[[74,0,0,72,74,0,77,0,76,0,74,0,72,0,69,0],[74,0,0,72,74,0,77,0,81,0,79,0,77,0,76,0],[77,0,0,76,74,0,70,0,72,0,74,0,70,0,65,0],[72,0,0,74,76,0,72,0,67,0,72,0,76,0,79,0],[81,0,0,79,81,0,77,0,74,0,77,0,81,0,0,0],[82,0,81,0,79,0,77,0,76,0,77,0,74,0,0,0],[77,0,0,79,81,0,84,0,81,0,77,0,72,0,77,0],[76,0,0,77,79,0,76,0,73,0,76,0,79,0,81,0]];
 function corda(n,t,a,d){const g=env(t,a,d,mus),f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(700,t+d);f.connect(g);osc('sawtooth',N(n),t,d,f);const h=env(t,a*.6,d*.6,mus);osc('triangle',N(n)*2.003,t,d*.6,h)}
+let cam=0,proxC=0,pasC=0;export const camada=n=>{cam=n};
+const camadas=()=>{const s=.125;if(proxC<c.currentTime-.2){const k=Math.ceil((c.currentTime+.03-iniF)/s);pasC=k;proxC=iniF+k*s}
+  while(proxC<c.currentTime+.16){const t=proxC,i=pasC%16,n=cam;if(n>.9&&i%2===0)chi(t,.035,'highpass',7200,i%4===2?.10:.055,mus,.7);if(n>1.5&&(i%4===0||i%4===2||i%4===3)){const f=i%4===0;osc('sine',f?125:178,t,.15,env(t,f?.55:.24,.15,mus),f?46:84)}
+    if(n>2&&(i===4||i===12))chi(t,.11,'bandpass',1900,.34,mus,.8);if(n>2.6){chi(t,.05,'bandpass',1500+i*60,.05+.011*i,mus,1.2);if(i>11)osc('triangle',150+18*(i-12),t,.12,env(t,.34,.12,mus),80)}if(n>1.9&&i===0&&(pasC>>4)%4===0)chi(t,.8,'highpass',5000,.11,mus,.7);proxC+=s;pasC++}
+  if(vol)vol.gain.setTargetAtTime(.36+.05*Math.min(3,cam),c.currentTime,.8)};
 export function batimento(){ // chamado a cada quadro
+  if(c&&toca&&tocando&&cam>0&&c.state==='running')camadas();
   if(!c||!toca||tocando||c.state!=='running')return;if(prox<c.currentTime-.3)prox=c.currentTime+.05;
   while(prox<c.currentTime+.16){const k=nivel.v,s=60/(132+26*k)/4,i=pas%16,b=(pas>>4)%8,t=prox,r=pas>>4;
     if(i%4===0||i%4===2||i%4===3){const f=i%4===0;osc('sine',f?120:165,t,.16,env(t,f?.75:.30,.16,mus),f?45:80)}
@@ -63,3 +69,7 @@ export function perfeito(n=1){if(!c)return;const t=c.currentTime,b=74+Math.min(8
 export function reta(){if(!c)return;const t=c.currentTime;for(let i=0;i<4;i++){const q=t+i*.17;osc('sine',170,q,.2,env(q,.6,.2,efe),60);chi(q,.08,'bandpass',1900,.25,efe)}const o=c.createOscillator(),g=env(t,.12,.95,efe);o.type='sawtooth';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(880,t+.8);o.connect(g);o.start(t);o.stop(t+1)}
 export function chegou(){if(!c)return;const t=c.currentTime;[76,83].forEach((n,i)=>osc('triangle',N(n),t+i*.12,.35,env(t+i*.12,.28,.35,efe)))}
 export function moeda(){if(!c)return;if(c.state!=='running')c.resume();const t=c.currentTime;osc('square',N(83),t,.08,env(t,.26,.08,efe));osc('square',N(88),t+.07,.35,env(t+.07,.30,.35,efe));descansa()}
+export function impulso(){if(!c)return;const t=c.currentTime;osc('sawtooth',180,t,.34,env(t,.10,.34,efe),760);chi(t,.3,'bandpass',1700,.30,efe,.9)}
+export function feno(){if(!c)return;const t=c.currentTime;[67,71,74].forEach((n,i)=>osc('triangle',N(n),t+i*.05,.16,env(t+i*.05,.26,.16,efe)));chi(t,.09,'bandpass',2600,.16,efe,1.2)}
+export function torcida(f=1){if(!c||!on.v)return;const t=c.currentTime,d=.55+.5*f,g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16*f,t+.09);g.gain.setValueAtTime(.13*f,t+d*.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(efe);
+  for(const[fr,q,a]of[[620,5,1],[1080,7,.7],[2450,8,.28]]){const b=c.createBiquadFilter(),h=c.createGain();b.type='bandpass';b.frequency.setValueAtTime(fr*.9,t);b.frequency.linearRampToValueAtTime(fr*1.08,t+.2);b.Q.value=q;h.gain.value=a;b.connect(h).connect(g);for(let i=0;i<7;i++){const o=c.createOscillator(),p=150+i*38+Math.random()*26;o.type='sawtooth';o.frequency.setValueAtTime(p,t);o.frequency.linearRampToValueAtTime(p*1.28,t+.18);o.frequency.linearRampToValueAtTime(p*1.1,t+d);o.connect(b);o.start(t+Math.random()*.05);o.stop(t+d+.03)}}}

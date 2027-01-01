@@ -1,9 +1,9 @@
-import{conta as P,salva,FASES,PONTOS}from'./perfil.js?v=270101130533';
-import{ligado,logado,ranking,sobe,cidades,UFS}from'./servidor.js?v=270101130533';
+import{conta as P,salva,FASES,PONTOS}from'./perfil.js?v=270101144603';
+import{ligado,logado,ranking,sobe,cidades,UFS}from'./servidor.js?v=270101144603';
 const REG={Norte:'AC AM AP PA RO RR TO',Nordeste:'AL BA CE MA PB PE PI RN SE','Centro-Oeste':'DF GO MS MT',Sudeste:'ES MG RJ SP',Sul:'PR RS SC'},regiao=u=>Object.keys(REG).find(r=>REG[r].includes(u))||'';
 const TRINTA=30*864e5;
 export const esperaCidade=(quando,agora=Date.now())=>quando?Math.max(0,Math.min(30,Math.ceil((quando+TRINTA-agora)/864e5))):0;
-export const doPeriodo=(hist,per,agora=new Date())=>{const d=new Date(agora.getFullYear(),agora.getMonth(),per==='mes'?1:agora.getDate()-(agora.getDay()+6)%7).getTime(),m={};let v=0;for(const h of hist)if(h.d>=d&&h.l){if(h.l===1)v++;m[h.f]=Math.max(m[h.f]||0,PONTOS[h.l-1]||0)}return{v,p:Object.values(m).reduce((a,b)=>a+b,0)}};
+export const doPeriodo=(hist,per,agora=new Date())=>{const d=new Date(agora.getFullYear(),agora.getMonth(),per==='mes'?1:agora.getDate()-(agora.getDay()+6)%7).getTime(),m={};let v=0;for(const h of hist)if(h.d>=d&&h.l&&!h.p){if(h.l===1)v++;m[h.f]=Math.max(m[h.f]||0,PONTOS[h.l-1]||0)}return{v,p:Object.values(m).reduce((a,b)=>a+b,0)}};
 export const telaRank=({icone,vai,foto,corre,limpa,confirma})=>{
   const $=i=>document.getElementById(i),cria=(e,c,t)=>{const n=document.createElement(e);if(c)n.className=c;if(t!==undefined)n.textContent=t;return n},nome=t=>{const n=cria('b','',t);n.setAttribute('translate','no');return n};
   const ESC=[['mundo','mapa','Mundo'],['pais','bandeiras','Brasil'],['regiao','jornada','Região'],['uf','alvo','Estado'],['cidade','toldo','Cidade'],['amigos','gente','Amigos'],['fase','ferradura','Por fase']],PER=[['sem','Semanal'],['mes','Mensal'],['geral','Geral']];
@@ -14,7 +14,7 @@ export const telaRank=({icone,vai,foto,corre,limpa,confirma})=>{
   const porFase=()=>{const c=$('rkl');c.textContent='';FASES.forEach((f,i)=>{const n=i+1,q=P.melhor[n];if(!q)return;const e=cria('li');e.append(cria('b','',q+'º'),cria('span','',f),cria('em','',(P.pts[n]||0)+' pts'));c.append(e)});if(!c.children.length)c.append(cria('li','vazio','Passe da fase 1 para aparecer aqui.'))};
   const pinta=async()=>{const eu=++vez,T=$('ranking'),loc=$('rklo'),m=$('rkm'),temC=!!P.cidade;
     for(const b of $('rke').children){const s=b.dataset.e===esc;b.classList.toggle('sim',s);b.setAttribute('aria-pressed',s)}for(const b of $('rkpe').children){const s=b.dataset.p===per;b.classList.toggle('sim',s);b.setAttribute('aria-pressed',s)}
-    T.classList.toggle('pf',esc==='fase');$('rkpe').hidden=esc==='fase';$('rkt').textContent=esc==='fase'?'Seu melhor em cada fase':'Ranking: '+ESC.find(x=>x[0]===esc)[2].toLowerCase();
+    T.classList.toggle('pf',esc==='fase');$('rkpe').hidden=esc==='fase';$('rkt').textContent=esc==='fase'?'Seu melhor em cada fase':{mundo:'Ranking mundial',pais:'Ranking do Brasil',regiao:'Ranking por região',uf:'Ranking por estado',cidade:'Ranking por cidade',amigos:'Ranking entre amigos'}[esc];
     loc.textContent=esc==='cidade'&&temC?P.cidade+' - '+P.uf:esc==='uf'&&P.uf?P.uf:'';if(!loc.textContent&&esc==='regiao'&&P.uf)loc.textContent=regiao(P.uf);loc.hidden=!loc.textContent;
     $('rkc').textContent=temC?'Trocar':'Escolher cidade';$('rkx').hidden=!temC;$('fcid').hidden=true;
     const a=meus();$('rkv').textContent=a.v;$('rkp').textContent=a.p;$('rkf').textContent=P.fase;const ft=$('rkfo');ft.textContent='';foto(ft);$('rkn').textContent=P.nome||'Jogador';

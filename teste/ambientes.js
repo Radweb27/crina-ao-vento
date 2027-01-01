@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=270101130533';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270101130533';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101130533';
-import{matChao}from'./cavalo.js?v=270101130533';
-import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101130533';
+import * as T from './three.module.js?v=270101144603';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101144603';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101144603';
+import{matChao}from'./cavalo.js?v=270101144603';
+import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101144603';
 export const TU=[152,FIM-150];
 export const qualAmb=f=>(MAPAS[f-1]||MAPAS[0])[0],ceuDe=f=>{const m=MAPAS[f-1]||MAPAS[0],c=CENA[m[0]];return c?c.tema:m[2]};
 export const uLuz={value:1};

@@ -1,15 +1,15 @@
 export const ABERTA=true,PUBLICO=false,TAMC=8,LUGARES=10;
 export const texto=()=>'A ligação não abriu. Confira a internet e toque em Voltar para tentar de novo.';
-const SERV=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CALADO=7000;
+export const SERV=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',CALADO=7000;
 export const limpaCodigo=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,TAMC);
 const sorte=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))),hex=n=>sorte(n).map(v=>v.toString(16).padStart(2,'0')).join('');
 const enc=new TextEncoder(),dec=new TextDecoder();
 const str=s=>{const b=enc.encode(s);return[b.length>>8,b.length&255,...b]};
 const pacote=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n/128|0;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
-function fio(url,assunto,chega){
+export function fio(url,assunto,chega,mudo=4000){
   let seg=0,quantos=0;
   let w=null,pronto=false,morto=false,visto=0,ini=0,tent=0,prox=0,resto=new Uint8Array(0);
-  const cab=str(assunto);
+  const temas=[].concat(assunto),pede=[0,1];for(const t of temas)pede.push(...str(t),0);
   const solta=()=>{pronto=false;if(w){const x=w;w=null;x.onopen=x.onmessage=x.onclose=x.onerror=null;try{x.close()}catch(e){}}};
   const cai=()=>{solta();prox=Date.now()+Math.min(5000,400*2**tent++)};
   const liga=()=>{solta();ini=visto=Date.now();resto=new Uint8Array(0);try{w=new WebSocket(url,'mqtt')}catch(e){cai();return}w.binaryType='arraybuffer';
@@ -17,13 +17,13 @@ function fio(url,assunto,chega){
     w.onmessage=e=>{const n=new Uint8Array(e.data),b=new Uint8Array(resto.length+n.length);b.set(resto);b.set(n,resto.length);let i=0;
       while(i+1<b.length){let j=i+1,t=0,m=1,d;do{if(j>=b.length||j>i+4){d=-1;break}d=b[j++];t+=(d&127)*m;m*=128}while(d&128);if(d<0||j+t>b.length)break;
         const h=b[i]>>4,c=b.subarray(j,j+t);i=j+t;
-        if(h===2){if(c[1]!==0){cai();return}w.send(pacote(0x82,[0,1,...cab,0]))}
+        if(h===2){if(c[1]!==0){cai();return}w.send(pacote(0x82,pede))}
         else if(h===9){pronto=true;tent=0;visto=Date.now()}
-        else if(h===3){visto=Date.now();const p=2+(c[0]<<8|c[1]);const g=Date.now()/1000|0;if(g!==seg){seg=g;quantos=0}/* enxurrada de recados nao trava o aparelho */if(c.length-p<6000&&++quantos<=300)chega(c.slice(p))}}
+        else if(h===3){visto=Date.now();const p=2+(c[0]<<8|c[1]);const g=Date.now()/1000|0;if(g!==seg){seg=g;quantos=0}/* enxurrada de recados nao trava o aparelho */if(c.length-p<6000&&++quantos<=300)chega(c.slice(p),dec.decode(c.subarray(2,p)))}}
       resto=b.slice(i)}};
   liga();
-  return{get pronto(){return pronto},manda(b){if(pronto&&w.readyState===1&&w.bufferedAmount<20000)w.send(pacote(0x30,[...cab,...b]))},
-    vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>4000){tent=0;liga()}},
+  return{get pronto(){return pronto},manda(b,t=temas[0]){if(pronto&&w.readyState===1&&w.bufferedAmount<20000)w.send(pacote(0x30,[...str(t),...b]))},
+    vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>mudo){tent=0;liga()}},
     acorda(){if(!morto&&(!w||Date.now()-visto>2500)){tent=0;liga()}},sai(){morto=true;setTimeout(solta,250)}};
 }
 const cofre=async codigo=>{const k=await crypto.subtle.importKey('raw',enc.encode(codigo),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('teste-ao-vento/v5'),iterations:120000},k,384)),a=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);

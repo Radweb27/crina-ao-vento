@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=270101130533';
+import * as T from './three.module.js?v=270101144603';
 export const TOQUE=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900;
-const fraca=()=>{try{const g=document.createElement('canvas').getContext('webgl'),e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return/Intel.*\b(U?HD) Graphics|SwiftShader|Basic Render/i.test(n)}catch(e){return false}};
+const fraca=()=>{try{const g=document.createElement('canvas').getContext('webgl',{powerPreference:'high-performance'}),e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return/Intel.*\b(U?HD) Graphics|SwiftShader|Basic Render/i.test(n)}catch(e){return false}};
 let graf='';try{graf=localStorage.getItem('teste-graf')||''}catch(e){}
 export const LEVE=graf==='1'||graf!=='2'&&TOQUE||/[?&]leve/.test(location.search)||graf!=='2'&&!/[?&]pesado/.test(location.search)&&fraca();
 export const NC=6,uK={value:Array.from({length:NC},()=>new T.Vector3(1e6,1e6,0))},uZ={value:new T.Vector3()};
