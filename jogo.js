@@ -1,16 +1,16 @@
-import * as T from './three.module.js?v=270101103054';
-import{carrega,Cavalo,vento as uVento,uSol}from'./cavalo.js?v=270101103054';
-import{mundo,obstaculo,maca,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js?v=270101103054';
-import{LEVE,TOQUE,GL,uK,uZ,traca,reta,olha,desvio,giro,rumo,aperto}from'./curva.js?v=270101103054';
-import{conta as P,salva,usa,FASES,VER,PASSAM,PONTOS,codigo as meuVisual,aparencia,NOMES,PEL}from'./perfil.js?v=270101103054';
-import{telas}from'./telas.js?v=270101103054';
-import{registra}from'./servidor.js?v=270101103054';
-import{viagem}from'./viagem.js?v=270101103054';
-import{ambientes,carregaAd,adereco,peca,info,qualAmb,ceuDe,pronta,saltoDe,TU}from'./ambientes.js?v=270101103054';
-import*as som from'./som.js?v=270101103054';
-import{CENA,TINTA}from'./cenarios.js?v=270101103054';
-import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js?v=270101103054';
-import{soma,NOMEFEIO}from'./missoes.js?v=270101103054';
+import * as T from './three.module.js?v=270101103541';
+import{carrega,Cavalo,vento as uVento,uSol}from'./cavalo.js?v=270101103541';
+import{mundo,obstaculo,maca,BAIXOS,ALTOS,FIM,uT,uC,semente,ale}from'./mundo.js?v=270101103541';
+import{LEVE,TOQUE,GL,uK,uZ,traca,reta,olha,desvio,giro,rumo,aperto}from'./curva.js?v=270101103541';
+import{conta as P,salva,usa,FASES,VER,PASSAM,PONTOS,codigo as meuVisual,aparencia,NOMES,PEL}from'./perfil.js?v=270101103541';
+import{telas}from'./telas.js?v=270101103541';
+import{registra}from'./servidor.js?v=270101103541';
+import{viagem}from'./viagem.js?v=270101103541';
+import{ambientes,carregaAd,adereco,peca,info,qualAmb,ceuDe,pronta,saltoDe,TU}from'./ambientes.js?v=270101103541';
+import*as som from'./som.js?v=270101103541';
+import{CENA,TINTA}from'./cenarios.js?v=270101103541';
+import{entra,texto as motivo,ABERTA,limpaCodigo}from'./sala.js?v=270101103541';
+import{soma,NOMEFEIO}from'./missoes.js?v=270101103541';
 const $=i=>document.getElementById(i),leve=LEVE,LX=2.75,NR=5,FX=[-2,-1,0,1,2].map(i=>i*LX),NC=15,QUEDAS=5,ZP=-(FIM+31);
 let espera=null,SA={dur:.86,alt:1.42},DF=0;
 export async function comeca(modelo,resto){
@@ -322,7 +322,7 @@ export async function comeca(modelo,resto){
   let mk=[];const barra=()=>{const b=$('barra');b.textContent='';$('placas').textContent='';mk=[];const faz=(h,c)=>{const i=document.createElement('i');i.className=c;b.append(i);let e=null;if(h&&h.id&&!h.eu){e=document.createElement('div');e.className='placa';e.textContent=h.nome;e.hidden=true;$('placas').append(e)}if(h)i.style.background=cor(h);mk.push({h,i,e})};faz(null,'lider');todos.forEach(h=>{if(h.id&&!h.eu)faz(h,'')});faz(eu,'eu')};
   const marcas=()=>{for(const m of mk){const h=m.h||todos.reduce((a,b)=>b.d>a.d?b:a);m.i.style.left=T.MathUtils.clamp(h.d/FIM,0,1)*100+'%'}};
   let par=false;const pausa=p=>{if(on||est!=='corre'&&est!=='conta')return;par=p;$('pausa').hidden=!p;som.pausa(p);if(p)$('segue').focus()};
-  $('correr').onclick=vai;$('junto').onclick=()=>vai();$('agora').onclick=()=>solo();$('chama').onclick=()=>comAlguem();$('denovo').onclick=()=>{if((on||sala)&&!pub)return vai();const g=ganho,f=faseJ;P.corridas=(P.corridas||0)+1;salva();T2.anuncio(()=>{if(g&&g.passou&&!eu.fora){faseE=0;descansa('passa');T2.passa(f,g,()=>{faseE=f+1<=P.fase||VER&&f<FASES.length?f+1:0;vai()})}else vai()})};$('proxf').onclick=()=>{faseE=Math.min(FASES.length,faseJ+1);vai()};$('amigos').onclick=comAlguem;$('largar').onclick=largar;$('irmenu').onclick=()=>{if(sala){$('sairsala').onclick();return}faseE=0;descansa('menu');T2.menu()};$('sairsala').onclick=()=>{codigo='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}pintaCod();saiSala()};
+  $('correr').onclick=vai;$('junto').onclick=()=>vai();$('agora').onclick=()=>solo();$('chama').onclick=()=>comAlguem();$('denovo').onclick=()=>{if((on||sala)&&!pub)return vai();const g=ganho,f=faseJ;P.corridas=(P.corridas||0)+1;salva();/* um anuncio no fim de cada corrida, ganhando ou perdendo; nunca durante */T2.anuncio(()=>{if(g&&g.passou&&!eu.fora){faseE=0;descansa('passa');T2.passa(f,g,()=>{faseE=f+1<=P.fase||VER&&f<FASES.length?f+1:0;vai()})}else vai()})};$('proxf').onclick=()=>{faseE=Math.min(FASES.length,faseJ+1);vai()};$('amigos').onclick=comAlguem;$('largar').onclick=largar;$('irmenu').onclick=()=>{if(sala){$('sairsala').onclick();return}faseE=0;descansa('menu');T2.menu()};$('sairsala').onclick=()=>{codigo='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}pintaCod();saiSala()};
   const PV=new T.Vector3(),placas=()=>{for(const{h,e}of mk){if(!e)continue;if(!corrido()||!h.g.visible||h.d<eu.d-3||h.d>eu.d+120){e.hidden=true;continue}PV.set(h.x+desvio(h.d),2.85+h.y,-h.d).project(cam);if(PV.z>1||Math.abs(PV.x)>1.1){e.hidden=true;continue}e.hidden=false;e.style.transform=`translate(-50%,-100%) translate(${(PV.x*.5+.5)*innerWidth}px,${(-PV.y*.5+.5)*innerHeight}px)`}};
   $('segue').onclick=()=>{pausa(false);foco()};$('desiste').onclick=()=>{pausa(false);$('irmenu').onclick()};$('bp').onclick=()=>{pausa(!par);if(!par)foco()};$('bac').onclick=()=>{if(!par&&(est==='corre'||est==='conta'))acena(eu);const b=$('bac');b.classList.add('ap');setTimeout(()=>b.classList.remove('ap'),700);foco()};$('bs').onclick=()=>{$('bs').textContent=som.mudo()?'Som':'Mudo';foco()};
   let tLado=0;addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();if(k==='p'||k==='escape'){pausa(!par);return}if((k==='enter'||k===' ')&&(cine&&cine.t<4.7||est==='fim'&&pod.length&&tp<TP)){e.preventDefault();pulaCine();return}if(par||est==='menu'||est==='fim')return;tec.s=e.shiftKey||k==='shift';
