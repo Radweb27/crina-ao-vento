@@ -1,5 +1,5 @@
-import * as T from './three.module.js?v=270101103541';
-import{uK,uZ,GL,LEVE}from'./curva.js?v=270101103541';
+import * as T from './three.module.js?v=270101113422';
+import{uK,uZ,GL,LEVE}from'./curva.js?v=270101113422';
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
 let M,G={};
 export const vento={value:0};
@@ -157,7 +157,7 @@ export class Cavalo{
     poe('meio',G.meioF,this.mat.leve);poe('longe',G.longeF,this.mat.leve);if(LEVE){poe('min',G.minF,this.mat.leve);const o=this.somb=new T.SkinnedMesh(G.chaoF,matChao('cav'));o.bindMode='detached';o.bind(sk,new T.Matrix4());o.frustumCulled=false;o.visible=false;o.renderOrder=1;this.dentro.add(o)}
     this.red=[1,-1].map(s=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(13*4*3),3));const ix=[];for(let i=0;i<12;i++)for(let j=0;j<4;j++){const a=i*4+j,b=i*4+(j+1)%4;ix.push(a,b,a+4,b,b+4,a+4)}g.setIndex(ix);
       const m=new T.Mesh(g,new T.MeshStandardMaterial({color:'#2a120a',roughness:.5,side:T.DoubleSide}));m.frustumCulled=false;m.visible=false;this.dentro.add(m);return{m,s}});
-    this.fase=Math.random();this.gal=0;this.ar=0;this.queda=-1;this.passos=[];this.vel=0;this.t=Math.random()*9;this.cauda=0;this.incl=0;this.mostraGente=true;this.emp=0;this.hum='';this.vp=0;this.presos=[];this.veste(veste||{});
+    this.fase=Math.random();this.gal=0;this.ar=0;this.queda=-1;this.passos=[];this.vel=0;this.t=Math.random()*9;this.cauda=0;this.rabo=0;this.incl=0;this.mostraGente=true;this.emp=0;this.hum='';this.vp=0;this.presos=[];this.veste(veste||{});
   }
   veste(v){const u=this.u,c=PELAGEM[v.p]||PELAGEM.castanho,S=(k,x)=>u[k].value.set(x);this.roupa=v;S('uA',c.pelo);S('uB',c.ponta);S('uC',c.claro);S('uCr',c.crina);S('uCl',c.crinaL);u.uK2.value.set(c.pontas,c.mancha,c.estrela,c.meias);
     S('uJ',v.j||'#a3122a');S('uJ2',v.j2||'#f1e6cf');S('uM',v.m||v.j||'#a3122a');S('uM2',v.m2||v.j2||'#f1e6cf');
@@ -183,26 +183,28 @@ export class Cavalo{
       for(const n in F)this.z(n+s,mix(per(F[n],pf),sf[n]));
       for(const n in Hd)this.z(n+s,mix(per(Hd[n],pt),st[n]*as));
     }
-    const w=2*Math.PI*this.fase,bob=Math.sin(w-1.0)*.055*k*(1-mj),pit=Math.sin(w+2.45)*4.6*k*(1-mj);
+    const w=2*Math.PI*this.fase,bob=Math.sin(w-1.0)*.068*k*(1-mj),pit=Math.sin(w+2.45)*5.8*k*(1-mj);
     const pj=mj?(ja<.5?17:-15)*Math.sin(Math.PI*Math.min(1,Math.abs(ja-.5)*2))*mj:0;
-    const r=b.raiz;r.position.copy(r.userData.p0);r.position.y+=bob-.045*k*(1-mj);r.rotation.z=(pit+pj)*R;r.rotation.x=this.incl*.6;
+    const r=b.raiz;r.position.copy(r.userData.p0);r.position.y+=bob-.045*k*(1-mj);r.rotation.z=(pit+pj)*R;r.rotation.x=this.incl*.6+Math.sin(w+.6)*.022*k*(1-mj);
     const ido=1-k;
-    this.z('bacia',(-Math.sin(w+.9)*9*k)*(1-mj)+(mj?-10*Math.cos(ja*Math.PI):0));
-    this.z('peito',(Math.sin(w+.9)*3*k)*(1-mj));
+    this.z('bacia',(-Math.sin(w+.9)*12.5*k)*(1-mj)+(mj?-10*Math.cos(ja*Math.PI):0));
+    this.z('peito',(Math.sin(w+.9)*5.5*k)*(1-mj));
     const nod=Math.sin(w+.35)*k*(1-mj);
-    this.z('pesc1',-13*k-pit*.55+nod*4-pj*.35+ido*Math.sin(t*.7)*1.4);
-    this.z('pesc2',-6*k+nod*2.5-pj*.2+ido*Math.sin(t*.7+.6)*1.2);
-    this.z('cabeca',17*k-nod*4-pit*.2+ido*Math.sin(t*.9+1)*2);
-    b.pesc1.rotation.y=this.incl*-.35+ido*Math.sin(t*.43)*.05;b.cabeca.rotation.y=ido*Math.sin(t*.43-.4)*.09;
+    this.z('pesc1',-13*k-pit*.55+nod*6.5-pj*.35+ido*Math.sin(t*.7)*1.4);
+    this.z('pesc2',-6*k+nod*5-pj*.2+ido*Math.sin(t*.7+.6)*1.2);
+    this.z('cabeca',17*k-nod*6.5-pit*.2+ido*Math.sin(t*.9+1)*2);
+    b.pesc1.rotation.y=this.incl*-.35+k*Math.sin(w*.5)*.035+ido*Math.sin(t*.43)*.05;b.cabeca.rotation.y=ido*Math.sin(t*.43-.4)*.09;
     this.cauda+=(Math.min(1,v/16)*k-this.cauda)*Math.min(1,dt*3);const c=this.cauda;
-    const lev=[-34,-30,-12,2,12];for(let i=0;i<5;i++){const x=b['cau'+i];x.rotation.z=(lev[i]*c+Math.sin(w-1.1-i*.75)*6*c+J*-6)*R;x.rotation.x=(Math.sin(t*(1.6+c*3)-i*.6)*(3.5+2*c)*(i?1:.4))*R}
+    this.rabo+=(-this.incl*120-this.rabo)*Math.min(1,dt*5);const lev=[-34,-30,-12,2,12];for(let i=0;i<5;i++){const x=b['cau'+i];x.rotation.z=(lev[i]*c+Math.sin(w-1.1-i*.8)*(5+i*2.6)*c+J*-6+Math.sin(t*1.3-i*.5)*1.6*(1-c))*R;x.rotation.x=((Math.sin(t*(2+c*3.4)-i*.72)*(5+6.5*c)+Math.sin(t*.83-i*.4)*4)*(i?1:.45)+this.rabo*i*.55)*R}
     if(this.mat.pelo)this.mat.pelo.userData.v.value=Math.min(1.15,v/20)*k+J*.3;
     const ps=b.pes,to=b.tor,cb=b.cab;ps.position.copy(ps.userData.p0);ps.rotation.set(0,0,0);
     ps.position.y+=-bob*.55+.012*Math.sin(w+1)*k+J*.05;ps.position.x+=.02*Math.sin(w)*k+J*.05;ps.rotation.z=(-(pit+pj)*.75)*R;
     const fr=Math.min(1,v/26)*k;to.rotation.set(-this.incl*.5,0,(8*ido-12*fr-nod*2.6-J*12+Math.sin(t*1.7)*.7*ido)*R);
     cb.rotation.set(this.incl*.4,0,(-6*ido+10*fr+nod*1.6+J*9)*R);cb.rotation.y=ido*Math.sin(t*.5)*.10+(this.olha||0);
     if(this.abismo&&this.queda>=0){this.despenca(this.queda);this.torto=true}else if(this.queda>=0){this.cai(this.queda);this.torto=true}else if(this.torto){this.mao=0;for(const n of['coxE','cnlE','coxD','cnlD','braE','antE','braD','antD'])b[n].rotation.set(0,0,0);this.torto=false}
+    if(this.vivo)this.descanso();else if(this.foiVivo){this.foiVivo=false;b.pesc2.rotation.y=0}
     if(this.emp>.001||this.hum){this.pose();this.torto=true}
+    if(this.vivo)b.pesc2.rotation.y=this.vy*.22;
     this.ombros();
     this.arm.updateMatrixWorld(true);if(this.emp>.001)this.assenta();this.novo=true;for(const[g,n]of this.presos){g.matrix.copy(b[n].matrixWorld);g.matrixWorldNeedsUpdate=true}if(this.pena){this.pena.matrix.copy(b.cabeca.matrixWorld);this.pena.matrixWorldNeedsUpdate=true}if(this.nivel===0)this.redeas();
   }
@@ -214,6 +216,12 @@ export class Cavalo{
     V.set(a[0]-c[0],a[1]-c[1],a[2]-c[2]).applyQuaternion(t.quaternion).add(t.position);r.position.lerpVectors(p0,V,f);o.position.lerpVectors(p0,V,.5+.5*f);o.quaternion.identity().slerp(r.quaternion,.5)}}
   prende(o,n,x=0,y=0,z=0){const a=this.b[n].userData.a,g=new T.Group();if(x||y||z)o.position.set(x-a[0],y-a[1],z-a[2]);g.add(o);g.matrixAutoUpdate=false;g.matrix.copy(this.b[n].matrixWorld);this.dentro.add(g);this.presos.push([g,n]);return g}
   larga(g){this.dentro.remove(g);this.presos=this.presos.filter(p=>p[0]!==g)}
+  descanso(){const b=this.b,t=this.t,c=this.vc,S=(a,d,x=.45)=>T.MathUtils.smoothstep(c,a,a+x)*(1-T.MathUtils.smoothstep(c,d-x,d)),s=Math.sin;this.foiVivo=true;
+    const ol=S(1,4.6,.8)+S(10.2,12.6,.7)*.8,sac=S(5,6.5,.3),pata=S(7,9.8,.35),sim=S(10.6,12.3,.3);
+    const y=this.vy=ol*(this.vl||1)+s(t*15)*sac*.55;b.pesc1.rotation.y+=y*.20;b.cabeca.rotation.y+=y*.34;b.cabeca.rotation.x=s(t*15-.6)*sac*.30;
+    b.pesc1.rotation.z+=(-6*sac+3*pata*s(c*5.6)-sim*s(c*6.5)*6)*R;b.cabeca.rotation.z+=(8*sac-7*pata-sim*s(c*6.5-.5)*9)*R;
+    const k=s(c*5.6),u=Math.max(0,k);this.z('escE',b.escE.rotation.z/R+pata*(8+6*k));this.z('umeE',b.umeE.rotation.z/R+pata*(14+16*k));this.z('radE',b.radE.rotation.z/R+pata*(20+18*k));this.z('canE',b.canE.rotation.z/R-pata*(34+34*u));this.z('quaE',b.quaE.rotation.z/R-pata*(22+16*u));
+    const ab=.5+.5*s(t*.9);for(let i=1;i<5;i++)b['cau'+i].rotation.x+=s(t*3.1-i*.55)*9*ab*R}
   pose(){const b=this.b,p=this.emp,t=this.t,z=(n,g)=>{b[n].rotation.z=b[n].rotation.z*(1-p)+g*R*p};
     if(p>.001){const A=(41+Math.sin(t*2.6)*2.5)*p,a=A*R,H=[-.46-.10*p,1.22-.12*p],q=b.raiz.userData.p0,ox=q.x+.46,oy=q.y-1.22;
       b.raiz.position.set(H[0]+ox*Math.cos(a)-oy*Math.sin(a),H[1]+ox*Math.sin(a)+oy*Math.cos(a),0);b.raiz.rotation.z=a;z('bacia',-7);z('peito',4);

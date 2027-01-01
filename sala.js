@@ -27,21 +27,21 @@ function fio(url,assunto,chega){
 }
 const cofre=async codigo=>{const k=await crypto.subtle.importKey('raw',enc.encode(codigo),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('crina-ao-vento/v4'),iterations:120000},k,384)),a=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
   return{assunto:'crina-ao-vento/v4/'+[...b.slice(32)].map(v=>v.toString(16).padStart(2,'0')).join(''),fecha:async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},a,enc.encode(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r},abre:async b=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},a,b.subarray(12))))}};
-export async function entra(aoMudar,aoCair,cod){
+export async function entra(aoMudar,aoCair,cod,{cheia=12,ritmo=1000,calado=CALADO}={}){
   const codigo=cod||sorte(5).map(v=>LET[v%LET.length]).join(''),eu=hex(8),meu={},m=new Map(),idos=new Set(),envios=new Map();
   const cf=await cofre(codigo);let fim=false,suj=true,ult=0,num=0,atraso=.2,ordem=0,on=Date.now(),ub=null,ubt=0;
   const chega=d=>{if(fim||!d||typeof d!=='object'||typeof d.i!=='string'||!/^[0-9a-f]{16}$/.test(d.i)||typeof d.n!=='number')return;const a=Date.now();on=a;
     if(d.i===eu){const f=envios.get(d.n);if(f){envios.delete(d.n);atraso+=(Math.min(.6,(a-f)/1000)-atraso)*.1}return}
     if(idos.has(d.i))return;let g=m.get(d.i);if(d.x){idos.add(d.i);if(g){m.delete(d.i);aoMudar()}return}
-    if(!d.e||typeof d.e!=='object'||Array.isArray(d.e))return;if(g&&d.n<=g.n)return;if(!g){if(m.size>=12)return;m.set(d.i,g={})}
+    if(!d.e||typeof d.e!=='object'||Array.isArray(d.e))return;if(g&&d.n<=g.n)return;if(!g){if(m.size>=cheia)return;m.set(d.i,g={})}
     if(!g.e)suj=true;if(!d.e.b&&g.e&&g.e.b)d.e.b=g.e.b;g.n=d.n;g.t=a;g.e=d.e;aoMudar()};
   const fios=SERV.map(u=>fio(u,cf.assunto,b=>{cf.abre(b).then(chega).catch(()=>{})}));
   const manda=o=>cf.fecha(o).then(b=>{for(const f of fios)f.manda(b)}).catch(()=>{});
   let andou=Date.now(),prontos=0;
   const t=setInterval(()=>{const a=Date.now();if(a-andou>2500)for(const g of m.values())g.t=a;andou=a;for(const f of fios)f.vigia();
     const p=fios.filter(f=>f.pronto).length;if(p>prontos)suj=true;prontos=p;
-    for(const[i,g]of m)if(a-g.t>CALADO){m.delete(i);aoMudar()}
-    if(p&&(suj&&a-ult>85*Math.max(1,m.size/3)||a-ult>1000)){suj=false;ult=a;const e={...meu,t0:ordem};if(e.b&&e.b===ub&&a-ubt<1500)delete e.b;else{ub=e.b;ubt=a}manda({i:eu,n:++num,e});envios.set(num,a);envios.delete(num-40)}},25);
+    for(const[i,g]of m)if(a-g.t>calado){m.delete(i);aoMudar()}
+    if(p&&(suj&&a-ult>85*Math.max(1,m.size/3)||a-ult>ritmo)){suj=false;ult=a;const e={...meu,t0:ordem};if(e.b&&e.b===ub&&a-ubt<1500)delete e.b;else{ub=e.b;ubt=a}manda({i:eu,n:++num,e});envios.set(num,a);envios.delete(num-40)}},25);
   const vis=()=>{if(!document.hidden)for(const f of fios)f.acorda()};document.addEventListener('visibilitychange',vis);addEventListener('online',vis);
   const sai=()=>{if(fim)return;manda({i:eu,n:++num,x:1});fim=true;clearInterval(t);document.removeEventListener('visibilitychange',vis);removeEventListener('online',vis);for(const f of fios)f.sai()};
   ordem=cod?Date.now():1;
