@@ -1,17 +1,17 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101171340';
-import{qualAmb}from'./ambientes.js?v=270101171340';
-import{PELAGEM}from'./cavalo.js?v=270101171340';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101171340';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101171340';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101171340';
-import{telaRank}from'./ranking.js?v=270101171340';import{topo}from'./topo.js?v=270101171340';import{escolha}from'./escolha.js?v=270101171340';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101182206';
+import{qualAmb}from'./ambientes.js?v=270101182206';
+import{PELAGEM}from'./cavalo.js?v=270101182206';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101182206';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101182206';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101182206';
+import{telaRank}from'./ranking.js?v=270101182206';import{topo}from'./topo.js?v=270101182206';import{escolha}from'./escolha.js?v=270101182206';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
 export function telas(jogo){
   let primeira=false,volta='menu';
   const vai=c=>{document.body.className=c;if(innerWidth>900){const b=document.querySelector('#'+c+' [data-foco]');if(b)b.focus({preventScroll:true})}};
-  const menu=()=>{$('mnome').textContent=P.nome||'Jogador';$('mfase').textContent='Fase '+P.fase+' · '+FASES[P.fase-1];$('mmac').textContent=P.macas;$('mvid').textContent=P.vidas;$('mmoe').textContent=P.moedas;const f=hoje().filter(m=>m.v<m.n).length;$('mmisn').textContent=f||'';$('mmisn').hidden=!f;NP.pinta();retrata();jogo.visual();vai('menu')};
+  const menu=()=>{if(jogo.emSala())return jogo.voltaSala();$('mnome').textContent=P.nome||'Jogador';$('mfase').textContent='Fase '+P.fase+' · '+FASES[P.fase-1];$('mmac').textContent=P.macas;$('mvid').textContent=P.vidas;$('mmoe').textContent=P.moedas;const f=hoje().filter(m=>m.v<m.n).length;$('mmisn').textContent=f||'';$('mmisn').hidden=!f;NP.pinta();retrata();jogo.visual();vai('menu')};
   let NP={pinta(){}},retr='';const retrata=()=>{const k=[P.pel,P.pes,P.far,P.cha,P.cab].join();if(k===retr)return;retr=k;jogo.retrato(()=>{const c=jogo.foto(veste(P.pel,P.pes,P.far),160,150,'rosto');$('mfoto').textContent='';$('mfoto').append(c)})};
   const aviso=t=>{const e=$('aviso');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,6000)};
   const veste=(p,q,f,c=P.cha)=>[p,q,f,-1,-1,-1,c,-1,P.cab];
@@ -23,7 +23,7 @@ export function telas(jogo){
     pacote('coracao','c1','1 vida','Com RADS do jogo',VIDA_P+' RADS',()=>confirma('Comprar 1 vida?',`Custa ${VIDA_P} RADS. Você fica com ${P.moedas-VIDA_P}.`,'Comprar',()=>{if(P.moedas<VIDA_P)return;P.moedas-=VIDA_P;P.vidas++;salva();jogo.som.moeda();vidasL()}),P.moedas<VIDA_P);
     pacote('coracao','c1','Vida grátis','Veja um anúncio. '+(3-P.nbonus)+' hoje','Ver anúncio',()=>anuncio(()=>{P.nbonus++;P.vidas++;salva();jogo.som.vida();lojas('vidas')},true),P.nbonus>=3);
     };
-  const moedasL=()=>{topoL('O RAD é a moeda do jogo. Não se compra com dinheiro: ganha correndo.');for(const[ic,n,d,b,f]of[['taca','Suba ao pódio','1º ganha 300, 2º ganha 200 e 3º ganha 120 RADS','Jogar',()=>$('correr').click()],['bandeiras','Corrida do dia','Fique entre os 5 primeiros e ganhe 80 RADS','Abrir',()=>$('mdia').click()],['evento','Eventos da semana','Complete e receba RADS','Abrir',()=>$('meve').click()],['presente','Recompensas diárias','Volte todo dia para pegar o próximo presente.','Abrir',()=>$('mpre').click()]])pacote(ic,'c2',n,d,b,f)};
+  const moedasL=()=>{topoL('O RAD é a moeda do jogo. Não se compra com dinheiro: ganha correndo.');for(const[ic,n,d,b,f]of[['moeda','Moedas na pista','Cada moeda que você pega correndo vale 1 RAD','Jogar',()=>$('correr').click()],['taca','Suba ao pódio','1º ganha 300, 2º ganha 200 e 3º ganha 120 RADS','Jogar',()=>$('correr').click()],['bandeiras','Corrida do dia','Fique entre os 5 primeiros e ganhe 80 RADS','Abrir',()=>$('mdia').click()],['evento','Eventos da semana','Complete e receba RADS','Abrir',()=>$('meve').click()],['presente','Recompensas diárias','Volte todo dia para pegar o próximo presente.','Abrir',()=>$('mpre').click()]])pacote(ic,'c2',n,d,b,f)};
   const anuncio=(fim,premio)=>{if(0)return fim();const a=$('anuncio'),b=$('anpula');a.hidden=false;let s=premio?5:3;const p=()=>{b.disabled=s>0;b.textContent=s>0?(premio?'Prêmio em '+s:'Pular em '+s):premio?'Pegar a vida':'Continuar'};p();clearInterval(a.t);a.t=setInterval(()=>{s--;p();if(s<=0)clearInterval(a.t)},1000);b.onclick=()=>{if(s>0)return;a.hidden=true;fim()}};
   const amb=f=>qualAmb(f),nome=f=>FASES[f-1]||'Em construção';
   let vn=1;const abre=f=>f<=P.fase||VER&&f<=NF;
@@ -56,13 +56,13 @@ export function telas(jogo){
   const pontos=()=>Object.values(P.pts).reduce((a,b)=>a+b,0);
   const RK=$('ranking')&&telaRank({icone,vai,confirma:(...a)=>confirma(...a),corre:()=>$('correr').click(),limpa:n=>String(n).replace(NOMEFEIO,'Corredor').slice(0,14),foto:e=>jogo.retrato(()=>{e.textContent='';e.append(jogo.foto(veste(P.pel,P.pes,P.far),160,150,'rosto'))})});if(RK)$('irrk').onclick=RK;
   const ES=escolha({P,$,cria,icone,jogo,salva,vai,menu,aviso,evolui:()=>NP.evolui(),loja:()=>lojas(),estreia:()=>primeira,abreJogo:()=>{primeira=false;document.documentElement.classList.remove('estreia');menu();jogo.pronto()}}),cavalo=()=>{document.documentElement.classList.toggle('estreia',primeira);ES.cavalo()},pessoa=()=>ES.pessoa();
-  const TP=topo({P,icone,cria,aviso,confirma:(...a)=>confirma(...a),inicio:menu,sair:()=>$('sairsala').onclick(),ranking:()=>RK&&RK()});
+  const TP=topo({P,icone,cria,aviso,confirma:(...a)=>confirma(...a),inicio:menu,jogo,sair:()=>$('sairsala').onclick(),ranking:()=>RK&&RK()});
   const missoes=()=>{const l=$('msl');l.textContent='';for(const m of hoje()){const e=cria('li',m.v>=m.n?'feita':''),t=cria('div'),b=cria('i');b.style.setProperty('--v',m.v/m.n);t.append(cria('b','',frase(m)),b);e.append(icone(figura(m)),t,cria('em','',m.v>=m.n?'Feita':m.v+'/'+m.n));l.append(e)}$('mss').textContent=P.seq>1?`${P.seq} dias seguidos no haras`:'Volte amanhã para começar uma sequência';vai('missoes')};
   aoCumprir((m,tudo)=>{const e=$('feito');e.textContent=tudo?'As 3 missões de hoje! +1 vida':`Missão cumprida! +${PREMIO} maçãs`;e.className='';void e.offsetWidth;e.className='vai';jogo.som.vida()});$('mmis').onclick=missoes;
   const instala=async()=>{const J=(()=>{try{return parent.CASCA?parent:window}catch(e){return window}})(),p=J.pedeInstalar;if(p){p.prompt();const r=await p.userChoice;if(r.outcome==='accepted')$('minst').hidden=true;J.pedeInstalar=null;return}
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;const l=$('inl');l.textContent='';(ios?['Abra este jogo no Safari.','Toque em Compartilhar, o quadrado com a seta para cima.','Escolha “Adicionar à Tela de Início”.','Toque em Adicionar. O cavalo aparece junto dos seus aplicativos.']:['Abra este jogo no Chrome.','Toque nos três pontinhos, no alto da tela.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O cavalo aparece junto dos seus aplicativos.']).forEach(t=>l.append(cria('li','',t)));vai('instalar')};
   if(matchMedia('(display-mode:standalone)').matches||navigator.standalone||location.protocol==='file:')$('minst').hidden=true;
-  $('mcav').onclick=cavalo;$('mpes').onclick=pessoa;$('mloj').onclick=()=>lojas();$('mmap').onclick=()=>mapa();$('mvida').onclick=()=>lojas('vidas');$('mmoeda').onclick=()=>lojas('moedas');for(const b of $('abas').children)b.onclick=()=>lojas(b.dataset.a);$('mpod').onclick=quadro;$('mmaca').onclick=()=>$('mmis').click();$('minst').onclick=instala;$('mnomeb').onclick=()=>conta();$('irloja').onclick=()=>{$('irmenu').onclick();lojas()};
+  $('mcav').onclick=cavalo;$('mpes').onclick=pessoa;$('mloj').onclick=()=>lojas();$('mmap').onclick=()=>mapa();$('mvida').onclick=()=>lojas('vidas');$('mmoeda').onclick=()=>lojas('moedas');for(const b of $('abas').children)b.onclick=()=>lojas(b.dataset.a);$('mpod').onclick=quadro;$('mmaca').onclick=()=>$('mmis').click();$('minst').onclick=instala;$('mnomeb').onclick=()=>conta();$('irloja').onclick=()=>{if(jogo.emSala())jogo.voltaSala();else $('irmenu').onclick();lojas()};
   document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=menu);for(const n of['painel','conta','loja','podio','missoes','instalar']){const s=$(n);if(s)s.prepend(cria('i','palco'))}
   jogo.confirma=confirma;NP=paineis({icone,vai,aviso,jogo,menu,corre:f=>jogo.corre(f),ir:id=>$(id).click()});
   const conta=()=>{const tem=!!P.nome;$('ctt').textContent=tem?'Sua conta':'Entre no haras';$('nome').value=P.nome||P.sugere||'';$('ctok').textContent=tem?'Salvar':'Começar';$('ctv').hidden=$('ctap').hidden=!tem||!P.aceite;$('cte').hidden=true;$('ctg').hidden=$('ctou').hidden=logado();$('ctgb').hidden=ligado();$('ctlog').hidden=$('ctsair').hidden=!logado();$('ctrec').hidden=logado();$('ctac').checked=!!P.aceite;$('ctacl').hidden=!!P.aceite;$('ctsub').textContent=!tem&&jogo.convidado()?'Você foi chamado para correr! Diga seu apelido e entre na sala.':tem?P.aceite?'Seu apelido é o que os outros jogadores veem.':'Só falta aceitar os termos para continuar.':'Escolha seu cavalo, chame a turma e corra.';vai('conta')};

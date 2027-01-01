@@ -1,8 +1,8 @@
-import{PEL,PESSOAS,FARDAS,CHAPEUS,CABELOS,LOJA,FASES,VER}from'./perfil.js?v=270101171340';
-import{PELAGEM}from'./cavalo.js?v=270101171340';
-import{TREINO,MAXT,LEND,nivel}from'./paineis.js?v=270101171340';
+import{PEL,PESSOAS,FARDAS,CHAPEUS,CABELOS,LOJA,FASES,VER}from'./perfil.js?v=270101182206';
+import{PELAGEM}from'./cavalo.js?v=270101182206';
+import{TREINO,MAXT,LEND,nivel}from'./paineis.js?v=270101182206';
 export const escolha=({P,$,cria,icone,jogo,salva,vai,menu,aviso,evolui,loja,estreia,abreJogo})=>{
-  const veste=(p,q,f,c=P.cha,k=P.cab)=>[p,q,f,-1,-1,-1,c,-1,k],lend=i=>LEND.findIndex(x=>x[0]===PEL[i])>=0,presa=i=>lend(i)&&!P.lend.includes(PEL[i])&&!VER;
+  const visto=new Set();const veste=(p,q,f,c=P.cha,k=P.cab)=>[p,q,f,-1,-1,-1,c,-1,k],lend=i=>LEND.findIndex(x=>x[0]===PEL[i])>=0,presa=i=>lend(i)&&!P.lend.includes(PEL[i])&&!VER;
   const fila=[];let rodando=false;const revela=()=>{const f=fila.shift();if(!f){rodando=false;return}jogo.retrato(()=>{f();revela()})},poe=f=>{fila.push(f);if(!rodando){rodando=true;revela()}};
   const nome=(t,c)=>{const n=cria('b',c||'',t);n.setAttribute('translate','no');return n};
   const abas=(el,lista,atual,f)=>{el.textContent='';for(const[k,ic,n,q]of lista){const b=cria('button',k===atual?'sim':'');b.type='button';b.setAttribute('aria-pressed',k===atual);b.append(icone(ic),cria('span','',n));if(q!==undefined)b.append(cria('em','',q));b.onclick=()=>f(k);el.append(b)}};
@@ -12,11 +12,11 @@ export const escolha=({P,$,cria,icone,jogo,salva,vai,menu,aviso,evolui,loja,estr
   let fc='todos',pv=0;const cavalo=(filtro)=>{fc=typeof filtro==='string'?filtro:'todos';pv=P.pel;vai('cavalo');jogo.gira(true);pintaC();mostraC()};
   const listaC=()=>PEL.map((k,i)=>({i,n:PELAGEM[k].nome,lend:lend(i),tr:presa(i),usa:P.pel===i,foto:foto('c'+i,veste(i,P.pes,P.far),lend(i)?'cabecal':'cabeca')})).filter(o=>fc==='todos'||(fc==='lend')===o.lend);
   const pintaC=()=>{const L=LEND.length;abas($('cvf'),[['todos','cabecai','Todos',PEL.length],['clas','ferradura','Clássicos',PEL.length-L],['lend','coroa','Lendários',L]],fc,k=>{fc=k;pintaC()});grade($('cvg'),listaC(),pv,i=>{pv=i;mostraC()})};
-  const mostraC=()=>{jogo.visual([pv,P.pes,P.far,...jogo.codigo().slice(3)]);const l=lend(pv),p=presa(pv),u=P.pel===pv;$('cvn').textContent=PELAGEM[PEL[pv]].nome;$('cvt').textContent=l?'Lendário':'Clássico';$('cavalo').classList.toggle('lendario',l);
+  const mostraC=()=>{jogo.visual([pv,P.pes,P.far,...jogo.codigo().slice(3)]);const l=lend(pv),p=presa(pv);if(l&&!visto.has(pv)){visto.add(pv);jogo.diz&&jogo.diz('beleza')}const u=P.pel===pv;$('cvn').textContent=PELAGEM[PEL[pv]].nome;$('cvt').textContent=l?'Lendário':'Clássico';$('cavalo').classList.toggle('lendario',l);
     $('cvd').textContent=p?'Cavalo trancado. Termine corridas e receba em Evolução.':l?'Cavalo raro, liberado nas corridas.':'Já é seu. A cor não muda a força: todos correm igual.';
     barras($('cva'),TREINO.map(([k,n,,ic])=>[ic,n,(P.tr[k]||0)/MAXT,(P.tr[k]||0)+'/'+MAXT]));
     const e=$('cve');e.textContent='';for(const[t,n,ic]of[['manta','Manta','manta'],['sela','Sela','sela'],['arreio','Arreio','ferradura'],['pena','Pena','pena']]){const q=LOJA.find(x=>x.id===P.usa[t]),b=cria('button',q?'tem':'');b.type='button';b.append(icone(ic),cria('span','',q?q.n:n));if(q&&q.c){b.style.setProperty('--a',q.c[0]);b.style.setProperty('--b',q.c[1]||'#f2b632')}b.onclick=loja;e.append(b)}
-    const ok=$('cvok'),t=ok.querySelector('span');ok.classList.toggle('verde',!p);t.textContent=p?'Ver em Evolução':estreia()?'Escolher e seguir':u?'Este é o seu cavalo':'Selecionar este cavalo';ok.onclick=()=>{if(p)return evolui();P.pel=pv;salva();jogo.visual();jogo.som.moeda&&!u&&jogo.som.moeda();if(estreia())return pessoa();if(u)return menu();pintaC();mostraC();aviso(PELAGEM[PEL[pv]].nome+' é o seu cavalo agora.')};$('cvl').hidden=estreia()};
+    const ok=$('cvok'),t=ok.querySelector('span');ok.classList.toggle('verde',!p);t.textContent=p?'Ver em Evolução':estreia()?'Escolher e seguir':jogo.emSala()?'Usar na sala':u?'Este é o seu cavalo':'Selecionar este cavalo';ok.onclick=()=>{if(p)return evolui();P.pel=pv;salva();jogo.visual();jogo.som.moeda&&!u&&jogo.som.moeda();if(estreia())return pessoa();if(u||jogo.emSala())return menu();pintaC();mostraC();aviso(PELAGEM[PEL[pv]].nome+' é o seu cavalo agora.')};$('cvl').hidden=estreia()};
   $('cvl').onclick=()=>loja();
   let fp='todos',at=null;const pessoa=()=>{fp='todos';at=[P.pes,P.far,P.cha,P.cab];vai('pessoa');jogo.gira(true);pintaP();mostraP()};
   const igual=()=>at[0]===P.pes&&at[1]===P.far&&at[2]===P.cha&&at[3]===P.cab;
@@ -29,7 +29,7 @@ export const escolha=({P,$,cria,icone,jogo,salva,vai,menu,aviso,evolui,loja,estr
     const n=nivel();$('psnv').textContent='Nível '+n.n;$('psx').style.setProperty('--v',n.v.toFixed(3));
     const d=$('psd');d.textContent='';for(const[ic,t,x]of[['jornada','Fase',Math.min(P.fase,FASES.length)],['bandeiras','Corridas',P.corridas||0],['taca','Vitórias',P.vit||0],['coroa','Pódios',P.podios||0]]){const e=cria('div');e.append(icone(ic),cria('b','',x),cria('span','',t));d.append(e)}
     const r=$('pse');r.textContent='';for(const[k,ic,t,a]of[...(q.h?[]:[['cab','pena',CABELOS[h>=0?h:q.cs||0],q.cb==='#0f0906'?'#8a5a3a':'#b9784a']]),['farda','colete',FARDAS[f][0],FARDAS[f][1]],['cha','capacete',CHAPEUS[c],FARDAS[f][1]]]){const b=cria('button','tem');b.type='button';const s=icone(ic);s.style.color=a;b.append(s,cria('span','',t));b.onclick=()=>{fp=k;pintaP()};r.append(b)}
-    const ok=$('psok'),s=ok.querySelector('span');s.textContent=estreia()?'Entrar no haras':igual()?'É assim que você corre':'Confirmar';ok.onclick=()=>{const ja=igual();[P.pes,P.far,P.cha,P.cab]=at;salva();jogo.visual();if(estreia())return abreJogo();if(ja)return menu();jogo.som.moeda&&jogo.som.moeda();pintaP();mostraP();aviso('Pronto! Seu cavaleiro foi salvo.')}};
+    const ok=$('psok'),s=ok.querySelector('span');s.textContent=estreia()?'Entrar no haras':jogo.emSala()?'Usar na sala':igual()?'É assim que você corre':'Confirmar';ok.onclick=()=>{const ja=igual();[P.pes,P.far,P.cha,P.cab]=at;salva();jogo.visual();if(estreia())return abreJogo();if(ja||jogo.emSala())return menu();jogo.som.moeda&&jogo.som.moeda();pintaP();mostraP();aviso('Pronto! Seu cavaleiro foi salvo.')}};
   const passa=(el,s)=>{const l=[...el.children],i=l.findIndex(b=>b.classList.contains('sim')),b=l[(i+s+l.length)%l.length];if(b){b.click();b.scrollIntoView({block:'nearest'})}};
   for(const[sec,g]of[['cavalo','cvg'],['pessoa','psg']]){const s=$(sec);s.querySelector('.gre').onclick=()=>jogo.gira(-1);s.querySelector('.grd').onclick=()=>jogo.gira(1)}
   addEventListener('keydown',e=>{const c=document.body.className,g=c==='cavalo'?'cvg':c==='pessoa'?'psg':'';if(!g||/^(INPUT|SELECT)$/.test(e.target.tagName))return;if(e.key==='ArrowRight')passa($(g),1);else if(e.key==='ArrowLeft')passa($(g),-1);else return;e.preventDefault()});

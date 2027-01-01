@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=270101171340';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270101171340';
-import{matChao}from'./cavalo.js?v=270101171340';
+import * as T from './three.module.js?v=270101182206';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101182206';
+import{matChao}from'./cavalo.js?v=270101182206';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -169,4 +169,9 @@ export function obstaculo(tipo){
 export function maca(n){const pf=[[0,-.86],[.22,-.93],[.42,-.90],[.68,-.66],[.88,-.22],[.97,.18],[.90,.55],[.68,.80],[.42,.86],[.20,.76],[.05,.60],[0,.58]].map(([x,y])=>new T.Vector2(x,y)),P=[],Nn=[],C=[],I=[],add=(g,c)=>{const k=P.length/3,p=g.attributes.position,q=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));Nn.push(q.getX(i),q.getY(i),q.getZ(i));const e=new T.Color(c);if(c==='#d3122b')e.lerp(new T.Color('#f0a12a'),Math.max(0,Math.sin(Math.atan2(p.getZ(i),p.getX(i))*2)*.35-.05)*(p.getY(i)>.2?1:.4));C.push(e.r,e.g,e.b)}for(const i of g.index.array)I.push(i+k)};
   add(new T.LatheGeometry(pf,11),'#d3122b');add(new T.CylinderGeometry(.045,.06,.55,5).rotateZ(-.2).translate(.05,.88,0),'#4a2c18');add(new T.SphereGeometry(.3,8,6).scale(1,.16,.5).rotateZ(.5).translate(.34,1.08,0),'#3f9a34');
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);const m=new T.InstancedMesh(g,MS({vertexColors:true,roughness:.28,emissive:'#5a0a10',emissiveIntensity:.35}),n);m.frustumCulled=false;m.castShadow=true;return m}
+export function moedaR(n){const R=.43,E=.075,N=LEVE?20:30,P=[],Q=[],U=[],I=[],v=(x,y,z,a,b,c,u,w)=>{P.push(x,y,z);Q.push(a,b,c);U.push(u,w);return P.length/3-1};
+  for(const s of[1,-1]){const c=v(0,0,E*s,0,0,s,.5,.5),q=[];for(let i=0;i<=N;i++){const a=i/N*6.28319,x=Math.cos(a),y=Math.sin(a);q.push(v(x*R,y*R,E*s,0,0,s,.5+s*x*.497,.5+y*.497))}for(let i=0;i<N;i++)s>0?I.push(c,q[i],q[i+1]):I.push(c,q[i+1],q[i])}
+  {const q=[];for(let i=0;i<=N;i++){const a=i/N*6.28319,x=Math.cos(a),y=Math.sin(a),u=.5+x*.465,w=.5+y*.465;q.push([v(x*R,y*R,E,x,y,0,u,w),v(x*R,y*R,-E,x,y,0,u,w)])}for(let i=0;i<N;i++){const[a,b]=q[i],[c,d]=q[i+1];I.push(a,b,c,b,d,c)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Q,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);
+  const t=new T.TextureLoader().load('./moeda-face.webp');t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const m=new T.InstancedMesh(g,MS({map:t,roughness:.34,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.42}),n);m.frustumCulled=false;m.castShadow=!LEVE;m.count=0;return m}
 export const BAIXOS=['vara','tora','sebe','agua'],ALTOS=['feno','carroca'];

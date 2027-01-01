@@ -28,7 +28,7 @@ export function fio(url,assunto,chega,mudo=4000){
 }
 const cofre=async codigo=>{const k=await crypto.subtle.importKey('raw',enc.encode(codigo),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('teste-ao-vento/v5'),iterations:120000},k,384)),a=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
   return{assunto:'teste-ao-vento/v5/'+[...b.slice(32)].map(v=>v.toString(16).padStart(2,'0')).join(''),fecha:async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},a,enc.encode(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r},abre:async b=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},a,b.subarray(12))))}};
-export async function entra(aoMudar,aoCair,cod,{cheia=LUGARES-1,ritmo=1000,calado=CALADO}={}){
+export async function entra(aoMudar,aoCair,cod,{cheia=LUGARES-1,ritmo=1000,calado=CALADO,ordem:lugar=0}={}){
   const codigo=cod||sorte(TAMC).map(v=>LET[v%LET.length]).join(''),eu=hex(8),meu={},m=new Map(),idos=new Set(),envios=new Map();
   const cf=await cofre(codigo);let fim=false,suj=true,ult=0,num=0,atraso=.2,ordem=0,on=Date.now(),ub=null,ubt=0;
   const chega=d=>{if(fim||!d||typeof d!=='object'||typeof d.i!=='string'||!/^[0-9a-f]{16}$/.test(d.i)||typeof d.n!=='number')return;const a=Date.now();on=a;
@@ -45,8 +45,8 @@ export async function entra(aoMudar,aoCair,cod,{cheia=LUGARES-1,ritmo=1000,calad
     if(p&&(suj&&a-ult>85*Math.max(1,m.size/3)||a-ult>ritmo)){suj=false;ult=a;const e={...meu,t0:ordem};if(e.b&&e.b===ub&&a-ubt<1500)delete e.b;else{ub=e.b;ubt=a}manda({i:eu,n:++num,e});envios.set(num,a);envios.delete(num-40)}},25);
   const vis=()=>{if(!document.hidden)for(const f of fios)f.acorda()};document.addEventListener('visibilitychange',vis);addEventListener('online',vis);
   const sai=()=>{if(fim)return;manda({i:eu,n:++num,x:1});fim=true;clearInterval(t);document.removeEventListener('visibilitychange',vis);removeEventListener('online',vis);for(const f of fios)f.sai()};
-  ordem=cod?Date.now():1;
+  ordem=lugar||(cod?Date.now():1);
   const ini=Date.now();while(!fios.some(f=>f.pronto)){if(Date.now()-ini>20000){sai();throw Error('rede')}await new Promise(f=>setTimeout(f,60))}
-  return{eu,codigo,convidado:!!cod,get atraso(){return atraso},get ligada(){return Date.now()-on<5000},poe(o){for(const k in o)if(k!=='t0')if(o[k]===null)delete meu[k];else meu[k]=o[k];suj=true;aoMudar()},
+  return{eu,codigo,ordem,convidado:!!cod,get atraso(){return atraso},get ligada(){return Date.now()-on<5000},poe(o){for(const k in o)if(k!=='t0')if(o[k]===null)delete meu[k];else meu[k]=o[k];suj=true;aoMudar()},
     gente:()=>[{id:eu,e:{...meu,t0:ordem}},...[...m].map(([id,g])=>({id,e:g.e}))],sai};
 }
