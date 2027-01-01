@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=270101121348';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270101121348';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101121348';
-import{matChao}from'./cavalo.js?v=270101121348';
-import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101121348';
+import * as T from './three.module.js?v=270101130524';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101130524';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270101130524';
+import{matChao}from'./cavalo.js?v=270101130524';
+import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270101130524';
 export const TU=[152,FIM-150];
 export const qualAmb=f=>(MAPAS[f-1]||MAPAS[0])[0],ceuDe=f=>{const m=MAPAS[f-1]||MAPAS[0],c=CENA[m[0]];return c?c.tema:m[2]};
 export const uLuz={value:1};
@@ -245,7 +245,7 @@ export function ambientes(cena,M,luzes){
     for(const[o,oz,n]of longe)if(n===atual)o.visible=oz<z+60&&oz>z-(n==='parque'?250:LEVE?430:560);
     if(CENA[atual]){const D=CENA[atual].dentro;if(!D){dentro=0;return 0}const d=-z,[a,b]=TU,sm=T.MathUtils.smoothstep;dentro=sm(d,a-4,a+12)*(1-sm(d,b-10,b+8));sol.intensity=tem.fs*(1-dentro);hemi.intensity=tem.fh*(1-dentro)+dentro*D.h;cheia.intensity=.95+.25*dentro;nevE2.set(D.cor);cena.fog.color.copy(nev0).lerp(nevE2,dentro);cena.fog.near=n0+(20-n0)*dentro;cena.fog.far=f0+(D.longe-f0)*dentro;return dentro}
     if(atual==='tempestade'){ // ventania em rajadas e clarao dos raios
-      const t=uT.value,v=Math.pow(Math.max(0,Math.sin(t*.7)),3);uV.value=v;clarao=Math.max(0,clarao-dt*3.2);const c=clarao*clarao;hemi.intensity=tem.fh+2.6*c;cheia.intensity=.75+.8*c;cena.fog.near=20;cena.fog.far=LEVE?170:210;
+      const t=uT.value,v=Math.pow(Math.max(0,Math.sin(t*.7)),3);uV.value=v;clarao=Math.max(0,clarao-dt*3.2);const c=clarao*clarao*(document.documentElement.classList.contains('calmo')?.12:1);hemi.intensity=tem.fh+2.6*c;cheia.intensity=.75+.8*c;cena.fog.near=20;cena.fog.far=LEVE?170:210;
       for(const x of raios){if(x.vida>0)x.vida-=dt;x.visible=x.vida>0&&(x.vida>.22||x.vida<.13)}
       const f=g.userData.fl;for(let i=0;i<f.count;i++){const u=(t*(.5+.9*v*.3)+i*.371)%1,a=i*2.4;FM.compose(V.set(-16+u*32,1.2+(i*1.7)%6+Math.sin(t*3+a)*.7,z-3-(i*3.1)%26),FQ.setFromEuler(FE.set(t*7+a,t*5+a,a)),S.setScalar(1));f.setMatrixAt(i,FM)}f.instanceMatrix.needsUpdate=true;dentro=0;return 0}
     if(atual==='mata'||atual==='coqueiral'){cena.fog.near=atual==='mata'?26:40;cena.fog.far=atual==='mata'?(LEVE?130:180):(LEVE?180:240)}

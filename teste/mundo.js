@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=261231204334';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=261231204334';
-import{matChao}from'./cavalo.js?v=261231204334';
+import * as T from './three.module.js?v=270101130533';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101130533';
+import{matChao}from'./cavalo.js?v=270101130533';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -27,7 +27,7 @@ export const TEMAS=[
  {nome:'Tempestade',hor:'#6d7a86',mei:'#48535f',zen:'#1f2731',nev:'#66727d',sol:'#b9c9da',fs:1.25,ceu:'#a9bccd',cha:'#46503f',fh:1.25,m1:'#4a5662',m2:'#4c5a55',nuv:1},
  {nome:'Mata',hor:'#c9d6a4',mei:'#9fbf9a',zen:'#5f8f8f',nev:'#a9bd8c',sol:'#ffe9b0',fs:2.6,ceu:'#cfe0b0',cha:'#4a4a26',fh:1.25,m1:'#5d7f5a',m2:'#4f7342',nuv:.3}];
 const uH={value:V3('#f6e3c4')},uMe={value:V3('#8fc4ea')},uZe={value:V3('#2467b8')},uNu={value:.88},cm=[{value:new T.Color()},{value:new T.Color()}];
-export function mundo(cena,sol,leve){
+export function mundo(cena,sol,leve,geo){
   const campo=new T.Group(),cerca=new T.Group(),plateia=new T.Group();cena.add(campo,cerca,plateia);let pai=cena;
   const ceu=new T.Mesh(new T.SphereGeometry(900,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{uR,uS:{value:sol},uT,uH,uMe,uZe,uNu},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`varying vec3 d;uniform vec3 uS,uH,uMe,uZe;uniform float uT,uNu;${RU}
@@ -110,8 +110,8 @@ export function mundo(cena,sol,leve){
   pai=cena;
   const cor=c=>MS({color:c,roughness:.75});
 
-  const gente=[],viva=[],cab=[],PAL=['#c01f3a','#fff0d2','#1f5fa8','#f2b632','#1f7a4d','#8a3f8f','#ff7a3c','#2b3140','#f7f7f2','#3aa6b9'],PE=['#8d5a3c','#c98d68','#5b3826','#e0ac86','#3f261a'];
-  const pessoa=(x,y,z)=>{const e=.9+ale()*.2,M=new T.Matrix4().compose(new T.Vector3(x,y+.60*e,z),Q.setFromAxisAngle(V.set(0,1,0),-Math.sign(x)*Math.PI/2+(ale()-.5)*.7),new T.Vector3(e,e,e));(ale()<.38?viva:gente).push({m:M,c:new T.Color(PAL[ale()*10|0])});cab.push({m:new T.Matrix4().compose(new T.Vector3(x,y+1.32*e,z),Q,new T.Vector3(e,e,e)),c:new T.Color(PE[ale()*5|0])})};
+  const gente=[[],[]],viva=[[],[]],cab=[[],[]],cabV=[[],[]],PAL=['#c01f3a','#fff0d2','#1f5fa8','#f2b632','#1f7a4d','#8a3f8f','#ff7a3c','#2b3140','#f7f7f2','#3aa6b9'],PE=['#8d5a3c','#c98d68','#5b3826','#e0ac86','#3f261a'];
+  const pessoa=(x,y,z)=>{const e=.9+ale()*.2,M=new T.Matrix4().compose(new T.Vector3(x,y+.60*e,z),Q.setFromAxisAngle(V.set(0,1,0),-Math.sign(x)*Math.PI/2+(ale()-.5)*.7),new T.Vector3(e,e,e));const q=ale()<.38,w=!leve&&Math.abs(x)<13.4?1:0;(q?viva:gente)[w].push({m:M,c:new T.Color(PAL[ale()*10|0])});(q?cabV:cab)[w].push({m:M,c:new T.Color(PE[ale()*5|0])})};
   const cheio=leve?.4:.9;
   const junta=l=>{const P=[],Nn=[],C=[],I=[];for(const[g,c]of l){const k=P.length/3,p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));Nn.push(n.getX(i),n.getY(i),n.getZ(i));C.push(...c)}for(const i of g.index.array)I.push(i+k)}const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));o.setAttribute('color',new T.Float32BufferAttribute(C,3));o.setIndex(I);return o};
   const cap=(r,l,x,y,z,rx=0,rz=0,s=1)=>new T.CapsuleGeometry(r,l,2,6).scale(1,1,s).rotateX(rx).rotateZ(rz).translate(x,y,z),B1=[1,1,1],Es=[.10,.09,.11],Pl=[1,1,1],Cb=[.10,.07,.05];
@@ -122,7 +122,7 @@ export function mundo(cena,sol,leve){
      cx(10.4,.16,L+1.6,s*16,7.75,z0,'#b51c35',s*.13);cx(10.4,.05,L+1.6,s*16,7.64,z0,'#f7e6c2',s*.13);
      for(let i=0;i<20;i++)cx(.08,.62,(L+1.6)/20,s*10.86,6.82,z0-(L+1.6)/2+(i+.5)*(L+1.6)/20,i%2?'#fff3d6':'#c01f3a');
      for(let i=0;i<5;i++){const z=z0-L/2+.3+i*(L-.6)/4;cx(.17,6.3,.17,s*11.3,3.6,z,'#fff3d6');cx(.17,8,.17,s*20.6,4,z,'#fff3d6');cx(.09,.09,.09,s*11.3,6.8,z,'#f2b632')}
-     cx(.12,8.3,L,s*20.7,4.1,z0,'#b5794c')};
+     for(let i=0;i<15;i++)cx(.12,8.3,L/15*.97,s*(20.7+.03*(i%2)),4.1,z0-L/2+(i+.5)*L/15,['#8f2436','#a63040','#7d1d2e'][(i*7+k)%3]);cx(.16,.30,L,s*20.6,6.9,z0,'#e9b44c');cx(.16,.16,L,s*20.6,5.4,z0,'#e9b44c')};
    [66,34,2,-30,-62,-94].forEach((z,i)=>{arq(z,1,i);arq(z,-1,i+2)});[98,66,34,2,-30].forEach((z,i)=>{arq(-FIM+z,1,i);arq(-FIM+z,-1,i+1)});
    const monta=onde=>{const m=new T.Mesh(junta(l.splice(0)),MS({vertexColors:true,roughness:.8}));m.castShadow=!leve;m.receiveShadow=true;m.frustumCulled=false;onde.add(m)};monta(plateia);
    const cas=(x,z,s,c,t)=>{const y=alt(x,z)-.4;cx(9*s,5*s,12*s,x,y+2.5*s,z,c);for(const d of[-1,1]){const g=new T.BoxGeometry(6.2*s,.25*s,13*s);g.rotateZ(d*-.62);g.translate(x+d*2.45*s,y+6.5*s,z);l.push([g,C(t)])}const g=new T.CylinderGeometry(.01,5.0*s,3.3*s,4,1);g.rotateY(Math.PI/4);g.scale(.9*1.27,1,1.2*1.4);g.translate(x,y+6.4*s,z);l.push([g,C(c)]);
@@ -130,14 +130,10 @@ export function mundo(cena,sol,leve){
    for(let k=0;k<7;k++){const z=-210-k*150-ale()*40,s=k%2?1:-1;cas(s*(38+ale()*14),z,.8+ale()*.35,['#b5342c','#e9dfc8','#b5342c','#d8a24a'][k%4],k%2?'#5a5550':'#7a3b2a')}
    monta(campo)}
   for(let i=0;i<(leve?90:240);i++){const s=ale()<.5?-1:1,f=ale()<.5;pessoa(s*(8.35+ale()*1.7),0,f?-FIM+112-ale()*150:70-ale()*178)}
-  const tubo=(r0,r1,a,b,n)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),g=new T.CylinderGeometry(r1,r0,d.length(),n,1,false);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()));const m=A.add(B).multiplyScalar(.5);return g.translate(m.x,m.y,m.z)};
-  const sg=leve?3:5,tor=()=>new T.SphereGeometry(1,leve?5:7,leve?3:5).scale(.2,.36,.14).translate(0,.28,0),pern=leve?[]:[-1,1].map(q=>[tubo(.075,.1,[q*.1,-.6,.02],[q*.085,.06,0],5),Es]);
-  const cor1=junta([[tor(),B1],...pern,[tubo(.05,.065,[.30,.02,.12],[.2,.46,0],sg),B1],[tubo(.05,.065,[-.29,.04,.12],[-.2,.46,0],sg),B1]]);
-  const cor2=junta([[tor(),B1],...pern,[tubo(.065,.05,[.19,.45,0],[.33,.98,.06],sg),B1],[tubo(.065,.05,[-.19,.45,0],[-.31,.96,.02],sg),B1]]);
-  const cab1=junta([[new T.SphereGeometry(.112,leve?5:7,leve?3:6).scale(.92,1.12,1),Pl],[new T.SphereGeometry(.126,leve?5:7,leve?2:4,0,6.3,0,1.7).rotateX(-.35).translate(0,.018,-.012),Cb]]);
-  const pul=(l,geo,ro)=>{const m=MS({roughness:ro,vertexColors:true});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fz=instanceMatrix[3].z*3.7+instanceMatrix[3].x*2.3;transformed.y+=max(0.,sin(uT*(5.+fract(fz)*2.)+fz))*.13*step(.3,fract(fz*.37));transformed.x+=.05*sin(uT*3.+fz)*max(0.,position.y);')};trecho(geo,m,l,!leve)};
-  pai=plateia;pul(gente,cor1,.85);pul(viva,cor2,.85);pul(cab,cab1,.6);pai=cena;
-  const publico=(l,g)=>{gente.length=viva.length=cab.length=0;l.forEach(p=>pessoa(...p));pai=g;pul(gente,cor1,.85);pul(viva,cor2,.85);pul(cab,cab1,.6);pai=cena};
+  const pul=(l,geo,ro)=>{if(!l.length)return;const m=MS({roughness:ro,vertexColors:true});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fz=instanceMatrix[3].z*3.7+instanceMatrix[3].x*2.3;transformed.y+=max(0.,sin(uT*(5.+fract(fz)*2.)+fz))*.13*step(.3,fract(fz*.37));transformed.x+=.05*sin(uT*3.+fz)*max(0.,position.y);')};trecho(geo,m,l,!leve)};
+  const poeG=()=>[leve?'x':'l',''].forEach((s,i)=>{pul(gente[i],geo('torc1'+s),.85);pul(viva[i],geo('torc2'+s),.85);pul(cab[i],geo('torc1c'+s),.6);pul(cabV[i],geo('torc2c'+s),.6)});
+  pai=plateia;poeG();pai=cena;
+  const publico=(l,g)=>{for(const a of[gente,viva,cab,cabV])a[0]=[],a[1]=[];l.forEach(p=>pessoa(...p));pai=g;poeG();pai=cena};
   const bal=new T.Group();[['#c01f3a','#fff3d6',-70,52,-210,9],['#1f5fa8','#f2b632',95,66,-300,11],['#f2b632','#c01f3a',-150,84,-380,12],['#1f7a4d','#fff3d6',45,95,-420,10]].forEach(([a,b,x,y,z,r])=>{const g=new T.SphereGeometry(r,24,16),p=g.attributes.position,c=[],A=new T.Color(a),B=new T.Color(b);for(let i=0;i<p.count;i++){const Y=p.getY(i);if(Y<0){const k=1-.55*Math.pow(-Y/r,1.6);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k);p.setY(i,Y*1.25)}const q=Math.floor((i%25)/3)%2?A:B;c.push(q.r,q.g,q.b)}g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();const o=new T.Mesh(g,MS({vertexColors:true,roughness:.7,fog:false}));o.position.set(x,y,z);o.frustumCulled=false;const k=new T.Mesh(new T.BoxGeometry(r*.28,r*.22,r*.28),MS({color:'#7a5236',fog:false}));k.position.set(0,-r*1.62,0);k.frustumCulled=false;o.add(k);bal.add(o)});
   bal.traverse(o=>{if(o.material)o.material.defines={...(o.material.defines||{}),RETO:1}});cena.add(bal);
   const letra=(t,f,c,w=1024,h=160)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.fillStyle=f;x.fillRect(0,0,w,h);x.fillStyle=c;x.font='700 '+h*.62+'px Titulo,Bahnschrift,"Arial Narrow",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.54);const q=new T.CanvasTexture(k);q.colorSpace=T.SRGBColorSpace;q.anisotropy=8;return q};
@@ -145,7 +141,7 @@ export function mundo(cena,sol,leve){
   port(-9,'LARGADA','#b51c35','#fff3d6');port(-FIM,'CHEGADA','#fff3d6','#b51c35');
   {const k=document.createElement('canvas');k.width=512;k.height=64;const x=k.getContext('2d');for(let i=0;i<32;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#1b1512':'#efe6d2';x.fillRect(i*16,j*16,16,16)}const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(14.6,1.8),MS({map:t,roughness:.9}));m.rotation.x=-Math.PI/2;m.position.set(0,.015,-FIM);m.receiveShadow=true;cena.add(m)}
   {const l=[],ha=[];for(let i=0;i<64;i++){const s=i%2?1:-1,z=i<24?-(i>>1)*7-2:-FIM+130-((i-24)>>1)*8;ha.push(new T.Matrix4().makeTranslation(s*8.0,1.9,z));l.push({m:new T.Matrix4().makeTranslation(s*8.0,3.35,z),c:new T.Color(['#a3122a','#e9b44c','#f3e8cf','#2d4f7c'][(i>>1)%4])})}
-   trecho(new T.CylinderGeometry(.03,.035,3.9,6),branco,ha,true);const g=new T.PlaneGeometry(1.1,.7,8,1);g.rotateY(Math.PI/2);g.translate(0,0,.55);const m=MS({side:T.DoubleSide,roughness:.8});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(position.z*6.-uT*7.+instanceMatrix[3].z)*.13*position.z;')};trecho(g,m,l,true)}
+   trecho(new T.CylinderGeometry(.03,.035,3.9,6),branco,ha,true);const g=new T.PlaneGeometry(1.3,.8,8,1);g.rotateY(Math.PI/2);g.translate(0,0,.55);const m=MS({side:T.DoubleSide,roughness:.8});m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(position.z*6.-uT*7.+instanceMatrix[3].z)*.13*position.z;vQd=position.zy;').replace('#include <common>','#include <common>\nvarying vec2 vQd;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vQd;').replace('#include <color_fragment>','#include <color_fragment>\n{vec2 e=floor(vec2(vQd.x*5.4,(vQd.y+.35)*5.72));if(mod(e.x+e.y,2.)<.5)diffuseColor.rgb=vec3(.93,.88,.78);}')};trecho(g,m,l,true)}
   const nevoa=cena.fog;let tem=-1;const tema=(k,luz,hemi)=>{tem=k;const t=typeof k==='object'?k:TEMAS[k];uH.value.copy(V3(t.hor));uMe.value.copy(V3(t.mei));uZe.value.copy(V3(t.zen));uNu.value=t.nuv;cm[0].value.set(t.m1);cm[1].value.set(t.m2);nevoa.color.set(t.nev);luz.color.set(t.sol);luz.intensity=t.fs;hemi.color.set(t.ceu);hemi.groundColor.set(t.cha);hemi.intensity=t.fh;return t};
   const anda=(z,th)=>{ceu.position.z=mts.position.z=bal.position.z=z;ceu.rotation.y=mts.rotation.y=bal.rotation.y=th;bal.children.forEach((b,i)=>{b.rotation.y=uT.value*.05+i;b.position.y+=Math.sin(uT.value*.4+i*2)*.004});for(const[i,c,r]of partes){i.visible=c-r<z+(leve?16:45)&&c+r>z-(leve?235:330);if(i.userData.s===undefined)i.userData.s=i.castShadow;i.castShadow=i.userData.s&&c-r<z+20&&c+r>z-42}};
   return{anda,tema,campo,cerca,plateia,serra:mts,baloes:bal,publico,arvoresFora(){}};

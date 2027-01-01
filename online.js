@@ -1,5 +1,5 @@
-import{entra,ABERTA,PUBLICO,TAMC,limpaCodigo}from'./sala.js?v=270101121348';
-import{conta as P,salva,FASES}from'./perfil.js?v=270101121348';
+import{entra,ABERTA,PUBLICO,TAMC,limpaCodigo}from'./sala.js?v=270101130524';
+import{conta as P,salva,FASES}from'./perfil.js?v=270101130524';
 export const ONLINE=ABERTA&&PUBLICO;
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const LET='ABCDEFGHJKMNPQRSTUVWXYZ23456789',ID=/^[A-HJKMNP-Z2-9]{6}$/;

@@ -1,9 +1,10 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101121348';
-import{qualAmb}from'./ambientes.js?v=270101121348';
-import{PELAGEM}from'./cavalo.js?v=270101121348';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101121348';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101121348';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=270101121348';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101130524';
+import{qualAmb}from'./ambientes.js?v=270101130524';
+import{PELAGEM}from'./cavalo.js?v=270101130524';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101130524';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101130524';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101130524';
+import{telaRank}from'./ranking.js?v=270101130524';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
@@ -60,21 +61,17 @@ export function telas(jogo){
   $('pvx').onclick=()=>{prov=null;$('prova').hidden=true;$('loja').classList.remove('provando');jogo.visual();loja()};
   const tf=t=>`${t/60|0}:${(t%60).toFixed(1).padStart(4,'0').replace('.',',')}`;
   const quadro=()=>{const v=P.hist.filter(h=>h.l&&h.l<=3);$('pq').textContent=P.podios;$('pf').textContent=P.fase;$('pm').textContent=P.hist.some(h=>h.l)?tf(Math.min(...P.hist.filter(h=>h.l).map(h=>h.t))):'–';const l=$('pl');l.textContent='';
-    if(!P.hist.length)l.append(cria('li','vazio','Nenhuma corrida ainda. Corra a fase 1 para aparecer aqui.'));P.hist.slice(0,20).forEach(h=>{const i=cria('li',h.l&&h.l<=3?'pod l'+h.l:'');i.append(cria('b','',h.l?h.l+'º':'–'),cria('span','','Fase '+h.f+(h.l?'':' · 5 quedas')),cria('em','',h.l?tf(h.t):'fora'));l.append(i)});rankC();vai('podio')};
+    if(!P.hist.length)l.append(cria('li','vazio','Nenhuma corrida ainda. Corra a fase 1 para aparecer aqui.'));P.hist.slice(0,20).forEach(h=>{const i=cria('li',h.l&&h.l<=3?'pod l'+h.l:'');i.append(cria('b','',h.l?h.l+'º':'–'),cria('span','','Fase '+h.f+(h.l?'':' · 5 quedas')),cria('em','',h.l?tf(h.t):'fora'));l.append(i)});$('rkq').textContent=pontos();vai('podio')};
   const pontos=()=>Object.values(P.pts).reduce((a,b)=>a+b,0);
-  const rankC=async()=>{const c=$('rkl'),m=$('rkm');$('rkt').textContent=P.cidade?'O melhor de '+P.cidade+' - '+P.uf:'O melhor da sua cidade';$('rkp').textContent=pontos();$('rkc').textContent=P.cidade?'Trocar cidade':'Escolher minha cidade';c.textContent='';$('fcid').hidden=true;
-    if(!P.cidade){m.textContent='Escolha sua cidade para disputar com quem joga perto de você.';return}if(!ligado()){m.textContent=`Você já está somando pontos por ${P.cidade} - ${P.uf}. A lista com todo mundo entra no ar em breve.`;return}
-    m.textContent='Buscando os melhores…';try{const l=await ranking(P.cidade,P.uf);m.textContent=l.length?logado()?'':'Entre com Google na sua conta para aparecer nesta lista.':'Ninguém pontuou ainda. Seja o primeiro!';l.forEach((h,i)=>{const e=cria('li',h.eu?'eu':i<3?'pod':'');e.append(cria('b','',i+1+'º'),cria('span','',String(h.apelido).replace(NOMEFEIO,'Corredor')),cria('em','',h.pontos+' pts'));c.append(e)})}catch(e){m.textContent='Não deu para buscar agora. Tente de novo daqui a pouco.'}};
-  UFS.forEach(u=>$('rkuf').append(new Option(u,u)));const listaC=async()=>{const l=$('rkcid');l.disabled=true;l.textContent='';l.append(new Option('Buscando…',''));try{const c=await cidades($('rkuf').value);l.textContent='';c.forEach(n=>l.append(new Option(n,n)));if(P.cidade&&c.includes(P.cidade))l.value=P.cidade;l.disabled=false}catch(e){l.textContent='';l.append(new Option('Sem internet',''))}};
-  $('rkc').onclick=()=>{const f=$('fcid');f.hidden=!f.hidden;if(!f.hidden){$('rkuf').value=P.uf||'BA';listaC()}};$('rkuf').onchange=listaC;$('fcid').onsubmit=e=>{e.preventDefault();if(!$('rkcid').value)return;P.cidade=$('rkcid').value;P.uf=$('rkuf').value;salva();sobe().catch(()=>{});rankC()};
+  const RK=$('ranking')&&telaRank({icone,vai,confirma:(...a)=>confirma(...a),corre:()=>$('correr').click(),limpa:n=>String(n).replace(NOMEFEIO,'Corredor').slice(0,14),foto:e=>jogo.retrato(()=>{e.textContent='';e.append(jogo.foto(veste(P.pel,P.pes,P.far),160,150,'rosto'))})});if(RK)$('irrk').onclick=RK;
   const missoes=()=>{const l=$('msl');l.textContent='';for(const m of hoje()){const e=cria('li',m.v>=m.n?'feita':''),t=cria('div'),b=cria('i');b.style.setProperty('--v',m.v/m.n);t.append(cria('b','',frase(m)),b);e.append(icone(figura(m)),t,cria('em','',m.v>=m.n?'Feita':m.v+'/'+m.n));l.append(e)}$('mss').textContent=P.seq>1?`${P.seq} dias seguidos no haras`:'Volte amanhã para começar uma sequência';vai('missoes')};
   aoCumprir((m,tudo)=>{const e=$('feito');e.textContent=tudo?'As 3 missões de hoje! +1 vida':`Missão cumprida! +${PREMIO} maçãs`;e.className='';void e.offsetWidth;e.className='vai';jogo.som.vida()});$('mmis').onclick=missoes;
-  const instala=async()=>{const p=window.pedeInstalar;if(p){p.prompt();const r=await p.userChoice;if(r.outcome==='accepted')$('minst').hidden=true;window.pedeInstalar=null;return}
+  const instala=async()=>{const J=(()=>{try{return parent.CASCA?parent:window}catch(e){return window}})(),p=J.pedeInstalar;if(p){p.prompt();const r=await p.userChoice;if(r.outcome==='accepted')$('minst').hidden=true;J.pedeInstalar=null;return}
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;const l=$('inl');l.textContent='';(ios?['Abra este jogo no Safari.','Toque em Compartilhar, o quadrado com a seta para cima.','Escolha “Adicionar à Tela de Início”.','Toque em Adicionar. O cavalo aparece junto dos seus aplicativos.']:['Abra este jogo no Chrome.','Toque nos três pontinhos, no alto da tela.','Escolha “Instalar app” ou “Adicionar à tela inicial”.','Confirme. O cavalo aparece junto dos seus aplicativos.']).forEach(t=>l.append(cria('li','',t)));vai('instalar')};
   if(matchMedia('(display-mode:standalone)').matches||navigator.standalone||location.protocol==='file:')$('minst').hidden=true;
   $('mcav').onclick=cavalo;$('mpes').onclick=pessoa;$('mloj').onclick=()=>lojas();$('mmap').onclick=()=>mapa();$('mvida').onclick=()=>lojas('vidas');$('mmoeda').onclick=()=>lojas('moedas');for(const b of $('abas').children)b.onclick=()=>lojas(b.dataset.a);$('mpod').onclick=quadro;$('mmaca').onclick=()=>$('mmis').click();$('minst').onclick=instala;$('mnomeb').onclick=()=>conta();$('irloja').onclick=()=>{$('irmenu').onclick();lojas()};
   document.querySelectorAll('[data-volta]').forEach(b=>b.onclick=menu);
-  NP=paineis({icone,vai,aviso,jogo,menu,corre:f=>jogo.corre(f),ir:id=>$(id).click()});
+  jogo.confirma=confirma;NP=paineis({icone,vai,aviso,jogo,menu,corre:f=>jogo.corre(f),ir:id=>$(id).click()});
   const conta=()=>{const tem=!!P.nome;$('ctt').textContent=tem?'Sua conta':'Entre no haras';$('nome').value=P.nome||P.sugere||'';$('ctok').textContent=tem?'Salvar':'Começar';$('ctv').hidden=$('ctap').hidden=!tem||!P.aceite;$('cte').hidden=true;$('ctg').hidden=$('ctou').hidden=logado();$('ctgb').hidden=ligado();$('ctlog').hidden=$('ctsair').hidden=!logado();$('ctrec').hidden=logado();$('ctac').checked=!!P.aceite;$('ctacl').hidden=!!P.aceite;$('ctsub').textContent=!tem&&jogo.convidado()?'Você foi chamado para correr! Diga seu apelido e entre na sala.':tem?P.aceite?'Seu apelido é o que os outros jogadores veem.':'Só falta aceitar os termos para continuar.':'Escolha seu cavalo, chame a turma e corra.';vai('conta')};
   const erro=t=>{$('cte').textContent=t;$('cte').hidden=false};
   $('ctg').onclick=()=>{if(!ligado()){erro('A entrada com Google será ligada em breve. Por enquanto, comece com um apelido.');return}if(!P.aceite&&!$('ctac').checked){erro('Marque o aceite dos termos para continuar.');return}P.aceite=P.aceite||new Date().toISOString().slice(0,10);salva();entraGoogle()};

@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=270101121348';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270101121348';
-import{matChao}from'./cavalo.js?v=270101121348';
+import * as T from './three.module.js?v=270101130524';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270101130524';
+import{matChao}from'./cavalo.js?v=270101130524';
 export const MS=o=>{if(!LEVE)return new T.MeshStandardMaterial(o);const{roughness,metalness,...r}=o;return new T.MeshLambertMaterial(r)};
 export const PISTA=7.5,FIM=1300;
 let seed=7;export const semente=s=>{seed=s};export const ale=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
