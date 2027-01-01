@@ -1,5 +1,5 @@
-import{conta as P,salva,FASES,VER}from'./perfil.js?v=270101120904';
-import{hoje,semana}from'./missoes.js?v=270101120904';
+import{conta as P,salva,FASES,VER}from'./perfil.js?v=270101121348';
+import{hoje,semana}from'./missoes.js?v=270101121348';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const dia=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 export const PRES=[['maca',20],['moeda',50],['maca',30],['moeda',80],['coracao',1],['moeda',120],['coracao',2]];
@@ -28,7 +28,7 @@ export function paineis({icone,vai,aviso,jogo,corre,menu,ir}){
   const novidades=()=>{const l=abre('Novidades','O que chegou no jogo.','');for(const t of NOV)linha(l,'estrela',t,'')};
   const ajustes=()=>{const l=abre('Ajustes','','aju'),s=cria('div','ln');const m=()=>jogo.som.mudo?0:0;linha(l,'som','Som','',jogo.mudo()?'Desligado':'Ligado',()=>{jogo.trocaSom();ajustes()});
     s.append(icone('lingua'));const g=cria('div','lgs');for(const[c,n]of[['pt','Português'],['en','English'],['es','Español']]){const b=cria('button','lg'+(c===jogo.lingua()?' sim':''),n);b.setAttribute('translate','no');b.onclick=()=>jogo.trocaLingua(c);g.append(b)}s.append(g);l.append(s);$('extras').hidden=false;l.append($('extras'))};
-  const guarda=$('guarda');const V=vai;vai=c=>{const x=$('extras');if(x.parentNode!==guarda){x.hidden=true;guarda.append(x)}V(c)};
+  const guarda=$('guarda'),x=$('extras');const V=vai;vai=c=>{if(x.parentNode!==guarda){x.hidden=true;guarda.append(x)}V(c)};
   for(const[id,f]of[['mdia',doDia],['mevo',evolui],['mpre',presente],['meve',eventos],['mtut',tutor],['msino',avisos],['mcarta',novidades],['majus',ajustes]])$(id).onclick=f;
   const pinta=()=>{const q=nivel();$('mniv').textContent='Nível '+q.n;$('mbar').style.setProperty('--v',q.v.toFixed(3));$('psino').hidden=!(temPres()||!corridaDia().ok||semana().g.some(m=>m.v>=m.n&&!m.ok));$('ppre').hidden=!temPres();$('mdiaf').textContent=FASES[corridaDia().f-1]};
   return{pinta,evolui,presente};

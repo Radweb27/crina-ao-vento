@@ -1,9 +1,9 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101120904';
-import{qualAmb}from'./ambientes.js?v=270101120904';
-import{PELAGEM}from'./cavalo.js?v=270101120904';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101120904';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101120904';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=270101120904';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101121348';
+import{qualAmb}from'./ambientes.js?v=270101121348';
+import{PELAGEM}from'./cavalo.js?v=270101121348';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101121348';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101121348';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,ranking,apaga,sai as saiConta,cidades,UFS}from'./servidor.js?v=270101121348';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
