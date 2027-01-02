@@ -1,5 +1,5 @@
-import{conta as P,salva,FASES,VER,conforto,amigosOk,apagaAparelho,tempoHoje,limiteDia,emHoras}from'./perfil.js?v=270101233410';
-import{hoje,semana}from'./missoes.js?v=270101233410';
+import{conta as P,salva,FASES,VER,conforto,amigosOk,apagaAparelho,tempoHoje,limiteDia,emHoras}from'./perfil.js?v=270102002614';
+import{hoje,semana}from'./missoes.js?v=270102002614';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const dia=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 export const PRES=[['maca',20],['moeda',50],['maca',30],['moeda',80],['coracao',1],['moeda',120],['coracao',2]];

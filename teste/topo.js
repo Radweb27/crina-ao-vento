@@ -1,4 +1,4 @@
-export const ITENS=[['inicio','casa','Início'],['mmap','bandeiras','Jogar','mapa'],['mcav','cabecai','Cavalos','cavalo'],['mpes','capacete','Cavaleiro','pessoa'],['amigos','gente','Amigos','sala'],['mrk','taca','Ranking','ranking'],['mloj','toldo','Loja','loja'],['mmis','alvo','Missões','missoes']];
+export const ITENS=[['inicio','casa','Início'],['mmap','bandeiras','Jogar','mapa'],['mcav','cabecai','Cavalos','cavalo'],['mpes','capacete','Cavaleiro','pessoa'],['mves','colete','Vestiário','vest'],['amigos','gente','Amigos','sala'],['mrk','taca','Ranking','ranking'],['mloj','toldo','Loja','loja'],['mmis','alvo','Missões','missoes']];
 export const topo=({P,icone,cria,aviso,confirma,inicio,sair,ranking,jogo})=>{
   const $=i=>document.getElementById(i),N=$('nav'),L=N.querySelector('nav'),D=document;
   let disse=false;const ir=id=>{const vai=()=>id==='inicio'?inicio():id==='mrk'?ranking():$(id).click();

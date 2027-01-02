@@ -1,6 +1,7 @@
-import * as T from './three.module.js?v=270101233410';
-export const JAQ=[{a:'#efe3c8',b:'#b81d22',g:'#b81d22'},{a:'#7e1528',b:'#efe3c8'},{a:'#1b3899',b:'#efe3c8'},{a:'#105a37',b:'#f0b021'},{a:'#272523',b:'#b9782f'},{a:'#b9782f',b:'#472a1b'},{a:'#a2465f',b:'#cdc5bf'},{a:'#0d7775',b:'#efe3c8'}];
-export const BOT=[{m:'bota1',a:'#4c2a1b',b:'#3a2016',c:'#efe0c4',t:1.190,k:.23,r:9},{m:'bota2',a:'#232325',b:'#1a1a1c',c:'#e9d9bd',t:1.016,r:.110},{m:'bota3',a:'#a9622a',b:'#43271a',c:'#efe0c4',t:1.112,r:.262}];
+import * as T from './three.module.js?v=270102002614';
+export const JAQ=[{a:'#efe3c8',b:'#b81d22',g:'#b81d22'},{a:'#7e1528',b:'#efe3c8'},{a:'#1b3899',b:'#efe3c8'},{a:'#105a37',b:'#f0b021'},{a:'#272523',b:'#b9782f'},{a:'#b9782f',b:'#472a1b'},{a:'#a2465f',b:'#cdc5bf'},{a:'#0d7775',b:'#efe3c8'},
+ {a:'#e9dcc0',b:'#e9dcc0',g:'#d6c6a4'}]; // 9: a camiseta de quem esta comecando (nao se vende)
+export const BOT=[{m:'bota1',a:'#4c2a1b',b:'#3a2016',c:'#efe0c4',t:1.190,k:.23,r:9},{m:'bota2',a:'#232325',b:'#1a1a1c',c:'#e9d9bd',t:1.016,r:.110},{m:'bota3',a:'#a9622a',b:'#43271a',c:'#efe0c4',t:1.112,r:.262},{m:'bota2',a:'#6e4427',b:'#e6d8bb',c:'#5b3820',t:1.016,r:.110,q:1}]; // 4: a botina simples de quem esta comecando
 export const LUV=[{m:'punho1',a:'#4a291b',b:'#efe0c4',c:'#4a291b'},{m:'punho2',a:'#a81b20',b:'#efe0c4',c:'#a81b20'},{m:'punho2',a:'#1f3f99',b:'#efe0c4',c:'#222225'}];
 let R=null;const G={},I4=new T.Matrix4();export const poeRoupas=j=>{R=j};
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
@@ -24,9 +25,10 @@ const mat=(u,RUIDO)=>{const m=new T.MeshStandardMaterial({roughness:.6});m.onBef
     if(uD<11.5){if(v<.16){c=uPb;brP=.9;}else if(abs(v-.86)<.022)c*=.5;}
     else if(uD<12.5){if(v>.24&&v<.80&&h<.30)c=uPb*(.92+.14*n3(vL*vec3(300.)));}
     else{c=uPc;if(v>.30&&v<.74)c=uPa;}}
+   else if(uPc.r<-2.){if(vU.y>.585)discard;if(vU.y<.47)c=uPb*.95;c*=.90+.16*n3(vL*vec3(420.,300.,420.));if(abs(vU.y-.47)<.012)c*=.6;brP=.92;}
    else{float h=abs(vU.x-.5);c*=.9+.2*n3(vL*vec3(300.));brP=.86;if(h<.0055)c*=.42;else if(h<.011)c*=1.12;float l=(vU.y-.62)*.2,b=-.052;if(l<b&&uD<.5){c=uPb;if(h<.0055)c*=.5;if(uPc.r>=0.&&h<.071)c=uPc;c*=.9+.2*n3(vL*vec3(300.));}if(uD<.5&&abs(l-b)<.0016)c*=.5;}
    diffuseColor.rgb=c*am;`)
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=brP;').replace('#include <metalnessmap_fragment>','float metalnessFactor=meP;')};m.customProgramCacheKey=()=>'roupa';return m};
 export class Roupa{constructor(ruido,tipo){const u=this.u={uD:{value:0}};for(const k of['uPa','uPb','uPc'])u[k]={value:new T.Color()};this.tipo=tipo;this.m=new T.SkinnedMesh(new T.BufferGeometry(),mat(u,ruido));this.m.bindMode='detached';this.m.castShadow=false;this.m.receiveShadow=true;this.m.frustumCulled=false}
-  veste(n,corpo,leve,sk){const t=this.tipo,q=(t==='ja'?JAQ:t==='bt'?BOT:LUV)[n-1];if(!q||!R)return null;this.n=n;const u=this.u,g=t==='ja'?q.g||q.a:q.a;u.uPa.value.set(g);if(t==='ja'){u.uPb.value.set(q.a);if(n===8)u.uPc.value.set(q.b);else u.uPc.value.setRGB(-1,-1,-1)}else{u.uPb.value.set(q.b);u.uPc.value.set(q.c)}u.uD.value=t==='ja'?(corpo[0]==='p'?0:1):t==='bt'?n:10+n;this.nivel(corpo,leve,sk);return q}
+  veste(n,corpo,leve,sk){const t=this.tipo,q=(t==='ja'?JAQ:t==='bt'?BOT:LUV)[n-1];if(!q||!R)return null;this.n=n;const u=this.u,g=t==='ja'?q.g||q.a:q.a;u.uPa.value.set(g);if(t==='ja'){u.uPb.value.set(q.a);if(n===9)u.uPc.value.setRGB(-3,-3,-3);else if(n===8)u.uPc.value.set(q.b);else u.uPc.value.setRGB(-1,-1,-1)}else{u.uPb.value.set(q.b);u.uPc.value.set(q.c)}u.uD.value=t==='ja'?(corpo[0]==='p'?0:1):t==='bt'?n:10+n;this.nivel(corpo,leve,sk);return q}
   nivel(corpo,leve,sk){const t=this.tipo;if(t==='ja')this.u.uD.value=corpo[0]==='p'?0:1;const g=molde(t==='ja'?'gola':(t==='bt'?BOT:LUV)[this.n-1].m,corpo,leve);if(g)this.m.geometry=g;if(sk&&this.m.skeleton!==sk)this.m.bind(sk,I4)}}

@@ -1,6 +1,6 @@
-import * as T from './three.module.js?v=270101233410';
-import{poeRoupas}from'./roupas.js?v=270101233410';
-import{poeArreios}from'./arreios.js?v=270101233410';
+import * as T from './three.module.js?v=270102002614';
+import{poeRoupas}from'./roupas.js?v=270102002614';
+import{poeArreios}from'./arreios.js?v=270102002614';
 const B='bone',C='capacete',V='vaqueiro';
 export const PECAS=[
  {g:B,a:'#b3151c',b:'#f0e2c4',d:1},{g:B,a:'#efe0c0',b:'#b3151c',o:'#b3151c',d:1},{g:B,a:'#2a2320',d:3},{g:B,a:'#1c5a2c',b:'#efe0c0',d:2},{g:B,a:'#1f3f9c',b:'#efe6d0',d:4},{g:B,a:'#c67a2c'},{g:B,a:'#d8505f',c:'#33261f',o:'#33261f'},{g:B,a:'#58289a',b:'#b9b6bd',d:1},
