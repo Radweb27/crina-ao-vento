@@ -1,4 +1,4 @@
-import * as T from './three.module.js?v=270102002614';
+import * as T from './three.module.js?v=270102013121';
 export const JAQ=[{a:'#efe3c8',b:'#b81d22',g:'#b81d22'},{a:'#7e1528',b:'#efe3c8'},{a:'#1b3899',b:'#efe3c8'},{a:'#105a37',b:'#f0b021'},{a:'#272523',b:'#b9782f'},{a:'#b9782f',b:'#472a1b'},{a:'#a2465f',b:'#cdc5bf'},{a:'#0d7775',b:'#efe3c8'},
  {a:'#e9dcc0',b:'#e9dcc0',g:'#d6c6a4'}]; // 9: a camiseta de quem esta comecando (nao se vende)
 export const BOT=[{m:'bota1',a:'#4c2a1b',b:'#3a2016',c:'#efe0c4',t:1.190,k:.23,r:9},{m:'bota2',a:'#232325',b:'#1a1a1c',c:'#e9d9bd',t:1.016,r:.110},{m:'bota3',a:'#a9622a',b:'#43271a',c:'#efe0c4',t:1.112,r:.262},{m:'bota2',a:'#6e4427',b:'#e6d8bb',c:'#5b3820',t:1.016,r:.110,q:1}]; // 4: a botina simples de quem esta comecando

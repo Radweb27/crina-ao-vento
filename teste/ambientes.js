@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=270102002614';
-import{GL,uK,uZ,LEVE}from'./curva.js?v=270102002614';
-import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270102002614';
-import{matChao}from'./cavalo.js?v=270102002614';
-import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270102002614';
+import * as T from './three.module.js?v=270102013121';
+import{GL,uK,uZ,LEVE}from'./curva.js?v=270102013121';
+import{MS,RU,uR,uT,FIM,ale,semente}from'./mundo.js?v=270102013121';
+import{matChao}from'./cavalo.js?v=270102013121';
+import{CENA,MAPAS,PECAS,DUPLA,DOIDO}from'./cenarios.js?v=270102013121';
 export const TU=[152,FIM-150];
 export const qualAmb=f=>(MAPAS[f-1]||MAPAS[0])[0],ceuDe=f=>{const m=MAPAS[f-1]||MAPAS[0],c=CENA[m[0]];return c?c.tema:m[2]};
 export const uLuz={value:1};
@@ -47,7 +47,7 @@ export function ambientes(cena,M,luzes){
   const em=(x,z,a=0,e=1,y=0)=>new T.Matrix4().compose(V.set(x,y,z),Q.setFromAxisAngle(Y,a),S.setScalar(e));
   const trecho=(pai,nome,l,lado)=>{const T0=LEVE?28:52,b={};l.forEach(m=>{const k=Math.floor(-m.m.elements[14]/T0);(b[k]=b[k]||[]).push(m)});for(const k in b){const i=new T.InstancedMesh(GEO[nome],mat('#ffffff',lado),b[k].length);b[k].forEach((m,j)=>{i.setMatrixAt(j,m.m);i.setColorAt(j,new T.Color(m.c||'#ffffff'))});i.frustumCulled=false;i.receiveShadow=!LEVE;i.castShadow=false;pai.add(i);const P=[i,-(+k+.5)*T0,T0/2];if(LEVE){P[3]=GEO[nome];P[4]=simples(GEO[nome],.13);P[5]=simples(GEO[nome],.36)}partes.push(P)}};
   const chao=(pai,cod,larg,x0,x1,z0,z1,y,nx,uni={})=>{const g=new T.PlaneGeometry(1,1,nx,Math.ceil((z0-z1)/(LEVE?8:5))),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,x0+(p.getX(i)+.5)*(x1-x0),y,z0-(p.getY(i)+.5)*(z0-z1));g.computeVertexNormals();const a=g.attributes.normal;for(let i=0;i<a.count;i++)a.setXYZ(i,0,1,0);
-    const m=MS({roughness:.9,side:uni.dobro?T.DoubleSide:T.FrontSide});delete uni.dobro;m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uR,uTe:uT,uLuz},uni);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;'+(cod.startsWith('float ax')&&uni.uG?'uniform vec2 uG['+NG+'];':'')+'uniform float uTe,uLuz;'+RU).replace('#include <color_fragment>','vec2 q=vW.xz;vec3 c,luz=vec3(0.);'+cod+'diffuseColor.rgb=c;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=luz;')};{let k=5381;for(let i=0;i<cod.length;i++)k=(k*33^cod.charCodeAt(i))>>>0;m.customProgramCacheKey=()=>'ch'+k}
+    const m=MS({roughness:.9,side:uni.dobro?T.DoubleSide:T.FrontSide});delete uni.dobro;m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uR,uTe:uT,uLuz},uni);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;'+(cod.startsWith('float ax')&&uni.uG?'uniform vec2 uG['+NG+'];':'')+(uni.uPe?'uniform vec4 uPe['+NPE+'];':'')+'uniform float uTe,uLuz;'+RU).replace('#include <color_fragment>','vec2 q=vW.xz;vec3 c,luz=vec3(0.);'+cod+'diffuseColor.rgb=c;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=luz;')};{let k=5381;for(let i=0;i<cod.length;i++)k=(k*33^cod.charCodeAt(i))>>>0;m.customProgramCacheKey=()=>'ch'+k}
     const o=new T.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;pai.add(o);return o};
   const placa=(t,f,c)=>{const k=document.createElement('canvas');k.width=1024;k.height=150;const x=k.getContext('2d');x.fillStyle=f;x.fillRect(0,0,1024,150);x.fillStyle=c;x.font='96px Titulo,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(t,512,82);const q=new T.CanvasTexture(k);q.colorSpace=T.SRGBColorSpace;q.anisotropy=4;return new T.MeshBasicMaterial({map:q})};
   const faz={haras(){return new T.Group()},
@@ -113,6 +113,7 @@ export function ambientes(cena,M,luzes){
     for(let z=-130;z>-FIM+130;z-=(LEVE?46:26)+ale()*30){const s=ale()<.5?-1:1;cr.push({m:em(s*10.4+s*.2,z,s>0?0:Math.PI),c:['#c01f3a','#f2b632','#e9e4d8','#1f5fa8','#22262c'][ale()*5|0]})}
     for(let i=0;i<(LEVE?150:320);i++){const s=ale()<.5?-1:1;pu.push([s*(11.9+ale()*1.7),0,-122-ale()*(FIM-244)])}
     for(const k in L)trecho(G,k,L[k]);trecho(G,'poste',pt);trecho(G,'carro',cr);M.publico(pu,G);return G}};
+  const NPE=10,uPe={value:Array.from({length:NPE},()=>new T.Vector4(0,1e6,1,1))};let PEG=[];const pegadas=l=>{PEG=l;for(const v of uPe.value)v.set(0,1e6,1,1)},vePe=d=>{let i=0;for(const p of PEG){if(i>=NPE)break;if(p.q.pronto&&p.s>d-20&&p.s<d+230)uPe.value[i++].set(p.x,p.s,p.re?-1:1,(p.l==='E'?1:-1)*(p.re?-1:1))}for(;i<NPE;i++)uPe.value[i].set(0,1e6,1,1)};
   const NG=16,uG={value:Array.from({length:NG},()=>new T.Vector2(1e6,0))},ped=(x,y,z)=>{const c=[.50,.44,.38],k=.72+.22*Math.sin(y*1.7+Math.sin(x*.5+z*.3)*1.3)+.12*Math.sin(y*4.1+x);return c.map(v=>v*v*k*1.5)};
   const meiaL=d=>{const sm=T.MathUtils.smoothstep;return 24-12.2*sm(d,112,160)*(1-sm(d,FIM-160,FIM-112))};
   const rel=(x,y,z)=>Math.sin(x*1.1+y*.9)*Math.cos(z*.8+y*.5)+.5*Math.sin(z*2.3+x*2.1+y*1.7);
@@ -225,7 +226,8 @@ export function ambientes(cena,M,luzes){
     else{p.set(q.s*4,q.y+.6+Math.sin(b)*.8,-q.d);q.o.rotation.y=b*.9}}};
   const semNome=s=>{let k=7;for(const c of s)k=(k*31+c.charCodeAt(0))%99991;return k+1};
   const constroi=nome=>{const C=CENA[nome],G=new T.Group();const VAO=C.fendas?`float bd=9.;for(int i=0;i<${NG};i++){float k=abs(s0-uG[i].x)-uG[i].y;if(k<0.)discard;${C.quebra?'if(k<1.05&&hh(vec2(floor(q.x*.62+floor(s0/.62)*.37),floor(s0/.62)))<.62-k*.42)discard;':''}bd=min(bd,k);}`:'';
-    chao(G,PRE+VAO+C.chao+(C.fendas?'if(bd<.55)c=fract(q.x*.55)<.5?vec3(.80,.06,.08):vec3(.95,.90,.80);':''),0,-(C.larg||210),C.larg||210,115,-FIM-(C.fim||230),C.y||0,LEVE?16:30,C.fendas?C.quebra?{uG,dobro:1}:{uG}:{});
+    const FURO=C.pegadas?`float pg=9.;for(int i=0;i<${NPE};i++){vec2 p=vec2(q.x-uPe[i].x,s0-uPe[i].y);if(abs(p.y)>4.5||abs(p.x)>3.5)continue;p*=vec2(uPe[i].w,uPe[i].z);float t=clamp((p.y+1.6)/2.3,0.,1.),k=length(p-vec2(0.,-1.6+2.3*t))-(.78+.32*t);k=min(k,length(p-vec2(.83,2.))-.50);k=min(k,length(p-vec2(.26,2.15))-.40);k=min(k,length(p-vec2(-.22,2.05))-.36);k=min(k,length(p-vec2(-.64,1.87))-.33);k=min(k,length(p-vec2(-1.,1.6))-.31);if(k<.03)discard;pg=min(pg,k);}`:'';
+    chao(G,PRE+VAO+FURO+C.chao+(C.pegadas?'c*=mix(.62,1.,smoothstep(.3,1.7,pg));':'')+(C.fendas?'if(bd<.55)c=fract(q.x*.55)<.5?vec3(.80,.06,.08):vec3(.95,.90,.80);':''),0,-(C.larg||210),C.larg||210,115,-FIM-(C.fim||230),C.y||0,LEVE?16:30,C.fendas?C.quebra?{uG,dobro:1}:{uG}:C.pegadas?{uPe}:{});
     if(C.baixo)chao(G,PRE+C.baixo.cod,0,-C.baixo.larg,C.baixo.larg,115,-FIM-230,C.baixo.y,LEVE?10:20);semente(semNome(nome));
     for(const k of C.lados||[]){const nm=[].concat(k.n),ls=nm.map(()=>[]);let ct=0;const ps=k.p*(LEVE&&k.p<16&&!k.j?1.3:1);for(const s of k.s?[1]:[-1,1])for(let z=100;z>-FIM-190;z-=ps){if(ale()>(k.q||1))continue;const l=ls[ct++%nm.length];if(k.de&&(-z>TU[0]+6&&-z<TU[1]-6)!==(k.de===1)||k.de===2&&-z>TU[0]-10&&-z<TU[1]+10)continue;const x=s*(k.x[0]+ale()*(k.x[1]-k.x[0])),zz=z-(k.j||k.x[0]===k.x[1]?0:ale()*ps*.6),g=k.g===1?-s*Math.PI/2:k.g===3?0:ale()*6.283;l.push({m:em(x,zz,g,k.e[0]+ale()*(k.e[1]-k.e[0]),k.y||0),c:k.c&&k.c[ale()*k.c.length|0]})}nm.forEach((n,i)=>trecho(G,n,ls[i],DUPLA.includes(n)&&'d'))}
     if(C.tudo){const l=[];for(let z=108;z>-FIM-200;z-=C.tudo[1])l.push({m:em(0,z)});trecho(G,C.tudo[0],l)}
@@ -238,7 +240,7 @@ export function ambientes(cena,M,luzes){
   const mostra=(nome,ceu)=>{for(const k in feito)if(k!==nome&&CENA[k])esvazia(k);const C=CENA[nome];atual=nome;if(!feito[nome]){const g=feito[nome]=CENA[nome]?constroi(nome):faz[nome]();cena.add(g)}for(const k in feito)feito[k].visible=k===nome;M.campo.visible=['haras','tunel','tempestade','labirinto','escola'].includes(nome);M.cerca.visible=C?!!C.cerca:!['cidade','montanha','coqueiral','mata','nado'].includes(nome);M.plateia.visible=C?!!C.publico:!['coqueiral','mata','nado','labirinto','escola'].includes(nome);M.serra.visible=C?!!C.serra:nome!=='praia'&&nome!=='nado';M.baloes.visible=!C||C.baloes!==0;tem=M.tema(ceu,sol,hemi);nev0.copy(cena.fog.color);n0=n0||cena.fog.near;f0=f0||cena.fog.far;cena.fog.near=C&&C.neve?C.neve[0]:n0;cena.fog.far=C&&C.neve?C.neve[1]:f0;cheia.intensity=.95;uLuz.value=1;M.arvoresFora(nome==='tunel'||nome==='escola')};
   let dentro=0;
   const FM=new T.Matrix4(),FQ=new T.Quaternion(),FE=new T.Euler();
-  const anda=(z,tempo,dt=0)=>{const g=feito[atual];for(const[i,c,r,g0,g1,g2]of partes){i.visible=c-r<z+18&&c+r>z-(LEVE?200:300);if(g0&&i.visible){const d=z-c-r;i.geometry=d<9?g0:d<48?g1:g2}}
+  const anda=(z,tempo,dt=0)=>{const g=feito[atual];if(PEG.length)vePe(-z);for(const[i,c,r,g0,g1,g2]of partes){i.visible=c-r<z+18&&c+r>z-(LEVE?200:300);if(g0&&i.visible){const d=z-c-r;i.geometry=d<9?g0:d<48?g1:g2}}
     andaDoidos(feito[atual],z,tempo);
     for(const[o,gi]of segue)gi?o.rotation.y=tempo*.05:o.position.z=z;
     for(const[o,oz]of torres)o.visible=oz<z+40&&oz>z-(LEVE?200:330);
@@ -257,4 +259,4 @@ export function ambientes(cena,M,luzes){
     const sai=sm(d,b-70,b-8);cena.fog.color.copy(nev0).lerp(nevE,dentro*(1-sai*.8));cena.fog.near=n0+(18-n0)*dentro;cena.fog.far=f0+((LEVE?125:150)-f0)*dentro*(1-sai);
     g.userData.cl.material.uniforms.f.value=(1-sm(d,b-75,b-22))*(d>a-60?1:0)*(d<b?1:0);
     const fundo=d>a+25&&d<b-95;M.campo.visible=M.cerca.visible=!fundo&&!(d>a+4&&d<b-90);g.userData.morros[0].visible=d<a;g.userData.morros[1].visible=d>b;return dentro};
-  return{mostra,anda,get fundo(){const C=CENA[atual];return C&&C.baixo?C.baixo.y:-32},get agua(){return['ponte','nuvens','zorg'].includes(atual)},cercas,fenda,fendas,raio,get vento(){return atual==='tempestade'?uV.value:0},get nome(){return atual},get dentro(){return dentro}}}
+  return{mostra,anda,get fundo(){const C=CENA[atual];return C&&C.baixo?C.baixo.y:-32},get agua(){return['ponte','nuvens','zorg'].includes(atual)},cercas,fenda,fendas,pegadas,raio,get vento(){return atual==='tempestade'?uV.value:0},get nome(){return atual},get dentro(){return dentro}}}

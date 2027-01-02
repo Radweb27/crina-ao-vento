@@ -1,8 +1,8 @@
-import * as T from './three.module.js?v=270102002614';
-import{uK,uZ,GL,LEVE}from'./curva.js?v=270102002614';
-import{Peca,PECAS,BASE,buscaPecas,temPecas}from'./pecas.js?v=270102002614';
-import{Roupa}from'./roupas.js?v=270102002614';
-import{Arreio}from'./arreios.js?v=270102002614';
+import * as T from './three.module.js?v=270102013121';
+import{uK,uZ,GL,LEVE}from'./curva.js?v=270102013121';
+import{Peca,PECAS,BASE,buscaPecas,temPecas}from'./pecas.js?v=270102013121';
+import{Roupa}from'./roupas.js?v=270102013121';
+import{Arreio}from'./arreios.js?v=270102013121';
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
 let M,G={};
 export const vento={value:0};
@@ -241,6 +241,7 @@ const QK=[
 [2.04, .02,1.72,0,    -360,0,0,     43,0,    46,-29,.5,  46,-29,.5,  0,0,    .10,-.95,.31, .80,-.34,-.49,  .10,-.95,.31, .80,-.34,-.49]];
 const QV=new Float32Array(29),quadroQ=q=>{const n=QK.length;let i=0;while(i<n-2&&q>QK[i+1][0])i++;const a=QK[Math.max(0,i-1)],b=QK[i],c=QK[i+1],d=QK[Math.min(n-1,i+2)],h=c[0]-b[0],u=Math.min(1,Math.max(0,(q-b[0])/h)),u2=u*u,u3=u2*u;
   for(let j=1;j<29;j++){const e=(c[j]-b[j])/h,ea=b===a?0:(b[j]-a[j])/(b[0]-a[0]),ed=d===c?0:(d[j]-c[j])/(d[0]-c[0]),m=(x,y)=>x*y<=0?0:2*x*y/(x+y);QV[j]=(2*u3-3*u2+1)*b[j]+(u3-2*u2+u)*h*m(ea,e)+(3*u2-2*u3)*c[j]+(u3-u2)*h*m(e,ed)}return QV};
+const COSTA=[[-0.07,-0.052,-0.018,0.026,0.058,0.076,0.08,0.09,0.108,0.118,0.135,0.166,0.199,0.211,0.211],[-0.07,-0.052,-0.018,0.013,0.055,0.073,0.075,0.083,0.11,0.11,0.134,0.127,0.189,0.208,0.21],[-0.087,-0.049,-0.021,-0.021,0.068,0.068,0.084,0.084,0.074,0.123,0.137,0.143,0.199,0.206,0.206]],MECA=[[[[[-0.01,-0.07],[-0.046,-0.101],[-0.08,-0.133]],[[-0.062,-0.039],[-0.117,-0.058],[-0.157,-0.086]],[[-0.121,0.006],[-0.147,-0.023],[-0.179,-0.047]],[]],[[[-0.023,-0.062],[-0.058,-0.093],[-0.096,-0.122]],[[-0.074,-0.031],[-0.124,-0.053],[-0.16,-0.084]],[[-0.125,0.008],[-0.158,-0.016],[-0.194,-0.038]],[]],[[[-0.131,0.004],[-0.164,-0.029],[-0.194,-0.063]],[[-0.161,0.022],[-0.191,-0.012],[-0.219,-0.048]],[[-0.17,0.045],[-0.198,0.028],[-0.216,0.004]],[]]],[[[[0.004,-0.053],[-0.029,-0.087],[-0.058,-0.122]],[[-0.014,-0.043],[-0.04,-0.08],[-0.064,-0.119]],[[-0.014,-0.043],[-0.038,-0.08],[-0.063,-0.117]],[[-0.015,-0.054],[-0.041,-0.103],[-0.074,-0.148]]],[[[-0.016,-0.067],[-0.058,-0.092],[-0.102,-0.118]],[[-0.078,-0.029],[-0.124,-0.053],[-0.154,-0.087]],[[-0.126,0.006],[-0.161,-0.019],[-0.204,-0.038]],[]],[[[-0.121,-0.002],[-0.159,-0.032],[-0.192,-0.064]],[[-0.159,0.021],[-0.189,-0.013],[-0.224,-0.044]],[[-0.176,0.047],[-0.199,0.024],[-0.218,-0.0]],[]]],[[[[0.007,-0.058],[-0.026,-0.087],[-0.057,-0.118]],[[-0.016,-0.042],[-0.034,-0.078],[-0.055,-0.112]],[[-0.015,-0.045],[-0.04,-0.083],[-0.065,-0.121]],[[-0.015,-0.062],[-0.044,-0.107]]],[[[0.003,-0.142],[-0.133,-0.279],[-0.193,-0.352],[-0.228,-0.44]],[],[],[]],[[[-0.131,-0.061],[-0.142,-0.112],[-0.142,-0.17],[-0.158,-0.219],[-0.172,-0.269]],[],[],[]]]];
 const CORPO=[['cab',.48,2.39,0,.155],['cab',.64,2.37,0,.07],['cab',.60,2.24,0,.05],['cab',.06,1.90,0,.05],['tor',.10,1.90,0,.17],['tor',.28,2.03,0,.17],...[1,-1].flatMap(s=>{const l=s>0?'E':'D';return[['tor',.33,2.08,-.17*s,.08],['ant'+l,.36,1.845,-.25*s,.055],['ant'+l,.62,1.735,-.09*s,.05],['pes',-.08,1.72,-.10*s,.14],['cox'+l,.12,1.62,-.17*s,.10],['cnl'+l,.30,1.45,-.285*s,.075],['pe'+l,.05,1.0,-.33*s,.055],['pe'+l,.26,.985,-.34*s,.04],['pe'+l,.135,.945,-.336*s,.03]]})];
 const FASE={tE:0,tD:.11,fE:.36,fD:.50};
 const R=Math.PI/180;
@@ -357,7 +358,7 @@ export class Cavalo{
     {const q=this.hum==='acena'?this.esq?'E':'D':this.hum==='festa'?'D':'';this.palma(this.queda>=0?'':q)}
     if(this.emp>.001||this.hum){this.pose();this.torto=true}
     if(this.vivo)b.pesc2.rotation.y=this.vy*.22;
-    this.ombros();
+    this.foraDasCostas();this.ombros();
     this.arm.updateMatrixWorld(true);if(this.emp>.001)this.assenta();this.novo=true;for(const[g,n]of this.presos){g.matrix.copy(b[n].matrixWorld);g.matrixWorldNeedsUpdate=true}if(this.pena){this.pena.matrix.copy(b.cabeca.matrixWorld);this.pena.matrixWorldNeedsUpdate=true}if(this.nivel<2)this.redeas();this.cola();
   }
   perna(s,a,c,ab){const S=Math.sin,C=Math.cos;this.braco(s,S(a*R),-C(a*R),ab,S(c*R),-C(c*R),ab*.15,1)}
@@ -372,6 +373,11 @@ export class Cavalo{
       for(let i=0;i<4;i++){const h=Math.min(1,ve*(11-i*1.8));q[i]+=(a*c[i]+s(t*9-i*.9)*(2+i*1.5)-q[i])*h;q[i+4]+=(l*c[i]*1.4+s(t*7-i)*3-q[i+4])*h;b['mec'+i].rotation.set(q[i+4]*R,q[i+4]*R*.35,q[i]*R)}return}
     for(let i=0;i<4;i++){const e=1-i*.10,sob=-[17,12,8,5][i]*V-J*7+(pe?[11,8,4,1][i]:[-7,-4,1,3][i]),az=sob+s(w*1-i*.95-.6)*(3+i*3)*k*e+s(t*(1.5+3.1*V)-i*.75)*(1.6+i*.7+2.4*V),ax=s(t*(1.15+2.5*V)-i*.85)*(2.4+i*1.1+(5+i*1.5)*V)+s(t*.47+i)*1.5+lado*(.10+i*.07);
       q[i]+=(az-q[i])*f;q[i+4]+=(ax-q[i+4])*f*(.9-i*.12);b['mec'+i].rotation.set(q[i+4]*R,q[i+4]*R*.35,q[i]*R)}}
+  foraDasCostas(){const b=this.b;const nv=this.nivel;if(!b.mec0||nv>2||this.roupa.h||this.queda>=0)return;const C=Math.cos,S=Math.sin,A=b.cab.userData.a,MC=MECA[nv][this.roupa.cs||0],CT=COSTA[nv];
+    let x=A[0],y=A[1],g=b.cab.rotation.z,ax=x,ay=y;
+    for(let i=0;i<4;i++){const m=b['mec'+i],a=m.userData.a,dx=a[0]-ax,dy=a[1]-ay,c=C(g),s=S(g);x+=dx*c-dy*s;y+=dx*s+dy*c;ax=a[0];ay=a[1];let r=m.rotation.z;
+      for(let n=0;n<3;n++){const h=g+r,co=C(h),se=S(h);let pior=0,bra=1;for(const[ox,oy]of MC[i]){const px=x+ox*co-oy*se,py=y+ox*se+oy*co,u=(px-.352)*-.52+(py-2.3)*-.854,v=(px-.352)*-.854+(py-2.3)*.52,k=Math.max(0,Math.min(14,u/.05)),j=Math.min(13,k|0),f=CT[j]+(CT[j+1]-CT[j])*(k-j)+(nv>1?.014:.008)-v;if(u>-.02&&f>pior){pior=f;bra=Math.hypot(ox,oy)}}if(pior<.001)break;r-=Math.min(.6,pior/bra)}
+      m.rotation.z=r;g+=r}}
   sozinho(q){if((this.so||'')===(q||''))return;this.so=q||'';if(this.somb){const v=this.roupa,g=vista('chao'+(v.h?'M':'F'),this.chB,v.h?0:v.cs||0);this.somb.geometry=this.so==='cavalo'?soCavalo(g):g}for(const k in this.b){const o=this.b[k];if(o.userData.p0)o.position.copy(o.userData.p0)}const n=this.nivel;this.nivel=-1;if(n>=0)this.detalhe(n,this.proxy);for(const s of['E','D'])for(const k of['cox','cnl','pe','bra','ant'])this.b[k+s].rotation.set(0,0,0);const a=this.so==='gente';for(const s of['E','D'])this.b['est'+s]&&this.b['est'+s].scale.setScalar(a?.001:1);if(this.b.aba)this.b.aba.scale.set(a?.84:1,a?.80:1,1)}
   fazPe(){this.pe={};const bs=M.ossos.map(o=>{const b=new T.Bone();b.name=o.n;this.pe[o.n]=b;return b}),a=this.peA=new T.Object3D(),P=this.pe;a.add(P.raiz);P.raiz.add(P.tor);P.tor.add(P.cab,P.braE,P.braD);for(const s of['E','D'])P['bra'+s].add(P['ant'+s]);P.cab.add(P.mec0);for(let i=1;i<4;i++)P['mec'+(i-1)].add(P['mec'+i]);
     const sk=this.skP=new T.Skeleton(bs,bs.map(()=>new T.Matrix4()));const m=this.malha.pe=new T.SkinnedMesh(new T.BufferGeometry(),this.mat.gente);m.bindMode='detached';m.castShadow=m.receiveShadow=true;m.frustumCulled=false;this.dentro.add(m);

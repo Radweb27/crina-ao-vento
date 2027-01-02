@@ -1,4 +1,4 @@
-import*as T from'./three.module.js?v=270102002614';import{apresentador}from'./apresentador.js?v=270102002614';import{equipe}from'./equipe.js?v=270102002614';
+import*as T from'./three.module.js?v=270102013121';import{apresentador}from'./apresentador.js?v=270102013121';import{equipe}from'./equipe.js?v=270102013121';
 export const LEG={'Bem-vindo!':'Bem-vindo ao Galopeia!',quinze:'Quinze cavaleiros. Um campeão.',desempenho:'Isso é que é desempenho!',campeao:'Senhoras e senhores, temos um campeão!',beleza:'Olha só que beleza!','Vamos competir!':'Vamos competir!'};
 export const cabine=({$,som,r,leve,uZ,fundo,calmo})=>{
   const zc=new T.Vector3(),pinta=()=>{zc.copy(uZ.value);uZ.value.set(0,0,0);r.render(S,k);uZ.value.copy(zc)};
