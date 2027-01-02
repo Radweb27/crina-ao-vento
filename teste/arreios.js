@@ -1,4 +1,4 @@
-import * as T from './three.module.js?v=270102013121';
+import * as T from './three.module.js?v=270102022936';
 const OU='#cf8a22',PR='#aeb2b8',CR='#efe0c4';
 export const TIPOS={freio:[{a:'#562a15',b:CR,m:OU},{a:'#1d1d20',b:PR,m:PR},{a:'#a9561a',b:CR,m:OU},{a:'#5c1424',b:CR,m:OU}],
  sela:[{a:'#74381a',b:'#74381a',m:OU},{a:'#202023',b:'#202023',m:PR},{a:'#a8662a',b:'#a8662a',m:OU},{a:'#40291f',b:'#8c171d',m:OU}],

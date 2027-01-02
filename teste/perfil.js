@@ -1,5 +1,5 @@
-import{MAPAS}from'./cenarios.js?v=270102013121';
-import{PELAGEM}from'./cavalo.js?v=270102013121';
+import{MAPAS}from'./cenarios.js?v=270102022936';
+import{PELAGEM}from'./cavalo.js?v=270102022936';
 export const PEL=Object.keys(PELAGEM);
 export const PESSOAS=[{n:'Lia',sk:'#cf946c',cb:'#3a1d10',ol:'#6b4423',sd:1},{n:'Dandara',sk:'#74442a',cb:'#0f0906',ol:'#3a2210',cs:1},{n:'Ruiva',sk:'#e0a585',cb:'#8f3410',ol:'#3f7d86',cs:2,sd:1},{n:'Nara',sk:'#a8683f',cb:'#140c08',ol:'#3a2210',cs:1},{n:'Bento',h:1,sk:'#c98a62',cb:'#24140b',ol:'#6b4a26'},{n:'Kauê',h:1,sk:'#a96b43',cb:'#110b08',ba:1},{n:'Zumbi',h:1,sk:'#5b3522',cb:'#0a0706',ba:1},{n:'Otto',h:1,sk:'#d9a280',cb:'#8a5a26',ol:'#3f74a3',ba:.85},
  {n:'Isadora',sk:'#c2855c',cb:'#1c0f09',ol:'#4a2c14'},{n:'Valentina',sk:'#e2b08c',cb:'#b98a45',ol:'#4f7f9c',cs:1},{n:'Ayla',sk:'#5f3722',cb:'#0b0705',ol:'#2e1a0c'},{n:'Cora',sk:'#dba481',cb:'#6b2a12',ol:'#4f7a3c',cs:1,sd:.8},{n:'Rafael',h:1,sk:'#d09a74',cb:'#2a170d',ol:'#3f6a86'},{n:'Lucas',h:1,sk:'#dba885',cb:'#6a4222',ol:'#4a6b34'},{n:'Arthur',h:1,sk:'#8a5433',cb:'#120b07',ol:'#3a2210'},{n:'Breno',h:1,sk:'#c48a64',cb:'#1a0f08',ol:'#4a2c14',ba:.95}];
@@ -21,7 +21,7 @@ export const LOJA=[
 export const FASES=MAPAS.map(m=>m[1]),EM_OBRA=100-MAPAS.length;
 export const VIDA_P=150,PASSAM=5,PONTOS=[10,7,5,3,2];
 export const LIVRE=false,VER=(LIVRE||/[?&]ver\b/.test(location.search))&&!/[?&]trava\b/.test(location.search);
-const base={melhor:{},vip:false,corridas:0,bonus:'',nbonus:0,nome:'',pel:0,pes:0,far:SIMPLES,fl:0,fv:0,fase:1,macas:0,vidas:0,moedas:0,cofre:0,tem:[],usa:{},hist:[],podios:0,pts:{},aceite:'',cidade:'',uf:'',dia:'',seq:0,mis:[],tr:{},potro:0,lend:[],pres:{d:'',n:0},cdia:null,sem:null,amg:{},ami:[],chv:null,tj:{},blq:[],vis:0,uid:'',cha:0,cab:-1,op:{},resp:null,cidq:0,vit:0};
+const base={melhor:{},vip:false,corridas:0,bonus:'',nbonus:0,nome:'',pel:0,pes:0,far:SIMPLES,fl:0,fv:0,fase:1,macas:0,vidas:0,moedas:0,cofre:0,tem:[],usa:{},hist:[],podios:0,pts:{},aceite:'',cidade:'',uf:'',dia:'',seq:0,mis:[],tr:{},potro:0,lend:[],bv:0,pres:{d:'',n:0},cdia:null,sem:null,amg:{},ami:[],chv:null,tj:{},blq:[],vis:0,uid:'',cha:0,cab:-1,op:{},resp:null,cidq:0,vit:0};
 let P={...base};try{const v=JSON.parse(localStorage.getItem('teste-conta')||'null');if(v&&typeof v==='object'){P={...base,...v};if(v.nome&&v.fl===undefined){P.fl=1;if(v.far===undefined)P.far=0}}else{const n=localStorage.getItem('nome');if(n)P.sugere=n}}catch(e){}
 for(const[k,v]of[['tr',{}],['pres',{d:'',n:0}],['amg',{}],['op',{}]])if(!P[k]||typeof P[k]!=='object'||Array.isArray(P[k]))P[k]=v;if(!Array.isArray(P.lend))P.lend=[];if(!Array.isArray(P.blq))P.blq=[];if(![0,1,2].includes(P.cha))P.cha=0;P.potro=Math.max(0,P.potro|0);P.moedas=Math.max(0,Math.floor(+P.moedas)||0);P.cofre=Math.max(0,P.cofre|0)%150;P.pres.n=Math.max(0,P.pres.n|0);
 if(!P.resp||typeof P.resp!=='object'||typeof P.resp.h!=='string'||typeof P.resp.s!=='string')P.resp=null;

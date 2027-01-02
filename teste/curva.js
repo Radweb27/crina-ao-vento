@@ -1,4 +1,4 @@
-import * as T from './three.module.js?v=270102013121';
+import * as T from './three.module.js?v=270102022936';
 export const TOQUE=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900;
 const fraca=()=>{try{const g=document.createElement('canvas').getContext('webgl',{powerPreference:'high-performance'}),e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return/Intel.*\b(U?HD) Graphics|SwiftShader|Basic Render/i.test(n)}catch(e){return false}};
 let graf='';try{graf=localStorage.getItem('teste-graf')||''}catch(e){}
@@ -20,3 +20,4 @@ troca('project_vertex','mvPosition = modelViewMatrix * mvPosition;','mvPosition 
 troca('worldpos_vertex','worldPosition = modelMatrix * worldPosition;','worldPosition = modelMatrix * worldPosition; worldPosition.x+=curva(worldPosition.z);');
 Object.defineProperty(T.Material.prototype,'onBeforeCompile',{configurable:true,set(f){this._obc=f},get(){const f=this._obc;return(s,r)=>{s.uniforms.uK=uK;s.uniforms.uZ=uZ;if(f)f.call(this,s,r)}}});
 T.Material.prototype.customProgramCacheKey=function(){return this._obc?this._obc.toString():''};
+if(!TOQUE){const poe=T.BufferGeometry.prototype.setAttribute;T.BufferGeometry.prototype.setAttribute=function(n,a){if(a&&a.isBufferAttribute&&!a.isInstancedBufferAttribute&&!a.normalized&&!(a.array instanceof Float32Array))a=new T.BufferAttribute(Float32Array.from(a.array),a.itemSize);return poe.call(this,n,a)}}

@@ -1,4 +1,4 @@
-import{FARDAS,CHAPEUS,LOJA,SIMPLES,fardaPresa}from'./perfil.js?v=270102013121';
+import{FARDAS,CHAPEUS,LOJA,SIMPLES,fardaPresa}from'./perfil.js?v=270102022936';
 const L={roupa:['colete','Roupa','','jaqueta','roupas','ja'],cabeca:['capacete','Na cabeça','','rosto','roupas','bo'],oculos:['oculos','Óculos','Sem óculos','rosto','roupas','oc'],lenco:['lenco','Lenço','Sem lenço','rosto','roupas','le'],luva:['mao','Luvas','','luva','roupas','lv'],cinto:['cinto','Cinto','Cinto básico','cintura','roupas','ci'],bota:['bota','Botas','','bota','roupas','bt'],
  manta:['manta','Manta','Manta básica','lombo','cavalo','manta'],sela:['sela','Sela','Sela básica','lombo','cavalo','sela'],arreio:['ferradura','Arreio','Arreio básico','cabeca','cavalo','arreio'],caneleira:['caneleira','Caneleiras','Sem caneleira','canela','cavalo','caneleira'],touca:['touca','Touca','Sem touca','cabeca','cavalo','touca'],pena:['pena','Pena','Sem pena','icone','cavalo','pena']};
 const GENTE=['roupa','cabeca','oculos','lenco','luva','cinto','bota'],CAV=['manta','sela','arreio','caneleira','touca','pena'];

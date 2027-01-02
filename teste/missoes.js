@@ -1,4 +1,4 @@
-import{conta as P,salva}from'./perfil.js?v=270102013121';
+import{conta as P,salva}from'./perfil.js?v=270102022936';
 export const NOMEFEIO=/.*(?:p[o0]rr|c[a4]r[a4]lh|b[uo]cet|p[iy]r[o0]c|f[o0]d[aei]|f[u]d[e]|p[u]t[ao4]|v[i]ad[oi]|cuz|\bcu\b|merd|arromb|x[o]x[o]t|r[o]la\b|estupr|nazi|hitler|macac|\d{5,}|@|https?:|www\.|\.com).*/i;
 const TIPOS={macas:['Pegue {n} maçãs',[40,60,80],'maca'],perf:['Faça {n} saltos perfeitos',[4,6,8],'cav'],passa:['Ultrapasse {n} cavalos',[15,25,35],'cav'],corre:['Termine {n} corridas',[2,3,4],'mapa'],limpa:['Termine sem cair nenhuma vez',[1],'coracao'],podio:['Suba ao pódio',[1],'taca'],junto:['Corra junto com outra pessoa',[1],'pesq']};
 export const PREMIO=20;

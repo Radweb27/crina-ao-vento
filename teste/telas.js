@@ -1,11 +1,11 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270102013121';
-import{qualAmb}from'./ambientes.js?v=270102013121';
-import{PELAGEM}from'./cavalo.js?v=270102013121';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270102013121';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270102013121';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270102013121';
-import{telaRank}from'./ranking.js?v=270102013121';import{topo}from'./topo.js?v=270102013121';import{vestiario}from'./vestiario.js?v=270102013121';
-import{escolha}from'./escolha.js?v=270102013121';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270102022936';
+import{qualAmb}from'./ambientes.js?v=270102022936';
+import{PELAGEM}from'./cavalo.js?v=270102022936';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270102022936';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270102022936';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270102022936';
+import{telaRank}from'./ranking.js?v=270102022936';import{topo}from'./topo.js?v=270102022936';import{vestiario}from'./vestiario.js?v=270102022936';
+import{escolha}from'./escolha.js?v=270102022936';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
@@ -76,5 +76,5 @@ export function telas(jogo){
   $('ctap').onclick=()=>confirma('Apagar sua conta?','Some tudo: apelido, fases, RADS e compras. Não dá para desfazer.','Apagar tudo',async()=>{try{await apaga();location.hash='';location.reload()}catch(e){aviso('Não deu para apagar agora. Confira a internet e tente de novo.')}},true);
   if(P.nome&&P.aceite)menu();else conta();
   voltaG().then(async v=>{if(!v)return;await desce();if(!P.nome){conta();$('ctsub').textContent='Pronto! Agora escolha o apelido que os outros vão ver.';return}await sobe();jogo.visual();menu();aviso('Conta Google ligada. Seu progresso está guardado.')}).catch(e=>{console.warn(e.message);aviso('O Google não respondeu. Tente de novo.')});
-  return{menu,aviso,mapa,passa,anuncio,icone,confirma};
+  return{menu,aviso,mapa,passa,anuncio,icone,confirma,pinta:()=>NP.pinta()};
 }

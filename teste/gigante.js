@@ -1,4 +1,4 @@
-import*as T from'./three.module.js?v=270102013121';import{un,geo}from'./apresentador.js?v=270102013121';import{MS}from'./mundo.js?v=270102013121';import{LEVE}from'./curva.js?v=270102013121';
+import*as T from'./three.module.js?v=270102022936';import{un,geo}from'./apresentador.js?v=270102022936';import{MS}from'./mundo.js?v=270102022936';import{LEVE}from'./curva.js?v=270102022936';
 const E=10,LB=.36,LC=.34,TOR=.10,PC=1.2; // escala, coxa, canela, altura do tornozelo, distancia do tornozelo ao meio da pegada
 const PAI={tor:'raiz',cab:'tor',mand:'cab',palp:'cab',olhE:'cab',olhD:'cab',sobE:'cab',sobD:'cab',braE:'tor',antE:'braE',maoE:'antE',braD:'tor',antD:'braD',maoD:'antD',coxE:'raiz',canE:'coxE',peE:'canE',coxD:'raiz',canD:'coxD',peD:'canD'};
 const N=18,POSE={
