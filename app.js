@@ -1,6 +1,3 @@
-const V='crina270101191405',A=["./", "./deitado.html", "./curva.js?v=270101191405", "./cavalo.js?v=270101191405", "./mundo.js?v=270101191405", "./cenarios.js?v=270101191405", "./ambientes.js?v=270101191405", "./som.js?v=270101191405", "./sala.js?v=270101191405", "./perfil.js?v=270101191405", "./missoes.js?v=270101191405", "./servidor.js?v=270101191405", "./viagem.js?v=270101191405", "./paineis.js?v=270101191405", "./online.js?v=270101191405", "./ranking.js?v=270101191405", "./telas.js?v=270101191405", "./lingua.js?v=270101191405", "./jogo.js?v=270101191405", "./three.module.js?v=270101191405", "./modelo.json?v=270101191405", "./cenarios.json?v=270101191405"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('crina')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  if(e.request.mode==='navigate')e.respondWith(fetch(e.request).then(r=>{if(r.ok&&u.pathname===new URL('./',location).pathname){const c=r.clone();caches.open(V).then(k=>k.put('./',c))}return r}).catch(async()=>await caches.match(e.request,{ignoreSearch:true})||caches.match('./')));
-  else e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+// O endereco antigo so encaminha: tira o guardado velho dele e se desliga. O guardado do endereco novo fica.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith('crina')){const c=await caches.open(n);for(const q of await c.keys())if(q.url.startsWith(self.registration.scope))await c.delete(q)}await self.registration.unregister()})()));
