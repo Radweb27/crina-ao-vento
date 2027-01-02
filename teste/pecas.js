@@ -1,4 +1,5 @@
-import * as T from './three.module.js?v=270101213734';
+import * as T from './three.module.js?v=270101223145';
+import{poeRoupas}from'./roupas.js?v=270101223145';
 const B='bone',C='capacete',V='vaqueiro';
 export const PECAS=[
  {g:B,a:'#b3151c',b:'#f0e2c4',d:1},{g:B,a:'#efe0c0',b:'#b3151c',o:'#b3151c',d:1},{g:B,a:'#2a2320',d:3},{g:B,a:'#1c5a2c',b:'#efe0c0',d:2},{g:B,a:'#1f3f9c',b:'#efe6d0',d:4},{g:B,a:'#c67a2c'},{g:B,a:'#d8505f',c:'#33261f',o:'#33261f'},{g:B,a:'#58289a',b:'#b9b6bd',d:1},
@@ -12,7 +13,7 @@ const H=[.5,2.33,0];let G=null,vez=null,fim=false,quente=null;
 export const esquenta=f=>{quente=f};
 export const pecasProntas=()=>fim,temPecas=()=>fim&&!!G;
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
-export const buscaPecas=()=>vez||(vez=fetch('./pecas.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const o={};for(const k in j){const q=j[k],g=new T.BufferGeometry(),p=dec(q.p,Int16Array),f=new Float32Array(p.length);for(let i=0;i<p.length;i++)f[i]=p[i]*1e-4;
+export const buscaPecas=()=>vez||(vez=Promise.all(['./pecas.json','./roupas.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([j,j2])=>{poeRoupas(j2);const o={};for(const k in j){const q=j[k],g=new T.BufferGeometry(),p=dec(q.p,Int16Array),f=new Float32Array(p.length);for(let i=0;i<p.length;i++)f[i]=p[i]*1e-4;
   g.setAttribute('position',new T.BufferAttribute(f,3));g.setAttribute('normal',new T.BufferAttribute(dec(q.q,Int8Array),3,true));g.setAttribute('ao',new T.BufferAttribute(dec(q.a,Uint8Array),1,true));g.setAttribute('pa',new T.BufferAttribute(dec(q.c,Uint8Array),1));g.setIndex(new T.BufferAttribute(dec(q.i,Uint16Array),1));g.computeBoundingSphere();o[k]=g}G=o;return quente&&Promise.race([quente(),new Promise(f=>setTimeout(f,8000))])}).catch(()=>{}).then(()=>{fim=true}));
 const mat=(u,R,vidro)=>{const m=new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide,transparent:!!vidro});m.forceSinglePass=true;m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float ao,pa;varying vec3 vL;varying vec2 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position;vQ=vec2(ao,pa);');
