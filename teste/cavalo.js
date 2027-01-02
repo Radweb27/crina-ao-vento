@@ -1,8 +1,14 @@
-import * as T from './three.module.js?v=270101182206';
-import{uK,uZ,GL,LEVE}from'./curva.js?v=270101182206';
+import * as T from './three.module.js?v=270101205310';
+import{uK,uZ,GL,LEVE}from'./curva.js?v=270101205310';
+import{Peca,PECAS,BASE,buscaPecas,temPecas}from'./pecas.js?v=270101205310';
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
 let M,G={};
 export const vento={value:0};
+let CINT;const cintos=()=>{if(!CINT){CINT=new T.TextureLoader().load('./cintos.webp');CINT.colorSpace=T.SRGBColorSpace;CINT.anisotropy=4}return CINT};
+const CY=1.735;function cinto(g){const a=g.attributes,c=a.cor.array,t=a.tin.array,p=a.position.array,sai=new Set();let xf=0;for(let i=0;i<t.length;i++){const j=i*3;if(t[i])continue;if(Math.abs(c[j]-5)<3&&Math.abs(c[j+1]-4)<3&&Math.abs(c[j+2]-3)<3&&Math.abs(p[j+1]-CY)<.03){t[i]=18;if(Math.abs(p[j+2])<.02)xf=Math.max(xf,p[j]);p[j+1]=CY+(p[j+1]-CY)*1.28}else if(Math.abs(c[j]-219)<4&&Math.abs(c[j+1]-153)<4)sai.add(i)}
+  const I=g.index.array,r=[],b0=(()=>{for(let i=0;i<t.length;i++)if(t[i]===18)return i})(),n0=t.length,N=12,nv=(N+1)*(N+1),o=new T.BufferGeometry(),L=.108;for(let i=0;i<I.length;i+=3)if(!sai.has(I[i]))r.push(I[i],I[i+1],I[i+2]);
+  for(const k in a){const A=a[k],s=A.itemSize,B=new A.array.constructor((n0+nv)*s);B.set(A.array);for(let q=0;q<nv;q++){const u=(q%(N+1))/N,v=Math.floor(q/(N+1))/N,z=-(u-.5)*L,i=n0+q,e=Math.min(1,Math.hypot((u-.5)/.45,(v-.5)/.33));const V=k==='position'?[xf+.0085-z*z*4.4-e*e*e*e*.0035,CY+(v-.5)*L,z]:k==='normal'?[116,0,z*900|0]:k==='cor'?[u*255,v*255,0]:k==='tin'?[19]:k==='ao'?[255]:k==='ro'?[80]:null;for(let w=0;w<s;w++)B[i*s+w]=V?V[w]:A.array[b0*s+w]}o.setAttribute(k,new T.BufferAttribute(B,s,A.normalized))}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const q=n0+y*(N+1)+x;r.push(q,q+1,q+N+1,q+1,q+N+2,q+N+1)}o.setIndex(new T.BufferAttribute(new Uint32Array(r),1));o.boundingSphere=g.boundingSphere;return o}
 export function carrega(m){
   M=m;
   if(m.pe)for(const k of['peF','peM','cpeF'])m.m[k]=m.pe[k];
@@ -14,16 +20,18 @@ export function carrega(m){
     if(q.c)B('cor',dec(q.c,Uint8Array),3,true);
     B('ro',dec(q.r,Uint8Array),1,true);B('tin',dec(q.t,Uint8Array),1,true);
     g.setIndex(new T.BufferAttribute(dec(q.i,Uint32Array),1));g.boundingSphere=new T.Sphere(new T.Vector3(.2,1.2,0),3);G[k]=g}
+  for(const k of['peF','peM'])if(G[k])G[k]=cinto(G[k]);
   for(const k of['gente','m_gente','l_gente']){const a=G[k].attributes,c=a.cor.array,t=a.tin.array,p=a.position.array;for(let i=0;i<t.length;i++){const j=i*3,r=c[j],g=c[j+1],b=c[j+2],y=p[j+1];if(t[i])continue;
     if(y<1.5&&(r===56&&g===22||r===7&&g===6&&b===5||r===8&&g===8)){t[i]=12;c[j]=T.MathUtils.clamp((y-.957)/.44,0,1)*255;c[j+1]=y<.966?255:0;c[j+2]=T.MathUtils.clamp((p[j]-.0)/.3,0,1)*255}else if(r===13&&g===9&&b===8)t[i]=14}}
   G.genteM=junta(homem(G.gente),G.cabM);G.gente=junta(G.gente,G.cabF);for(const[k,c]of[['F','cabF'],['M','cabM']]){const f=p=>junta(k==='M'?homem(G[p+'gente']):G[p+'gente'],G[p+c]),a=f('m_'),b=f('l_');
     G['mgente'+(k==='M'?'M':'')]=a;G['longe'+k]=leve(b,0,'l_');if(LEVE){G['min'+k]=leve(b,.070,'l_');G['chao'+k]=leve(b,.17,'l_')}}for(const k of['corpo','resto','pelo'])G['m'+k]=G['m_'+k];G.lpelo=G.f_pelo||G.m_pelo;for(const k in G)if(/^[mlf]_/.test(k))delete G[k]
 }
-function homem(g){const o=g.clone(),p=o.attributes.position,t=o.attributes.tin,f=(v,a,b)=>T.MathUtils.smoothstep(v,a,b);
+function homem(g){const mex=[],o=g.clone(),p=o.attributes.position,t=o.attributes.tin,f=(v,a,b)=>T.MathUtils.smoothstep(v,a,b);
   for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
     if(t.getX(i)>.9&&y>1.6){const cin=f(y,1.75,1.84)*(1-f(y,1.88,1.98)),omb=f(y,1.93,2.06);z*=1+.20*cin*(Math.abs(z)<.2?1:0)+.10*omb*(1-f(Math.abs(z),.2,.3));
-      const eixo=.065+(y-1.8)*.9,fr=x-eixo;if(Math.abs(z)<.17&&y>1.84&&y<2.08&&fr>.10)x=eixo+.10+(fr-.10)*.62;if(Math.abs(z)<.16&&y<1.9)x+=Math.sign(x-.07)*.018*cin}
-    p.setXYZ(i,x,y,z)}return o}
+      const eixo=.065+(y-1.8)*.9,fr=x-eixo;if(fr>.085&&y>1.80)x-=(fr-.085)*(.36+.36*(1-f(y,1.92,2.0)))*f(y,1.80,1.88)*(1-f(y,2.0,2.07))*(1-f(Math.abs(z),.115,.175));if(Math.abs(z)<.16&&y<1.9)x+=Math.sign(x-.07)*.018*cin}
+    if(Math.abs(x-p.getX(i))+Math.abs(z-p.getZ(i))>4e-4)mex.push(i);p.setXYZ(i,x,y,z)}
+  const q=new T.BufferGeometry();q.setAttribute('position',p);q.setIndex(o.index);q.computeVertexNormals();const a=q.attributes.normal,n=o.attributes.normal;for(const i of mex)n.setXYZ(i,a.getX(i),a.getY(i),a.getZ(i));return o}
 function emPeG(h){const k='pe_'+h;if(G[k])return k;const c=G['cab'+h],o=c.clone(),p=o.attributes.position,t=c.attributes.tin.array,I=c.index.array,r=[];for(let i=0;i<p.count;i++){const y=p.getY(i);if(y<2.25)p.setX(i,p.getX(i)+.57*Math.pow(Math.max(0,2.25-y),1.25)*1.55)}
   const temC=!!G['cpe'+h];for(let i=0;i<I.length;i+=3){const a=t[I[i]];if(a!==120&&!(temC&&(a===74||a===77||a===86||a===87)))r.push(I[i],I[i+1],I[i+2])}o.setIndex(new T.BufferAttribute(new Uint32Array(r),1));
   G[k]=junta(temC?junta(G['pe'+h],G['cpe'+h]):G['pe'+h],o);G[k].boundingSphere=c.boundingSphere;return k}
@@ -71,8 +79,9 @@ vec3 bota(vec3 h){vec3 c=uBo*(.9+.2*n3(vP*vec3(160.)));if(h.g>.5)return uBo*.35+
  else if(uBs>4.5&&uBs<5.5){if(y<.20||y>.93)c=uBo2;}
  else if(uBs>5.5){c=mix(c,uBo2,smoothstep(.25,.85,y));}
  return c;}`;
+const CINTO='uniform sampler2D uCt;vec3 tiraC(vec2 d,float v){float a=atan(d.y,d.x)/6.28319,b=fract(a+1.)-.5;vec2 k=vec2(.6667,.125);vec2 q=vec2((a+.5)*k.x,1.-(uCi+.5-clamp(v,-.48,.48))*k.y),w=vec2(b*k.x,q.y),gx=dFdx(q),gy=dFdy(q),hx=dFdx(w),hy=dFdy(w);return textureGrad(uCt,q,dot(gx,gx)<dot(hx,hx)?gx:hx,dot(gy,gy)<dot(hy,hy)?gy:hy).rgb;}vec4 fivC(vec2 q){return texture2D(uCt,vec2(.66667+(mod(uCi,2.)+clamp(q.x,.01,.99))/6.,1.-(floor(uCi/2.)+1.-clamp(q.y,.01,.99))/4.));}';
 const barato=s=>LEVE?s.replace(/^.*fio do pelo.*$/m,'').replace('+.10*n3(vP*vec3(60.,200.,90.))','').replace('c*=.90+.2*n3(vP*vec3(300.));','').replace(/float fb\(vec3 p\)\{.*\}/,'float fb(vec3 p){return n3(p);}'):s;
-const RUIDO=`
+export const RUIDO=`
 float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){return n3(p)*.55+n3(p*2.1)*.3+n3(p*4.3)*.15;}`;
@@ -108,14 +117,15 @@ function matCorpo(u){
 }
 function matResto(u,quem){
   const m=new T.MeshStandardMaterial({roughness:.6});
-  m.onBeforeCompile=s=>{s.uniforms.uT=quem?u.uJ:u.uM;s.uniforms.uT2=quem?u.uJ2:u.uM2;for(const k of['uSk','uCb','uCp','uSl','uOl','uBa','uV','uSd','uNu','uAr','uOr','uBo','uBo2','uBs','uLu','uFa'])s.uniforms[k]=u[k];s.uniforms.uTm=vento;s.uniforms.uNm={value:numeros()};
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float ao,ro,tin;attribute vec3 cor;varying vec4 vC;varying vec2 vR;varying vec3 vP;uniform float uV,uTm;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=vec4(cor,tin);vR=vec2(ao,ro);vP=position;\nif(tin>.28&&tin<.35){float k=cor.b*cor.b,f=position.z*30.;transformed+=k*vec3(-.03*uV,.02*uV+.018*uV*sin(uTm*13.+f),.020*sin(uTm*(2.+7.*uV)+f*.3)*(.3+uV));}');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vC;varying vec2 vR;varying vec3 vP;uniform vec3 uT,uT2,uSk,uCb,uCp,uSl,uOl,uAr,uBo,uBo2,uLu;uniform float uBa,uSd,uNu,uOr,uBs,uFa;uniform sampler2D uNm;float nume(vec2 q){if(abs(q.x)>.5||abs(q.y)>.5)return 0.;float n=uNu-1.;vec2 c=vec2(mod(n,4.),floor(n/4.));return texture2D(uNm,vec2((c.x+.5+q.x)/4.,1.-(c.y+.5-q.y)/4.)).r;}'+RUIDO+PADROES)
+  m.onBeforeCompile=s=>{s.uniforms.uT=quem?u.uJ:u.uM;s.uniforms.uT2=quem?u.uJ2:u.uM2;for(const k of['uSk','uCb','uCp','uSl','uOl','uBa','uV','uSd','uNu','uAr','uOr','uBo','uBo2','uBs','uLu','uFa','uCi'])s.uniforms[k]=u[k];s.uniforms.uTm=vento;s.uniforms.uNm={value:numeros()};if(quem)s.uniforms.uCt={value:cintos()};
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float ao,ro,tin;attribute vec3 cor;varying vec4 vC;varying vec2 vR;varying vec3 vP;uniform float uV,uTm;'+(quem?'varying vec3 vOn;':'')).replace('#include <begin_vertex>','#include <begin_vertex>\n'+(quem?'vOn=normal;':'')+'vC=vec4(cor,tin);vR=vec2(ao,ro);vP=position;\nif(tin>.28&&tin<.35){float k=cor.b*cor.b,f=position.z*30.;transformed+=k*vec3(-.03*uV,.02*uV+.018*uV*sin(uTm*13.+f),.020*sin(uTm*(2.+7.*uV)+f*.3)*(.3+uV));}');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vC;varying vec2 vR;varying vec3 vP;uniform vec3 uT,uT2,uSk,uCb,uCp,uSl,uOl,uAr,uBo,uBo2,uLu;uniform float uBa,uSd,uNu,uOr,uBs,uFa,uCi;uniform sampler2D uNm;'+(quem?'varying vec3 vOn;'+CINTO:'')+'float nume(vec2 q){if(abs(q.x)>.5||abs(q.y)>.5)return 0.;float n=uNu-1.;vec2 c=vec2(mod(n,4.),floor(n/4.));return texture2D(uNm,vec2((c.x+.5+q.x)/4.,1.-(c.y+.5-q.y)/4.)).r;}'+RUIDO+PADROES)
     .replace('#include <color_fragment>',`vec3 c=vC.rgb;
       float cl=floor(vC.a*6.375+.5),tt=vC.a*255.,cour=0.;
 ${quem?'':`if(cl>.5&&cl<1.5)c=uAr*(.80+.34*n3(vP*vec3(70.,70.,70.)))*(.94+.12*n3(vP*vec3(500.)));else if(cl>2.5&&cl<3.5)c=uSl*(.82+.30*n3(vP*vec3(50.)))*(.94+.12*n3(vP*vec3(420.)));else`}
       if(tt>11.&&tt<13.){c=bota(vC.rgb);cour=1.;}
       else if(tt>13.&&tt<15.)c=uLu*(.86+.28*n3(vP*vec3(260.)));
+${quem?`else if(tt>17.&&tt<18.5)c=tiraC(vec2(vP.x-.448,-vP.z),(vP.y-1.735)/.0384);else if(tt>18.5&&tt<19.5){vec4 q=fivC(vC.rg);if(q.a<.5)discard;c=q.rgb;}`:''}
       else if(tt>247.&&tt<252.){c=vC.r>.5?uT2:mix(uT,uT2,farda(vP.y-1.735,vP.z));
         if(vC.g>.5){float l=abs(vP.y-1.904);if(l>.0285)c=uT*.5;else c=mix(c,vec3(.02,.016,.02),nume(vec2((vP.x-.446)*sign(vP.z),vP.y-1.904)/.062)*step(.15,abs(vP.z)));}
         else if(vC.r<.5&&vP.x>.46){float l=abs(vP.z);if(l<.0052)c=uT2*(.80+.35*step(.5,fract(vP.y*150.)));else if(l<.0100)c*=.72;}
@@ -144,7 +154,7 @@ ${quem?'':`if(cl>.5&&cl<1.5)c=uAr*(.80+.34*n3(vP*vec3(70.,70.,70.)))*(.94+.12*n3
         if(vP.y<1.62&&b>-.022&&vP.x>-.23&&abs(vP.z)>.1)c=uT2;                       // debrum da manta
         else if(vP.y<1.62&&abs(vP.z)>.1){c=mix(c,uT2,nume(vec2((vP.x+.135)*sign(vP.z),vP.y-1.27)/.155));
           if(uOr>.5){float l=abs(b+.040);if(l<.0045||(l<.013&&fract((vP.x+vP.y)*38.)<.5))c=vec3(.80,.50,.13);}}        // bordado dourado
-        if(vP.y>1.66){c=mix(c,uT2,farda((vP.x-.065)*.67+(vP.y-1.845)*.74,vP.z));float t=(vP.x-.065)*.74+(vP.y-1.845)*.67;if(abs(t)<.0155)c=vec3(.03,.02,.02); // cinto
+        if(vP.y>1.66){c=mix(c,uT2,farda((vP.x-.065)*.67+(vP.y-1.845)*.74,vP.z));float t=(vP.x-.065)*.74+(vP.y-1.845)*.67;${quem?`vec2 kc=vec2((vP.x-.065)*.67-(vP.y-1.845)*.74,-vP.z);float kg=dot(normalize(vOn),vec3(.741,.671,0.)),kw=.039*max(.16,sqrt(max(0.,1.-kg*kg)));if(abs(t)<kw*.5)c=tiraC(kc,t/kw);if(kc.x>0.){vec2 kf=vec2(kc.y,t)/.117+.5;if(all(greaterThan(kf,vec2(0.)))&&all(lessThan(kf,vec2(1.)))){vec4 q=fivC(kf);c=mix(c,q.rgb,step(.5,q.a));}}`:''} // cinto
           if(abs(vP.z)<.007&&vP.x>.2)c=uT2;
           float m=(vP.x-.36)*.92-(vP.y-1.845)*.4;if(abs(vP.z)>.2&&abs(vP.y-1.93)<.036){c=uT2;float l=abs(vP.y-1.93);if(l>.030)c=uT*.5;else c=mix(c,vec3(.02,.016,.02),nume(vec2((vP.x-.352)*sign(vP.z),vP.y-1.93)/.066));}}
         c*=.90+.2*n3(vP*vec3(300.));}
@@ -211,7 +221,7 @@ export const matChao=(k='obst')=>{if(CHAO[k])return CHAO[k];const m=new T.MeshBa
 let PENA,SOM;const pena=()=>{const P=[],I=[];for(let i=0;i<=6;i++){const u=i/6,w=.035*Math.sin(Math.PI*Math.min(1,u*.85+.12)),x=-.16*u*u,y=.34*u-.06*u*u;P.push(x,y,-w,x+.008,y,0,x,y,w);if(i<6){const k=i*3;I.push(k,k+1,k+3,k+1,k+4,k+3,k+1,k+2,k+4,k+2,k+5,k+4)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g};
 export class Cavalo{
   constructor(veste,num=1){
-    const cr=()=>({value:new T.Color()});this.u={uBs:{value:0},uFa:{value:0},uK2:{value:new T.Vector4()},uBa:{value:0},uV:{value:0},uSd:{value:0},uNu:{value:1},uBr:{value:0},uOr:{value:0}};this.num=num;for(const k of['uA','uB','uC','uJ','uJ2','uM','uM2','uSk','uCb','uCp','uSl','uCr','uCl','uOl','uAr','uBo','uBo2','uLu'])this.u[k]=cr();
+    const cr=()=>({value:new T.Color()});this.u={uCi:{value:0},uBs:{value:0},uFa:{value:0},uK2:{value:new T.Vector4()},uBa:{value:0},uV:{value:0},uSd:{value:0},uNu:{value:1},uBr:{value:0},uOr:{value:0}};this.num=num;for(const k of['uA','uB','uC','uJ','uJ2','uM','uM2','uSk','uCb','uCp','uSl','uCr','uCl','uOl','uAr','uBo','uBo2','uLu'])this.u[k]=cr();
     this.g=new T.Group();this.dentro=new T.Group();this.g.add(this.dentro);this.dentro.rotation.y=Math.PI/2;this.arm=new T.Object3D(); // frente = -z; os ossos ficam fora da cena e so gastam quando o cavalo e animado
     this.b={};const bs=[];
     for(const o of M.ossos){const b=new T.Bone(),a=[o.a[0],o.a[2],-o.a[1]];b.userData.a=a;b.name=o.n;const p=o.p&&this.b[o.p];if(p){b.position.set(a[0]-p.userData.a[0],a[1]-p.userData.a[1],a[2]-p.userData.a[2]);p.add(b)}else{b.position.set(...a);this.arm.add(b)}
@@ -227,16 +237,19 @@ export class Cavalo{
   }
   veste(v){const u=this.u,c=PELAGEM[v.p]||PELAGEM.castanho,S=(k,x)=>u[k].value.set(x);this.roupa=v;S('uA',c.pelo);S('uB',c.ponta);S('uC',c.claro);S('uCr',c.crina);S('uCl',c.crinaL);u.uK2.value.set(c.pontas,c.mancha,c.estrela,c.meias);
     S('uJ',v.j||'#a3122a');S('uJ2',v.j2||'#f1e6cf');S('uM',v.m||v.j||'#a3122a');S('uM2',v.m2||v.j2||'#f1e6cf');
-    if(v.sk)S('uSk',v.sk);else u.uSk.value.setRGB(.7216,.4314,.3098);if(v.cb)S('uCb',v.cb);else u.uCb.value.setRGB(.2392,.0745,.0275);S('uOl',v.ol||'#6b4423');u.uBa.value=v.ba||0;u.uSd.value=v.sd||0;u.uNu.value=v.nu||this.num;const ch=v.ch||0,cs=v.cs||0;S('uCp',v.cp||(ch===2?'#6b3d1c':v.j||'#a3122a'));if(v.s)S('uSl',v.s);else u.uSl.value.setRGB(.1608,.0667,.0275);
-    S('uBo',v.bo||'#151110');S('uBo2',v.bo2||'#7a4a24');u.uBs.value=v.bs||0;S('uLu',v.lu||'#3a2f2c');u.uFa.value=v.fa||0;
+    if(v.sk)S('uSk',v.sk);else u.uSk.value.setRGB(.7216,.4314,.3098);if(v.cb)S('uCb',v.cb);else u.uCb.value.setRGB(.2392,.0745,.0275);S('uOl',v.ol||'#6b4423');u.uBa.value=v.ba||0;u.uSd.value=v.sd||0;u.uNu.value=v.nu||this.num;const pc=v.pc>0?PECAS[v.pc-1]:null;if(pc&&!temPecas())buscaPecas().then(()=>{if(temPecas()&&this.roupa===v)this.veste(v)});if(pc&&temPecas()){if(!this.pc){this.pc=new Peca(RUIDO);this.dentro.add(this.pc.m)}this.pc.veste(v.pc,this.nivel>0,this.corpoP());this.pc.u.uCab.value.copy(u.uCb.value)}const comP=!!pc&&temPecas(),cb=this.chB=pc?BASE[pc.g]:v.ch||0,ch=this.chV=comP?3:cb,cs=v.cs||0;if(this.pc){this.pc.on=comP;this.pc.m.visible=comP&&this.so!=='cavalo';this.cola()}this.soltas(v);S('uCp',pc?pc.a:v.cp||(ch===2?'#6b3d1c':v.j||'#a3122a'));if(v.s)S('uSl',v.s);else u.uSl.value.setRGB(.1608,.0667,.0275);
+    S('uBo',v.bo||'#151110');S('uBo2',v.bo2||'#7a4a24');u.uBs.value=v.bs||0;S('uLu',v.lu||'#3a2f2c');u.uFa.value=v.fa||0;u.uCi.value=v.ci||0;
     S('uAr',v.ar||'#5a2210');u.uBr.value=c.luz;u.uOr.value=v.or?1:0;if(this.red)for(const x of this.red)x.m.material.color.set(v.ar||'#5a2210');
-    this.brilho=c.brilho;if(this.mat.corpo&&!LEVE)this.mat.corpo.sheenColor.set(c.brilho);const h=v.h?'M':'F',V=k=>vista(k,ch,v.h?0:cs);this.malha.longe.geometry=V('longe'+h);if(this.somb){this.somb.geometry=this.so==='cavalo'?soCavalo(V('chao'+h)):V('chao'+h);this.malha.min.geometry=V('min'+h)}this.gg=()=>V((this.nivel===1?'m':'')+(v.h?'genteM':'gente'));if(this.malha.gente)this.malha.gente.geometry=this.gg();if(this.malha.pe)this.vestePe();
+    this.brilho=c.brilho;if(this.mat.corpo&&!LEVE)this.mat.corpo.sheenColor.set(c.brilho);const h=v.h?'M':'F',V=k=>vista(k,ch,v.h?0:cs);this.malha.longe.geometry=V('longe'+h);if(this.somb){const sb=vista('chao'+h,cb,v.h?0:cs);this.somb.geometry=this.so==='cavalo'?soCavalo(sb):sb;this.malha.min.geometry=V('min'+h)}this.gg=()=>V((this.nivel===1?'m':'')+(v.h?'genteM':'gente'));if(this.malha.gente)this.malha.gente.geometry=this.gg();if(this.malha.pe)this.vestePe();
     if(v.pena&&!this.pena){const g=new T.Group();for(let i=0;i<9;i++){const f=new T.Mesh(PENA||(PENA=pena()),new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide}));f.rotation.set((i-4)*.16,0,.15+(i%3)*.17);f.scale.setScalar(.8+.25*((i*7)%4)/3);f.castShadow=true;g.add(f)}const a=this.b.cabeca.userData.a,x=new T.Group();g.position.set(1.02-a[0],2.03-a[1],-a[2]);x.add(g);x.matrixAutoUpdate=false;x.matrix.copy(this.b.cabeca.matrixWorld);this.dentro.add(x);this.pena=x}
     if(this.pena){this.pena.visible=!!v.pena;if(v.pena)this.pena.children[0].children.forEach((f,i)=>f.material.color.set(i%2?v.j2||'#f1e6cf':v.pena))}}
   detalhe(n,proxy){if(LEVE)proxy=false;if(this.nivel===n&&this.proxy===!!proxy)return;this.nivel=n;this.proxy=!!proxy;if(n<2&&!this.malha.corpo){const u=this.u,ms={corpo:matCorpo(u),resto:matResto(u,0),gente:matResto(u,1),pelo:this.mat.pelo||matPelo(u)};if(!LEVE)ms.corpo.sheenColor.set(this.brilho);Object.assign(this.mat,ms);for(const k in ms)if(!this.malha[k])this.poe(k,k==='gente'?this.gg():G[k],ms[k])}
     if(n===2&&!this.malha.pelo){this.mat.pelo=matPelo(this.u);this.poe('pelo',G.lpelo,this.mat.pelo)}
     if(this.malha.corpo&&n<2){const q=n?'m':'';for(const k of['corpo','resto','pelo'])this.malha[k].geometry=G[q+k];this.malha.gente.geometry=this.gg()}else if(n===2)this.malha.pelo.geometry=G.lpelo;
-    for(const k in this.malha)this.malha[k].visible=k==='min'?n===3:k==='longe'?n===2||this.proxy:k==='pelo'?n<3:n<2;this.malha.longe.material=n===2?this.mat.leve:(SOM||(SOM=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false})));for(const x of this.red)x.m.visible=n<2;if(this.so==='gente'&&n<2&&!this.malha.pe)this.fazPe();if(this.malha.pe)this.malha.pe.visible=false;if(this.so){for(const k in this.malha)this.malha[k].visible=this.so==='gente'?k==='pe':this.malha[k].visible&&k!=='gente'&&k!=='longe'&&k!=='min';for(const x of this.red)x.m.visible=this.so==='cavalo'}if(this.pena)this.pena.visible=this.so!=='gente'&&!!this.roupa.pena}
+    for(const k in this.malha)this.malha[k].visible=k==='min'?n===3:k==='longe'?n===2||this.proxy:k==='pelo'?n<3:n<2;this.malha.longe.material=n===2?this.mat.leve:(SOM||(SOM=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false})));for(const x of this.red)x.m.visible=n<2;if(this.so==='gente'&&n<2&&!this.malha.pe)this.fazPe();if(this.malha.pe)this.malha.pe.visible=false;if(this.so){for(const k in this.malha)this.malha[k].visible=this.so==='gente'?k==='pe':this.malha[k].visible&&k!=='gente'&&k!=='longe'&&k!=='min';for(const x of this.red)x.m.visible=this.so==='cavalo'}if(this.pena)this.pena.visible=this.so!=='gente'&&!!this.roupa.pena;if(this.pc){if(this.pc.on)this.pc.nivel(n>0,this.corpoP());this.pc.m.visible=this.pc.on&&this.so!=='cavalo'}for(const k of['oc','le']){const p=this[k];if(p&&p.on)p.nivel(n>0,this.corpoP());if(p)p.m.visible=p.on&&n<2&&this.so!=='cavalo'}this.cola()}
+  corpoP(){return(this.so==='gente'&&this.pe?'p':'r')+(this.roupa&&this.roupa.h?'M':'F')}
+  soltas(v){for(const k of['oc','le']){const n=v[k]||0,ha=n>0&&temPecas();if(n>0&&!ha)buscaPecas().then(()=>{if(temPecas()&&this.roupa===v)this.soltas(v)});if(ha&&!this[k]){this[k]=new Peca(RUIDO,k==='oc');this.dentro.add(this[k].m)}const p=this[k];if(!p)continue;p.on=ha;if(ha)p.veste(n,this.nivel>0,this.corpoP());p.m.visible=ha&&this.nivel<2&&this.so!=='cavalo'}this.cola()}
+  cola(){const B=this.so==='gente'&&this.pe?this.pe:this.b;for(const k of['pc','oc','le']){const p=this[k];if(!p||!p.on)continue;const o=k==='le'?B.tor:B.cab,a=o.userData.a;p.segue(o,a.isVector3?[a.x,a.y,a.z]:a)}}
   sombra(s){if(LEVE){const a=this.so==='gente';this.somb.visible=s&&!a;if(this.sombP)this.sombP.visible=s&&a;return}for(const k in this.malha)this.malha[k].castShadow=s&&(!this.proxy||k==='longe')}
   z(n,g){this.b[n].rotation.z=g*R}
   anima(dt){
@@ -280,7 +293,7 @@ export class Cavalo{
     if(this.emp>.001||this.hum){this.pose();this.torto=true}
     if(this.vivo)b.pesc2.rotation.y=this.vy*.22;
     this.ombros();
-    this.arm.updateMatrixWorld(true);if(this.emp>.001)this.assenta();this.novo=true;for(const[g,n]of this.presos){g.matrix.copy(b[n].matrixWorld);g.matrixWorldNeedsUpdate=true}if(this.pena){this.pena.matrix.copy(b.cabeca.matrixWorld);this.pena.matrixWorldNeedsUpdate=true}if(this.nivel<2)this.redeas();
+    this.arm.updateMatrixWorld(true);if(this.emp>.001)this.assenta();this.novo=true;for(const[g,n]of this.presos){g.matrix.copy(b[n].matrixWorld);g.matrixWorldNeedsUpdate=true}if(this.pena){this.pena.matrix.copy(b.cabeca.matrixWorld);this.pena.matrixWorldNeedsUpdate=true}if(this.nivel<2)this.redeas();this.cola();
   }
   braco(s,ux,uy,uz,fx,fy,fz){const m=s==='E'?-1:1,b=this.b,Q=this._b||(this._b=Array.from({length:6},()=>new T.Vector3()).concat(new T.Matrix4(),new T.Matrix4(),new T.Quaternion())),[u,f,U,F,n,c,A,B,q]=Q;
     u.set(.025,-.225,.073*m).normalize();f.set(.24,-.103,-.147*m).normalize();U.set(ux,uy,uz*m).normalize();F.set(fx,fy,fz*m).normalize();
@@ -290,16 +303,16 @@ export class Cavalo{
   cabelo(dt,k,w,J){const b=this.b;if(!b.mec0)return;const t=this.t+this.fase*9,s=Math.sin,V=Math.min(1,this.vel/17)*k,pe=this.so==='gente'?1:0,lado=-this.incl*70,q=this._m||(this._m=[0,0,0,0,0,0,0,0]),f=Math.min(1,(dt||.016)*9);
     for(let i=0;i<4;i++){const e=1-i*.10,sob=-[17,12,8,5][i]*V-J*7+(pe?[11,8,4,1][i]:[-7,-4,1,3][i]),az=sob+s(w*1-i*.95-.6)*(3+i*3)*k*e+s(t*(1.5+3.1*V)-i*.75)*(1.6+i*.7+2.4*V),ax=s(t*(1.15+2.5*V)-i*.85)*(2.4+i*1.1+(5+i*1.5)*V)+s(t*.47+i)*1.5+lado*(.10+i*.07);
       q[i]+=(az-q[i])*f;q[i+4]+=(ax-q[i+4])*f*(.9-i*.12);b['mec'+i].rotation.set(q[i+4]*R,q[i+4]*R*.35,q[i]*R)}}
-  sozinho(q){if((this.so||'')===(q||''))return;this.so=q||'';if(this.somb){const v=this.roupa,g=vista('chao'+(v.h?'M':'F'),v.ch||0,v.h?0:v.cs||0);this.somb.geometry=this.so==='cavalo'?soCavalo(g):g}for(const k in this.b){const o=this.b[k];if(o.userData.p0)o.position.copy(o.userData.p0)}const n=this.nivel;this.nivel=-1;if(n>=0)this.detalhe(n,this.proxy);for(const s of['E','D'])for(const k of['cox','cnl','pe','bra','ant'])this.b[k+s].rotation.set(0,0,0);const a=this.so==='gente';for(const s of['E','D'])this.b['est'+s]&&this.b['est'+s].scale.setScalar(a?.001:1);if(this.b.aba)this.b.aba.scale.set(a?.84:1,a?.80:1,1)}
+  sozinho(q){if((this.so||'')===(q||''))return;this.so=q||'';if(this.somb){const v=this.roupa,g=vista('chao'+(v.h?'M':'F'),this.chB,v.h?0:v.cs||0);this.somb.geometry=this.so==='cavalo'?soCavalo(g):g}for(const k in this.b){const o=this.b[k];if(o.userData.p0)o.position.copy(o.userData.p0)}const n=this.nivel;this.nivel=-1;if(n>=0)this.detalhe(n,this.proxy);for(const s of['E','D'])for(const k of['cox','cnl','pe','bra','ant'])this.b[k+s].rotation.set(0,0,0);const a=this.so==='gente';for(const s of['E','D'])this.b['est'+s]&&this.b['est'+s].scale.setScalar(a?.001:1);if(this.b.aba)this.b.aba.scale.set(a?.84:1,a?.80:1,1)}
   fazPe(){this.pe={};const bs=M.ossos.map(o=>{const b=new T.Bone();b.name=o.n;this.pe[o.n]=b;return b}),a=this.peA=new T.Object3D(),P=this.pe;a.add(P.raiz);P.raiz.add(P.tor);P.tor.add(P.cab,P.braE,P.braD);for(const s of['E','D'])P['bra'+s].add(P['ant'+s]);P.cab.add(P.mec0);for(let i=1;i<4;i++)P['mec'+(i-1)].add(P['mec'+i]);
     const sk=this.skP=new T.Skeleton(bs,bs.map(()=>new T.Matrix4()));const m=this.malha.pe=new T.SkinnedMesh(new T.BufferGeometry(),this.mat.gente);m.bindMode='detached';m.castShadow=m.receiveShadow=true;m.frustumCulled=false;this.dentro.add(m);
     if(this.somb){const o=this.sombP=new T.SkinnedMesh(m.geometry,matChao('cav'));o.bindMode='detached';o.frustumCulled=false;o.visible=false;o.renderOrder=1;this.dentro.add(o)}this.vestePe()}
   vestePe(){const v=this.roupa,h=v.h?'M':'F',o=M.pe[h+'o'],P=this.pe,sk=this.skP,A={raiz:o.raiz,tor:o.tor,cab:o.cab},q=new T.Vector3();for(const[s,m]of[['E',1],['D',-1]])for(const k of['bra','ant'])A[k+s]=[o[k][0],o[k][1]*m,o[k][2]];for(let i=0;i<4;i++)A['mec'+i]=o.mec?o.mec[i]:[.40-.02*i,0,2.28-.10*i];
     for(const k in A){const a=A[k],b=P[k];b.userData.a=new T.Vector3(a[0],a[2],-a[1])}for(const k in A){const b=P[k],p=b.parent;b.rotation.set(0,0,0);b.position.copy(b.userData.a);if(p.userData.a)b.position.sub(p.userData.a)}this.peA.updateMatrixWorld(true);sk.bones.forEach((b,i)=>{sk.boneInverses[i].copy((b.userData.a?b:P.raiz).matrixWorld).invert()});
-    P.raiz.position.add(q.set(-.44,-.791,0));this.malha.pe.geometry=vista(emPeG(h),v.ch||0,v.h?0:v.cs||0);this.malha.pe.bind(sk,new T.Matrix4());if(this.sombP){this.sombP.geometry=this.malha.pe.geometry;this.sombP.bind(sk,new T.Matrix4())}this.emPe()}
+    P.raiz.position.add(q.set(-.44,-.791,0));this.malha.pe.geometry=vista(emPeG(h),this.chV,v.h?0:v.cs||0);this.malha.pe.bind(sk,new T.Matrix4());if(this.sombP){this.sombP.geometry=this.malha.pe.geometry;this.sombP.bind(sk,new T.Matrix4())}this.emPe()}
   emPe(){const b=this.pe,t=this.t,s=Math.sin;if(!b)return;b.tor.rotation.set(s(t*.55)*.012,s(t*.37)*.045,s(t*1.5)*.011);b.cab.rotation.set(s(t*.31)*.02,(this.olha||0)+s(t*.5)*.16,s(t*.7)*.025-.01);
     b.braE.rotation.set(-.010+s(t*1.5)*.012,0,s(t*.8)*.020);b.braD.rotation.set(.010-s(t*1.5)*.012,0,s(t*.8+1.3)*.020);b.antE.rotation.z=.03+s(t*.8-.5)*.025;b.antD.rotation.z=.03+s(t*.8+.8)*.025;
-    for(let i=0;i<4;i++)b['mec'+i].rotation.set(s(t*1.05-i*.8)*(.010+i*.009),0,-Math.max(0,.006+s(t*.8-i*.7)*.012)-(i?0:b.cab.rotation.z*.6));this.peA.updateMatrixWorld(true)}
+    for(let i=0;i<4;i++)b['mec'+i].rotation.set(s(t*1.05-i*.8)*(.010+i*.009),0,-Math.max(0,.006+s(t*.8-i*.7)*.012)-(i?0:b.cab.rotation.z*.6));this.peA.updateMatrixWorld(true);this.cola()}
   segura(){const b=this.b,Q=this._s||(this._s=Array.from({length:5},()=>new T.Vector3()).concat(new T.Matrix4())),[A,S,D,P,E,I]=Q;
     this.arm.updateMatrixWorld(true);I.copy(b.pes.matrixWorld).invert();const pa=b.pesc1.userData.a;
     for(const s of['E','D']){const m=s==='E'?-1:1;A.set(.615-.03*this.gal-pa[0],1.955+.035*this.gal-pa[1],.088*m-pa[2]).applyMatrix4(b.pesc1.matrixWorld).applyMatrix4(I);

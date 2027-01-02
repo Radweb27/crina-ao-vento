@@ -26,6 +26,18 @@ export function fio(url,assunto,chega,mudo=4000){
     vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>mudo){tent=0;liga()}},
     acorda(){if(!morto&&(!w||Date.now()-visto>2500)){tent=0;liga()}},sai(){morto=true;setTimeout(solta,250)}};
 }
+export const PROPRIO='';
+const rele=()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){const p=new URLSearchParams(location.search).get('rele');if(/^\d{4,5}$/.test(p||''))return'ws://localhost:'+p}}catch(e){}return PROPRIO};
+export function fioP(url,chega,mudo=4000){
+  let w=null,pronto=false,morto=false,visto=0,ini=0,tent=0,prox=0,seg=0,quantos=0;
+  const solta=()=>{pronto=false;if(w){const x=w;w=null;x.onopen=x.onmessage=x.onclose=x.onerror=null;try{x.close()}catch(e){}}},cai=()=>{solta();prox=Date.now()+Math.min(5000,400*2**tent++)};
+  const liga=()=>{solta();ini=visto=Date.now();try{w=new WebSocket(url)}catch(e){cai();return}w.binaryType='arraybuffer';w.onopen=()=>{pronto=true;visto=Date.now()};w.onclose=w.onerror=cai;
+    w.onmessage=e=>{if(!(e.data instanceof ArrayBuffer))return;tent=0;visto=Date.now();const g=visto/1000|0;if(g!==seg){seg=g;quantos=0}if(e.data.byteLength<6000&&++quantos<=300)chega(new Uint8Array(e.data))}};
+  liga();
+  return{get pronto(){return pronto},manda(b){if(pronto&&w.readyState===1&&w.bufferedAmount<20000)w.send(b)},
+    vigia(){if(morto)return;const a=Date.now();if(!w){if(a>=prox)liga()}else if(!pronto){if(a-ini>9000)cai()}else if(a-visto>mudo)cai()},
+    acorda(){if(!morto&&(!w||Date.now()-visto>2500)){tent=0;liga()}},sai(){morto=true;setTimeout(solta,250)}};
+}
 const cofre=async codigo=>{const k=await crypto.subtle.importKey('raw',enc.encode(codigo),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('teste-ao-vento/v5'),iterations:120000},k,384)),a=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
   return{assunto:'teste-ao-vento/v5/'+[...b.slice(32)].map(v=>v.toString(16).padStart(2,'0')).join(''),fecha:async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},a,enc.encode(JSON.stringify(o)))),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return r},abre:async b=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},a,b.subarray(12))))}};
 export async function entra(aoMudar,aoCair,cod,{cheia=LUGARES-1,ritmo=1000,calado=CALADO,ordem:lugar=0}={}){
@@ -36,7 +48,7 @@ export async function entra(aoMudar,aoCair,cod,{cheia=LUGARES-1,ritmo=1000,calad
     if(idos.has(d.i))return;let g=m.get(d.i);if(d.x){idos.add(d.i);if(g){m.delete(d.i);aoMudar()}return}
     if(!d.e||typeof d.e!=='object'||Array.isArray(d.e))return;if(g&&d.n<=g.n)return;if(!g){if(m.size>=cheia)return;m.set(d.i,g={})}
     if(!g.e)suj=true;if(!d.e.b&&g.e&&g.e.b)d.e.b=g.e.b;g.n=d.n;g.t=a;g.e=d.e;aoMudar()};
-  const fios=SERV.map(u=>fio(u,cf.assunto,b=>{cf.abre(b).then(chega).catch(()=>{})}));
+  const abre=b=>{cf.abre(b).then(chega).catch(()=>{})},meuS=rele(),fios=meuS?[fioP(meuS+'/s/'+cf.assunto.split('/').pop(),abre)]:SERV.map(u=>fio(u,cf.assunto,abre));
   const manda=o=>cf.fecha(o).then(b=>{for(const f of fios)f.manda(b)}).catch(()=>{});
   let andou=Date.now(),prontos=0;
   const t=setInterval(()=>{const a=Date.now();if(a-andou>2500)for(const g of m.values())g.t=a;andou=a;for(const f of fios)f.vigia();

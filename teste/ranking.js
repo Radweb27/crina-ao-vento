@@ -1,5 +1,5 @@
-import{conta as P,salva,FASES,PONTOS}from'./perfil.js?v=270101182206';
-import{ligado,logado,ranking,sobe,cidades,UFS}from'./servidor.js?v=270101182206';
+import{conta as P,salva,FASES,PONTOS}from'./perfil.js?v=270101205310';
+import{ligado,logado,ranking,sobe,cidades,UFS}from'./servidor.js?v=270101205310';
 const REG={Norte:'AC AM AP PA RO RR TO',Nordeste:'AL BA CE MA PB PE PI RN SE','Centro-Oeste':'DF GO MS MT',Sudeste:'ES MG RJ SP',Sul:'PR RS SC'},regiao=u=>Object.keys(REG).find(r=>REG[r].includes(u))||'';
 const TRINTA=30*864e5;
 export const esperaCidade=(quando,agora=Date.now())=>quando?Math.max(0,Math.min(30,Math.ceil((quando+TRINTA-agora)/864e5))):0;
