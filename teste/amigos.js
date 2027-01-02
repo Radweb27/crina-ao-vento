@@ -1,6 +1,6 @@
-import{fio,SERV,TAMC,limpaCodigo}from'./sala.js?v=270101223145';
+import{fio,SERV,TAMC,limpaCodigo}from'./sala.js?v=270101233410';
 const hx=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),enc=new TextEncoder(),dec=new TextDecoder(),sorteio=n=>hx(crypto.getRandomValues(new Uint8Array(n)));
-const rosto=p=>Array.isArray(p)?p.slice(0,16).map(x=>Number.isFinite(x)?Math.max(-1,Math.min(99,x|0)):0):[];
+const rosto=p=>Array.isArray(p)?p.slice(0,18).map(x=>Number.isFinite(x)?Math.max(-1,Math.min(99,x|0)):0):[];
 const EC={name:'ECDH',namedCurve:'P-256'};export const MAXA=20;
 export const amigos=({P,salva,limpa,visual,estado,codigoSala,entraSala,pode,aviso,chama,som,muda})=>{
   const S=crypto.subtle,sessao=sorteio(6),perto=new Map();let fios=[],ligados='',n=0,ult=0,urge=false,pedidos=new Set(),negados=new Set(),conv=null,fila=Promise.resolve(),sala=null;

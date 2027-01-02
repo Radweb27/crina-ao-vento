@@ -1,4 +1,4 @@
-import * as T from './three.module.js?v=270101223145';
+import * as T from './three.module.js?v=270101233410';
 export const TOQUE=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<900;
 const fraca=()=>{try{const g=document.createElement('canvas').getContext('webgl',{powerPreference:'high-performance'}),e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return/Intel.*\b(U?HD) Graphics|SwiftShader|Basic Render/i.test(n)}catch(e){return false}};
 let graf='';try{graf=localStorage.getItem('teste-graf')||''}catch(e){}

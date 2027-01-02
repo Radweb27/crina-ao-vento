@@ -1,4 +1,4 @@
-import * as T from './three.module.js?v=270101223145';
+import * as T from './three.module.js?v=270101233410';
 export const JAQ=[{a:'#efe3c8',b:'#b81d22',g:'#b81d22'},{a:'#7e1528',b:'#efe3c8'},{a:'#1b3899',b:'#efe3c8'},{a:'#105a37',b:'#f0b021'},{a:'#272523',b:'#b9782f'},{a:'#b9782f',b:'#472a1b'},{a:'#a2465f',b:'#cdc5bf'},{a:'#0d7775',b:'#efe3c8'}];
 export const BOT=[{m:'bota1',a:'#4c2a1b',b:'#3a2016',c:'#efe0c4',t:1.190,k:.23,r:9},{m:'bota2',a:'#232325',b:'#1a1a1c',c:'#e9d9bd',t:1.016,r:.110},{m:'bota3',a:'#a9622a',b:'#43271a',c:'#efe0c4',t:1.112,r:.262}];
 export const LUV=[{m:'punho1',a:'#4a291b',b:'#efe0c4',c:'#4a291b'},{m:'punho2',a:'#a81b20',b:'#efe0c4',c:'#a81b20'},{m:'punho2',a:'#1f3f99',b:'#efe0c4',c:'#222225'}];
