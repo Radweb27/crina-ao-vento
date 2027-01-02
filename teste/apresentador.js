@@ -1,4 +1,4 @@
-import*as T from'./three.module.js?v=270101205310';
+import*as T from'./three.module.js?v=270101213734';
 export const un=(s,K)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new K(a.buffer)};
 const EXP=['fecha','bico','sorri','pisca','testa'],OSS=['raiz','tor','braE','antE','maoE','braD','antD','maoD'],PAI={tor:'raiz',braE:'tor',antE:'braE',maoE:'antE',braD:'tor',antD:'braD',maoD:'antD'};
 export const geo=q=>{const g=new T.BufferGeometry(),u=un(q.p,Uint16Array),p=new Float32Array(u.length);for(let i=0;i<u.length;i++)p[i]=q.lo[i%3]+u[i]/65535*(q.hi[i%3]-q.lo[i%3]);g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(un(q.n,Int8Array),3,true));

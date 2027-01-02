@@ -1,4 +1,4 @@
-import{conta as P,salva,codigo}from'./perfil.js?v=270101205310';
+import{conta as P,salva,codigo}from'./perfil.js?v=270101213734';
 export const SERVIDOR={url:'',chave:''};
 export const ligado=()=>!!(SERVIDOR.url&&SERVIDOR.chave);
 const K='teste-sessao',KV='teste-volta';let s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}

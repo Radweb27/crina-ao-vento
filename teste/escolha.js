@@ -1,6 +1,6 @@
-import{PEL,PESSOAS,FARDAS,CHAPEUS,CABELOS,LOJA,FASES,VER}from'./perfil.js?v=270101205310';
-import{PELAGEM}from'./cavalo.js?v=270101205310';
-import{TREINO,MAXT,LEND,nivel}from'./paineis.js?v=270101205310';
+import{PEL,PESSOAS,FARDAS,CHAPEUS,CABELOS,LOJA,FASES,VER}from'./perfil.js?v=270101213734';
+import{PELAGEM}from'./cavalo.js?v=270101213734';
+import{TREINO,MAXT,LEND,nivel}from'./paineis.js?v=270101213734';
 export const escolha=({P,$,cria,icone,jogo,salva,vai,menu,aviso,evolui,loja,estreia,abreJogo})=>{
   let at=null;const visto=new Set();const pecaN=()=>LOJA.findIndex(l=>l.id===P.usa.cabeca),veste=(p,q,f,c=P.cha,k=P.cab,x=at?at[4]:pecaN())=>[p,q,f,-1,-1,-1,c,-1,k,-1,x,-1,jogo.codigo()[12]],lend=i=>LEND.findIndex(x=>x[0]===PEL[i])>=0,presa=i=>lend(i)&&!P.lend.includes(PEL[i])&&!VER;
   const fila=[];let rodando=false;const revela=()=>{const f=fila.shift();if(!f){rodando=false;return}jogo.retrato(()=>{f();revela()})},poe=f=>{fila.push(f);if(!rodando){rodando=true;revela()}};

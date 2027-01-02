@@ -1,5 +1,5 @@
-import{MAPAS}from'./cenarios.js?v=270101205310';
-import{PELAGEM}from'./cavalo.js?v=270101205310';
+import{MAPAS}from'./cenarios.js?v=270101213734';
+import{PELAGEM}from'./cavalo.js?v=270101213734';
 export const PEL=Object.keys(PELAGEM);
 export const PESSOAS=[{n:'Lia',sk:'#cf946c',cb:'#3a1d10',ol:'#6b4423',sd:1},{n:'Dandara',sk:'#74442a',cb:'#0f0906',ol:'#3a2210',cs:1},{n:'Ruiva',sk:'#e0a585',cb:'#8f3410',ol:'#3f7d86',cs:2,sd:1},{n:'Nara',sk:'#a8683f',cb:'#140c08',ol:'#3a2210',cs:1},{n:'Bento',h:1,sk:'#c98a62',cb:'#24140b',ol:'#6b4a26'},{n:'Kauê',h:1,sk:'#a96b43',cb:'#110b08',ba:1},{n:'Zumbi',h:1,sk:'#5b3522',cb:'#0a0706',ba:1},{n:'Otto',h:1,sk:'#d9a280',cb:'#8a5a26',ol:'#3f74a3',ba:.85},
  {n:'Isadora',sk:'#c2855c',cb:'#1c0f09',ol:'#4a2c14'},{n:'Valentina',sk:'#e2b08c',cb:'#b98a45',ol:'#4f7f9c',cs:1},{n:'Ayla',sk:'#5f3722',cb:'#0b0705',ol:'#2e1a0c'},{n:'Cora',sk:'#dba481',cb:'#6b2a12',ol:'#4f7a3c',cs:1,sd:.8},{n:'Rafael',h:1,sk:'#d09a74',cb:'#2a170d',ol:'#3f6a86'},{n:'Lucas',h:1,sk:'#dba885',cb:'#6a4222',ol:'#4a6b34'},{n:'Arthur',h:1,sk:'#8a5433',cb:'#120b07',ol:'#3a2210'},{n:'Breno',h:1,sk:'#c48a64',cb:'#1a0f08',ol:'#4a2c14',ba:.95}];

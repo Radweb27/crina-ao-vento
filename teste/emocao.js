@@ -1,4 +1,4 @@
-import*as T from './three.module.js?v=270101205310';import{aperto}from'./curva.js?v=270101205310';
+import*as T from './three.module.js?v=270101213734';import{aperto}from'./curva.js?v=270101213734';
 const $=i=>document.getElementById(i);
 export const ESTILO=['velocista','técnico','estrategista','cauteloso','imprevisível','especialista'];
 const TRIO=[[1,12,21,28],[5,14,24,37],[22,34,47,50]];

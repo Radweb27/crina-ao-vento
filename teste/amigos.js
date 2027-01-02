@@ -1,4 +1,4 @@
-import{fio,SERV,TAMC,limpaCodigo}from'./sala.js?v=270101205310';
+import{fio,SERV,TAMC,limpaCodigo}from'./sala.js?v=270101213734';
 const hx=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),enc=new TextEncoder(),dec=new TextDecoder(),sorteio=n=>hx(crypto.getRandomValues(new Uint8Array(n)));
 const rosto=p=>Array.isArray(p)?p.slice(0,13).map(x=>Number.isFinite(x)?Math.max(-1,Math.min(99,x|0)):0):[];
 const EC={name:'ECDH',namedCurve:'P-256'};export const MAXA=20;

@@ -1,10 +1,10 @@
-import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101205310';
-import{qualAmb}from'./ambientes.js?v=270101205310';
-import{PELAGEM}from'./cavalo.js?v=270101205310';
-import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101205310';
-import{paineis,corridaDia,LEND}from'./paineis.js?v=270101205310';
-import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101205310';
-import{telaRank}from'./ranking.js?v=270101205310';import{topo}from'./topo.js?v=270101205310';import{escolha}from'./escolha.js?v=270101205310';
+import{conta as P,salva,PEL,PESSOAS,FARDAS,CHAPEUS,LOJA,FASES,EM_OBRA,VIDA_P,VER}from'./perfil.js?v=270101213734';
+import{qualAmb}from'./ambientes.js?v=270101213734';
+import{PELAGEM}from'./cavalo.js?v=270101213734';
+import{hoje,frase,figura,aoCumprir,PREMIO,NOMEFEIO}from'./missoes.js?v=270101213734';
+import{paineis,corridaDia,LEND}from'./paineis.js?v=270101213734';
+import{ligado,logado,entraGoogle,volta as voltaG,desce,sobe,apaga,sai as saiConta}from'./servidor.js?v=270101213734';
+import{telaRank}from'./ranking.js?v=270101213734';import{topo}from'./topo.js?v=270101213734';import{escolha}from'./escolha.js?v=270101213734';
 const $=i=>document.getElementById(i),cria=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const icone=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+n);s.append(u);return s};
 const NF=FASES.length;
